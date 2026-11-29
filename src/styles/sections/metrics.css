@@ -1,0 +1,226 @@
+/* ==========================================================================
+   MÉTRICAS E CERTIFICAÇÕES (só na página inicial)
+   ========================================================================== */
+
+.metrics-section {
+  padding: 40px 0;
+}
+
+.metrics-section .titulo-metricas {
+  text-align: center;
+  font-size: 1.6rem;
+  color: var(--text-title);
+  margin-bottom: 12px;
+}
+
+.metrics-lead {
+  max-width: 62ch;
+  margin: 0 auto 28px;
+  text-align: center;
+  color: var(--text-sub);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.metric-card h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--accent-1-text);
+}
+
+.metric-lighthouse,
+.metric-wide {
+  grid-column: 1 / -1;
+}
+
+.metric-subtitle {
+  margin-top: 8px;
+}
+
+/* ---------- Lighthouse ---------- */
+
+.lh-page {
+  display: grid;
+  gap: 10px;
+}
+
+.lh-page-label {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lh-page-label a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.lh-gauges {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lh-gauge {
+  --lh-color: #0cce6b;
+
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.lh-gauge.average {
+  --lh-color: #ffa400;
+}
+
+.lh-gauge.poor {
+  --lh-color: #ff4e42;
+}
+
+.lh-gauge svg {
+  width: clamp(64px, 14vw, 88px);
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+.lh-gauge circle {
+  fill: none;
+  stroke-width: 7;
+}
+
+.lh-track {
+  stroke: rgb(127 127 127 / 25%);
+}
+
+.lh-fill {
+  stroke: var(--lh-color);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--off);
+}
+
+.lh-gauge text {
+  fill: var(--text-main);
+  font-size: 30px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+
+  /* desfaz a rotação do anel para o número ficar em pé */
+  transform: rotate(90deg);
+  transform-origin: 50% 50%;
+}
+
+.lh-label {
+  font-size: 0.82rem;
+  color: var(--text-sub);
+}
+
+/* ---------- Selos ---------- */
+
+.metric-big {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+
+.metric-level {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-title);
+}
+
+.metric-sub {
+  font-size: 1rem;
+  color: var(--text-sub);
+}
+
+.metric-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(127 127 127 / 22%);
+}
+
+.metric-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+}
+
+.metric-note {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.metric-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent-1-text);
+  text-underline-offset: 3px;
+}
+
+.metric-link.inline {
+  display: inline;
+  margin-left: 4px;
+}
+
+.metric-link:hover {
+  text-decoration: underline;
+}
+
+.metric-link:focus-visible {
+  outline: 2px solid var(--accent-neon);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (width <= 768px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lh-gauges {
+    gap: 6px;
+  }
+
+  .lh-label {
+    font-size: 0.64rem;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+}

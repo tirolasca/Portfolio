@@ -1,0 +1,93 @@
+/* =========================================================
+   DESEMPENHO EM TELAS DE TOQUE (iPhone, iPad, Android)
+
+   No iOS, `backdrop-filter` em dezenas de elementos e um fundo que se
+   repinta a cada quadro fazem a rolagem travar. Aqui, só em dispositivos de
+   toque:
+   - o vidro perde o desfoque (a opacidade sobe para manter a leitura);
+   - o degradê animado do fundo troca `background-position` (repinta a tela
+     inteira) por um fade de opacidade entre duas camadas (composto na GPU);
+   - o brilho da linha do tempo para de pulsar (animava box-shadow/filter).
+
+   Para desligar, comente o @import em index.css.
+   ========================================================= */
+
+@keyframes bg-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  *,
+  *::before,
+  *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  :root {
+    --glass-bg: rgb(255 255 255 / 80%);
+    --surface-solid: rgb(255 255 255 / 96%);
+  }
+
+  .dark {
+    --glass-dark-bg: rgb(0 18 20 / 86%);
+    --surface-solid: rgb(4 22 25 / 96%);
+  }
+
+  /* Elementos que flutuam sobre o conteúdo precisam de fundo (quase) opaco:
+     sem o desfoque, o texto de trás apareceria por cima do deles. */
+  .site-header,
+  .side-nav-mobile-bar,
+  .lang-switcher.is-open .lang-menu,
+  .back-to-top.visible,
+  .back-to-top-label,
+  #summary-mode-btn,
+  .achievement-toast.show,
+  .greeting-toast.show,
+  .gh-activity-pill,
+  .tour-prompt.show,
+  .tour-card.show {
+    background-color: var(--surface-solid) !important;
+  }
+
+  /* camada A (parada) + camada B (fade): o mesmo degradê em dois pontos
+     da animação original (0% e 100% do `background-position`) */
+  body::before {
+    animation: none;
+    background-position: 0% 50%;
+    will-change: auto;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background-image: var(--page-gradient);
+    background-size: 400% 400%;
+    background-position: 100% 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: bg-fade 18s ease-in-out infinite;
+  }
+
+  .timeline::after {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+}

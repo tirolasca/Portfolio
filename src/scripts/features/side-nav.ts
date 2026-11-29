@@ -4,6 +4,7 @@ const NAV_SECTIONS_INDEX = [
   { id: "home", label: "Início", icon: "fa-house" },
   { id: "titulo", label: "Skills", icon: "fa-bolt" },
   { id: "projetos", label: "Projetos", icon: "fa-rocket" },
+  { id: "metricas", label: "Métricas", icon: "fa-chart-line" },
   { id: "contato", label: "Contato", icon: "fa-envelope" },
 ];
 
@@ -61,45 +62,60 @@ export function initSideNavDots() {
     bar.appendChild(btn);
   });
   document.body.appendChild(bar);
+
+  observeActiveSection(list.map(({ id }) => id));
 }
 
-export function updateSideNavDots() {
-  const midY = window.innerHeight / 2;
+/**
+ * Marca a seção "ativa" (a que toca a metade de cima da tela) com
+ * IntersectionObserver: o navegador avisa só quando algo muda, em vez de
+ * medir cada seção a cada evento de rolagem.
+ */
+function observeActiveSection(ids: string[]) {
+  if (!("IntersectionObserver" in window)) return;
 
-  document
-    .querySelectorAll<
-      HTMLAnchorElement & { labelTimeout?: ReturnType<typeof setTimeout> }
-    >(".side-dot")
-    .forEach((dot) => {
-      const id = dot.href.split("#")[1];
-      if (!id) return;
-      const el = document.getElementById(id);
-      if (!el) return;
-
-      const r = el.getBoundingClientRect();
-      const isActive = r.top <= midY && r.bottom >= 0;
-
-      if (isActive) {
-        if (!dot.classList.contains("active")) {
-          dot.classList.add("active", "show-label");
-
-          if (dot.labelTimeout) clearTimeout(dot.labelTimeout);
-
-          dot.labelTimeout = setTimeout(() => {
-            dot.classList.remove("show-label");
-          }, 3000);
-        }
-      } else {
-        dot.classList.remove("active", "show-label");
-      }
-    });
-
+  const dots = new Map<string, HTMLAnchorElement>();
+  const buttons = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLAnchorElement>(".side-dot").forEach((dot) => {
+    const id = dot.getAttribute("href")?.slice(1);
+    if (id) dots.set(id, dot);
+  });
   document.querySelectorAll<HTMLElement>(".nav-mobile-btn").forEach((btn) => {
-    const id = btn.dataset.id;
-    if (!id) return;
+    if (btn.dataset.id) buttons.set(btn.dataset.id, btn);
+  });
+
+  const labelTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
+  const setActive = (id: string, active: boolean) => {
+    buttons.get(id)?.classList.toggle("active", active);
+
+    const dot = dots.get(id);
+    if (!dot) return;
+    if (active) {
+      if (dot.classList.contains("active")) return;
+      dot.classList.add("active", "show-label");
+      clearTimeout(labelTimers.get(id));
+      labelTimers.set(
+        id,
+        setTimeout(() => dot.classList.remove("show-label"), 3000),
+      );
+    } else {
+      dot.classList.remove("active", "show-label");
+    }
+  };
+
+  // faixa observada = metade de cima da tela (mesma regra de antes:
+  // topo da seção acima do meio da tela e base abaixo do topo)
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        setActive(entry.target.id, entry.isIntersecting);
+    },
+    { rootMargin: "0px 0px -50% 0px" },
+  );
+
+  ids.forEach((id) => {
     const el = document.getElementById(id);
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    btn.classList.toggle("active", r.top <= midY && r.bottom >= 0);
+    if (el) observer.observe(el);
   });
 }

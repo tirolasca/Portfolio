@@ -21,6 +21,11 @@ export const homeTourSteps: TourStep[] = [
     text: "Aqui estão alguns dos projetos que já desenvolvi, com acesso ao código e às versões publicadas.",
   },
   {
+    selector: "#metricas",
+    title: "Métricas e certificações",
+    text: "Os números do próprio portfólio: Lighthouse, o selo OpenSSF Best Practices e a análise de segurança do Scorecard.",
+  },
+  {
     selector: "#contato",
     title: "Vamos conversar?",
     text: "Nesta seção você encontra o formulário de contato e minhas principais formas de contato.",

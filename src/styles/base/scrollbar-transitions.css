@@ -34,7 +34,17 @@ html.show-scrollbar::-webkit-scrollbar-thumb {
   scrollbar-width: none;
 }
 
-html.show-scrollbar {
+/* A barra da página mantém SEMPRE a mesma largura. Antes ela alternava entre
+   `scrollbar-width: none` e `thin` ao rolar: isso mudava a largura útil da
+   página, o texto reflua, a altura mudava e, no fim da página, o navegador
+   ajustava o scroll e disparava outro evento de rolagem, num ciclo que fazia a
+   barra piscar. Agora só a COR muda (discreta em repouso, viva ao rolar), o que
+   não altera o layout. */
+html {
   scrollbar-width: thin;
+  scrollbar-color: rgb(var(--accent-1-light-rgb), 0.28) transparent;
+}
+
+html.show-scrollbar {
   scrollbar-color: var(--accent-1) transparent;
 }

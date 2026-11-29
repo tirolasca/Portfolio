@@ -180,31 +180,37 @@ export function initClickParticles() {
 export function initParallax() {
   const hero = document.querySelector<HTMLElement>(".hero");
 
-  if (!hero || prefersReducedMotion) return;
+  // Só com mouse e tela larga: em toque não há o que mover, e escrever estilo
+  // a cada evento de rolagem custa quadros no iPhone.
+  if (
+    !hero ||
+    prefersReducedMotion ||
+    !window.matchMedia("(hover: hover) and (min-width: 769px)").matches
+  ) {
+    return;
+  }
+
+  const heroImage = hero.querySelector<HTMLElement>(".hero-image");
+  const heroContent = hero.querySelector<HTMLElement>(".hero-content");
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+    const scrolled = window.scrollY;
+
+    if (heroImage) {
+      heroImage.style.transform = `translateY(${scrolled * 0.08}px)`;
+    }
+
+    if (heroContent) {
+      heroContent.style.transform = `translateY(${scrolled * 0.04}px)`;
+    }
+  };
 
   window.addEventListener(
     "scroll",
     () => {
-      const heroImage = hero.querySelector<HTMLElement>(".hero-image");
-      const heroContent = hero.querySelector<HTMLElement>(".hero-content");
-
-      if (window.innerWidth <= 768) {
-        if (heroImage) {
-          heroImage.style.transform = "translateY(0)";
-        }
-
-        return;
-      }
-
-      const scrolled = window.scrollY;
-
-      if (heroImage) {
-        heroImage.style.transform = `translateY(${scrolled * 0.08}px)`;
-      }
-
-      if (heroContent) {
-        heroContent.style.transform = `translateY(${scrolled * 0.04}px)`;
-      }
+      if (!frame) frame = requestAnimationFrame(update);
     },
     { passive: true },
   );

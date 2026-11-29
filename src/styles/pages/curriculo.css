@@ -318,6 +318,54 @@
   text-align: right;
 }
 
+/* Soft skills e curiosidades dentro de uma seção: sem o `display: flex` das
+   outras listas (ele separava <strong> e texto em colunas) e com o marcador
+   ou o ícone num espaço próprio, sem sobrepor o texto. */
+.curriculo-section .list.softskills li,
+.curriculo-section .list.curiosidades li {
+  display: block;
+  position: relative;
+}
+
+.curriculo-section .list.softskills li {
+  padding: 12px 12px 12px 34px;
+}
+
+.curriculo-section .list.softskills li::before {
+  left: 14px;
+  top: 12px;
+  line-height: 1.5;
+}
+
+.curriculo-section .list.curiosidades li {
+  padding: 12px 12px 12px 44px;
+}
+
+.curriculo-section .list.curiosidades li > i {
+  position: absolute;
+  left: 15px;
+  top: 16px;
+}
+
+/* Botão de download ao final da linha do tempo: um trecho da própria linha
+   (mesmo eixo, 50%) liga a timeline ao botão. */
+#experiencias .download-cv {
+  position: relative;
+  padding-top: 32px;
+}
+
+#experiencias .download-cv::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 32px;
+  border-radius: 4px;
+  background: rgb(var(--accent-neon-rgb), 0.15);
+  transform: translateX(-50%);
+}
+
 .timeline {
   position: relative;
   margin: 0 auto;
@@ -326,7 +374,7 @@
   flex-direction: column;
   overflow: hidden;
 
-  --timeline-fill: 0%;
+  --timeline-progress: 0;
 }
 
 .timeline::before {
@@ -347,16 +395,19 @@
   left: 50%;
   width: 4px;
   top: 0;
-  height: var(--timeline-fill);
+  height: 100%;
   border-radius: 4px;
   background: linear-gradient(180deg, var(--grad-neon-stops));
   background-size: 400% 400%;
   animation: neon-pulse 6s ease-in-out infinite;
-  transform: translateX(-50%);
+
+  /* `scaleY` (composto) em vez de animar `height` (layout) */
+  transform: translateX(-50%) scaleY(var(--timeline-progress));
+  transform-origin: top center;
   box-shadow:
     0 0 12px rgb(var(--accent-neon-rgb), 0.6),
     0 0 24px rgb(var(--accent-blue-rgb), 0.3);
-  transition: height 0.1s linear;
+  transition: transform 0.1s linear;
 }
 
 .timeline-item {

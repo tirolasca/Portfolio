@@ -21,6 +21,7 @@
 @import url("./sections/skills.css");
 @import url("./sections/projects.css");
 @import url("./sections/swot.css");
+@import url("./sections/metrics.css");
 @import url("./sections/contact.css");
 @import url("./layout/footer.css");
 @import url("./pages/curriculo.css");
@@ -38,3 +39,4 @@
 @import url("./responsive.css");
 @import url("./themes/dark.css");
 @import url("./features/content-visibility.css");
+@import url("./base/touch-performance.css");

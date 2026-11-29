@@ -27,4 +27,46 @@ const { topHref } = Astro.props;
   </div>
 </footer>
 
-<a class="back-to-top" href={topHref} aria-label="Voltar ao topo"></a>
+<a class="back-to-top" href={topHref} aria-label="Voltar ao topo">
+  <svg
+    class="back-to-top-ring"
+    viewBox="0 0 44 44"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <!-- degradê neon = --grad-neon-stops (o mesmo da barra de leitura) -->
+    <defs>
+      <linearGradient id="btt-neon-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#00f0d1"></stop>
+        <stop offset="0.4" stop-color="#00ffd8"></stop>
+        <stop offset="0.75" stop-color="#0af"></stop>
+        <stop offset="1" stop-color="#00f0d1"></stop>
+      </linearGradient>
+    </defs>
+    <circle class="back-to-top-track" cx="22" cy="22" r="20"></circle>
+    <circle
+      class="back-to-top-progress"
+      cx="22"
+      cy="22"
+      r="20"
+      pathLength="100"
+    ></circle>
+  </svg>
+  <svg
+    class="back-to-top-arrow"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="btt-neon-arrow" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#00ffd8"></stop>
+        <stop offset="1" stop-color="#0af"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M12 19V5M5 12l7-7 7 7"></path>
+  </svg>
+  <span class="back-to-top-label" aria-hidden="true">
+    Topo
+  </span>
+</a>

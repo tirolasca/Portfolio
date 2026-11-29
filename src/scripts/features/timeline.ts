@@ -10,7 +10,7 @@ export function initTimelineProgress() {
     const total = rect.height + vh * 0.5;
     const scrolled = vh * 0.75 - rect.top;
     const progress = Math.min(1, Math.max(0, scrolled / total));
-    timeline.style.setProperty("--timeline-fill", progress * 100 + "%");
+    timeline.style.setProperty("--timeline-progress", progress.toFixed(4));
     ticking = false;
   }
   function onScroll() {

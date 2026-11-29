@@ -88,20 +88,6 @@ body.booting {
   transform: scale(1.05);
 }
 
-@keyframes neon-pulse-light {
-  0% {
-    box-shadow:
-      0 0 10px rgb(var(--accent-1-light-rgb), 0.55),
-      0 0 20px rgb(var(--accent-1-light-rgb), 0.28);
-  }
-
-  100% {
-    box-shadow:
-      0 0 16px rgb(var(--accent-1-light-rgb), 0.8),
-      0 0 32px rgb(var(--accent-1-light-rgb), 0.42);
-  }
-}
-
 .gh-info h4 {
   margin: 0;
   color: var(--text-title);

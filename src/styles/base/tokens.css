@@ -41,6 +41,14 @@
   --neon-glow: 0 0 18px var(--accent-1);
   --grad-neon-stops: #00f0d1, #00ffd8, #0af, #00f0d1;
   --grad-neon-alt-stops: #00ffe0, #00bfae, #0af, #00ffe0;
+  --page-gradient: linear-gradient(
+    -45deg,
+    #d6f5f0,
+    #bce6eb,
+    #98dce6,
+    #e6fafa,
+    #a8e6cf
+  );
   --glass-bg: rgb(255 255 255 / 42%);
   --glass-border: rgb(var(--accent-1-light-rgb), 0.22);
   --glass-shadow:
@@ -59,6 +67,14 @@
 }
 
 .dark {
+  --page-gradient: linear-gradient(
+    -45deg,
+    #021210,
+    #002b2e,
+    #004f52,
+    #00162b,
+    #00385c
+  );
   --modal-bg: rgb(7 24 28 / 94%);
   --modal-glass-bg: rgb(6 22 26 / 60%);
   --modal-scrim: rgb(0 0 0 / 55%);
@@ -88,14 +104,7 @@ body::before {
   width: 100vw;
   height: 100vh;
   z-index: -1;
-  background: linear-gradient(
-    -45deg,
-    #d6f5f0,
-    #bce6eb,
-    #98dce6,
-    #e6fafa,
-    #a8e6cf
-  );
+  background-image: var(--page-gradient);
   background-size: 400% 400%;
   animation: bg-animation 18s ease infinite;
   will-change: background-position;
@@ -114,15 +123,4 @@ body::before {
   100% {
     background-position: 0% 50%;
   }
-}
-
-html.dark body::before {
-  background-image: linear-gradient(
-    -45deg,
-    #021210,
-    #002b2e,
-    #004f52,
-    #00162b,
-    #00385c
-  );
 }
