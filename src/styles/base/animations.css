@@ -109,16 +109,6 @@
 
 /* O brilho permanece estático na camada ::before; só a opacidade pulsa,
    evitando repintar sombras grandes a cada quadro. */
-@keyframes neon-pulse-ultra {
-  from {
-    opacity: 0.55;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes neon-title-pulse {
   0%,
   100% {
@@ -194,21 +184,6 @@
 
   50% {
     background-position: 100% 50%;
-  }
-}
-
-@keyframes float-rotate {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-
-  25% {
-    transform: translateY(-4px) rotate(-6deg);
-  }
-
-  75% {
-    transform: translateY(-4px) rotate(6deg);
   }
 }
 

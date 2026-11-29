@@ -144,6 +144,10 @@
   --fa: "\f019";
 }
 
+.fa-lock {
+  --fa: "\f023";
+}
+
 .fa-flag {
   --fa: "\f024";
 }
@@ -380,6 +384,10 @@
   --fa: "\f3c5";
 }
 
+.fa-shield-halved {
+  --fa: "\f3ed";
+}
+
 .fa-dumbbell {
   --fa: "\f44b";
 }
@@ -420,6 +428,10 @@
   --fa: "\f54e";
 }
 
+.fa-award {
+  --fa: "\f559";
+}
+
 .fa-file-arrow-down {
   --fa: "\f56d";
 }
@@ -430,6 +442,10 @@
 
 .fa-laptop-code {
   --fa: "\f5fc";
+}
+
+.fa-gauge-high {
+  --fa: "\f625";
 }
 
 .fa-square-root-variable {

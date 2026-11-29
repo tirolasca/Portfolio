@@ -47,7 +47,7 @@
     "astro": "^7.4.13",
     "chart.js": "^4.6.2",
     "parse5": "^8.1.1",
-    "swiper": "^14.4.0",
+    "swiper": "^14.5.0",
     "web-vitals": "^6.2.3"
   },
   "devDependencies": {
@@ -61,7 +61,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "badge-maker": "^6.0.0",
     "cspell": "^10.5.2",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "fast-check": "^4.11.0",

@@ -8,47 +8,60 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 0%;
+  width: 100%;
   height: 3px;
   z-index: 1000;
   background: linear-gradient(90deg, var(--grad-neon-stops));
   background-size: 300% 100%;
   box-shadow: 0 0 6px rgb(var(--accent-neon-rgb), 0.5);
-  transition: width 0.1s ease-out;
+
+  /* `scaleX` (composto) em vez de animar `width` (layout a cada rolagem) */
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+  transition: transform 0.1s ease-out;
   pointer-events: none;
 }
 
-/* Botão voltar ao topo */
+/* Botão voltar ao topo
+   - Anel de progresso da leitura (SVG, atualizado por back-to-top.ts).
+   - Só `opacity`/`transform`/`translate` animam (compostos na GPU); nada de
+     animar `box-shadow`, `filter` ou `background-position` em loop.
+   - `--btt-lift` sobe o botão quando o rodapé entra na tela (via `translate`,
+     que não força layout). `--btt-offset` é o preenchimento do anel (0-100). */
 
 .back-to-top {
+  --btt-size: 46px;
+  --btt-gap: 20px;
+  --btt-lift: 0px;
+  --btt-offset: 100;
+
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--glass-border);
+  right: calc(var(--btt-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--btt-gap) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: var(--btt-size);
+  height: var(--btt-size);
   border-radius: 50%;
+  color: var(--accent-1-text);
   background: var(--glass-bg);
-  box-shadow: var(--glass-shadow);
+  box-shadow:
+    var(--glass-shadow),
+    0 0 6px rgb(var(--accent-neon-rgb), 0.5);
   text-decoration: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(12px);
+  translate: 0 calc(var(--btt-lift) * -1);
+  transform: translateY(14px) scale(0.85);
   z-index: 100;
   transition:
     opacity 0.3s ease,
-    visibility 0.3s ease,
-    transform 0.25s ease,
-    background-color 0.3s ease,
+    visibility 0s linear 0.3s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     box-shadow 0.25s ease,
-    border-color 0.3s ease;
+    background-color 0.25s ease;
 }
-
-/* Efeito de vidro */
 
 .back-to-top.visible {
   -webkit-backdrop-filter: var(--glass-blur);
@@ -56,47 +69,120 @@
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: none;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
-/* Pulso (tema claro). Em hover a animação sai para o brilho do :hover aparecer;
-   no tema escuro quem manda é `.dark .back-to-top.visible`. */
-.back-to-top.visible:not(:hover) {
-  animation: neon-pulse-light 1.5s infinite alternate;
+/* Halo neon: a sombra é estática e só a opacidade pulsa */
+.back-to-top::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 14px rgb(var(--accent-neon-rgb), 0.6);
+  opacity: 0.25;
+  pointer-events: none;
 }
 
-/* Seta */
+.back-to-top.visible::before {
+  animation: glow-breathe 2.4s ease-in-out infinite alternate;
+}
 
-.back-to-top::after {
-  content: "↑";
-  font-size: 1.7rem;
-  line-height: 1;
-  background: linear-gradient(90deg, var(--grad-neon-alt-stops));
-  background-size: 400% 400%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation:
-    float-rotate 3s ease-in-out infinite,
-    gradient-flow 2.5s linear infinite;
+/* Anel de progresso */
+.back-to-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.back-to-top-ring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.back-to-top-track {
+  stroke: rgb(var(--accent-1-light-rgb), 0.2);
+}
+
+/* neon igual ao da barra de leitura: degradê + brilho (estático; só o
+   preenchimento do anel muda com a rolagem) */
+.back-to-top-progress {
+  stroke: url("#btt-neon-ring");
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--btt-offset);
+  filter: drop-shadow(0 0 3px rgb(var(--accent-neon-rgb), 0.85));
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+/* Seta (SVG nítido em qualquer escala) */
+.back-to-top-arrow {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgb(var(--accent-neon-rgb), 0.55));
   transition: transform 0.25s ease;
 }
 
-/* Hover */
-
-.back-to-top:hover {
-  background: rgb(255 255 255 / 85%);
-  transform: translateY(-2px) scale(1.05);
-  box-shadow:
-    0 6px 16px rgb(var(--shadow-teal-rgb), 0.2),
-    0 0 25px rgb(var(--accent-1-light-rgb), 0.35);
+/* Rótulo ao passar o mouse ou focar (só desktop) */
+.back-to-top-label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 4px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
-.back-to-top:hover::after {
-  transform: translateY(-3px) scale(1.3);
+@media (hover: hover) {
+  .back-to-top:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 16px rgb(var(--shadow-teal-rgb), 0.2),
+      0 0 22px rgb(var(--accent-1-light-rgb), 0.35);
+  }
+
+  .back-to-top:hover .back-to-top-arrow {
+    transform: translateY(-2px);
+  }
+
+  .back-to-top:hover .back-to-top-label,
+  .back-to-top:focus-visible .back-to-top-label {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
 }
 
-/* Foco acessível */
+.back-to-top:active {
+  transform: scale(0.94);
+}
 
 .back-to-top:focus-visible {
   outline: 2px solid var(--accent-neon);
@@ -109,22 +195,22 @@
 
 @media (width <= 768px) {
   .back-to-top {
-    width: 36px;
-    height: 36px;
-    right: 12px;
-    bottom: 12px;
+    --btt-size: 44px; /* alvo de toque confortável (WCAG 2.5.5) */
+    --btt-gap: 12px;
+
     z-index: 999;
   }
 
-  .back-to-top::after {
-    font-size: 1.2rem;
+  .back-to-top-label {
+    display: none;
   }
 }
 
 /* ==========================================================================
-   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ACESSIBILIDADE
    ========================================================================== */
 
+/* Movimento reduzido: o botão continua aparecendo e funcionando, só sem animar */
 @media (prefers-reduced-motion: reduce) {
   #reading-progress {
     animation: none;
@@ -133,23 +219,46 @@
 
   .back-to-top,
   .back-to-top::before,
-  .back-to-top::after {
+  .back-to-top::after,
+  .back-to-top-progress,
+  .back-to-top-arrow,
+  .back-to-top-label {
     animation: none !important;
     transition: none !important;
   }
 
-  /* Maior especificidade que .back-to-top.visible:not(:hover). */
   .back-to-top.visible,
   .back-to-top.visible::before,
-  .back-to-top.visible::after {
+  .back-to-top:hover,
+  .back-to-top:hover .back-to-top-arrow {
     animation: none !important;
-  }
-
-  .back-to-top:hover {
     transform: none;
   }
+}
 
-  .back-to-top:hover::after {
-    transform: none;
+/* Modo de alto contraste: usa as cores do sistema */
+@media (forced-colors: active) {
+  .back-to-top {
+    border: 2px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .back-to-top-track {
+    stroke: GrayText;
+  }
+
+  .back-to-top-progress {
+    stroke: Highlight;
+  }
+
+  .back-to-top::before {
+    display: none;
+  }
+}
+
+@media print {
+  .back-to-top {
+    display: none;
   }
 }

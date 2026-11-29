@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import {
+  lighthouseCategories,
+  lighthousePages,
+  metricBadgeGroups,
+  openssfBestPractices,
+  resolveBadges,
+} from "./metrics";
+
+describe("dados de métricas", () => {
+  it("todos os badges dos grupos existem em skills.ts", () => {
+    for (const group of metricBadgeGroups) {
+      expect(() => resolveBadges(group.names)).not.toThrow();
+      expect(resolveBadges(group.names)).toHaveLength(group.names.length);
+    }
+  });
+
+  it("resolveBadges falha com nome inexistente", () => {
+    expect(() => resolveBadges(["Tecnologia Inventada"])).toThrow(/não existe/);
+  });
+
+  it("não repete badge dentro do mesmo grupo", () => {
+    for (const group of metricBadgeGroups) {
+      const lower = group.names.map((name) => name.toLowerCase());
+      expect(new Set(lower).size).toBe(lower.length);
+    }
+  });
+
+  it("notas do Lighthouse ficam entre 0 e 100 e cobrem as 4 categorias", () => {
+    for (const page of lighthousePages) {
+      for (const { key } of lighthouseCategories) {
+        const value = page.scores[key];
+        expect(Number.isInteger(value)).toBe(true);
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  it("OpenSSF: critérios atendidos não passam do total", () => {
+    expect(openssfBestPractices.criteriaMet).toBeLessThanOrEqual(
+      openssfBestPractices.criteriaTotal,
+    );
+  });
+});

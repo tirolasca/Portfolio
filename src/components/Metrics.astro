@@ -1,0 +1,210 @@
+---
+import SkillBadges from "./SkillBadges.astro";
+import {
+  lighthouseCategories,
+  lighthousePages,
+  metricBadgeGroups,
+  openssfBaseline as baseline,
+  openssfBestPractices as openssf,
+  repositoryUrl,
+  resolveBadges,
+  scorecardViewerUrl,
+} from "../data/metrics";
+import { fetchScorecard } from "../lib/scorecard";
+
+/** Nota do Scorecard buscada no build; `null` se a API estiver indisponível. */
+const scorecard = await fetchScorecard();
+
+/** Faixas de cor iguais às do Lighthouse. */
+const tone = (value: number) =>
+  value >= 90 ? "good" : value >= 50 ? "average" : "poor";
+
+const dateFormat = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+const formatDate = (iso: string) => dateFormat.format(new Date(iso));
+
+const criteriaPercent = Math.round(
+  (openssf.criteriaMet / openssf.criteriaTotal) * 100,
+);
+---
+
+<section class="metrics-section" id="metricas" data-reveal="fade-up">
+  <div class="container">
+    <h3 class="titulo-metricas">
+      <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+      <span class="cyber-glitch" data-text="Métricas e Certificações">
+        Métricas e Certificações
+      </span>
+    </h3>
+
+    <p class="metrics-lead">
+      Este portfólio é código aberto e mede a própria qualidade. Aqui estão os
+      números e selos do projeto.
+    </p>
+
+    <div class="metrics-grid">
+      <article class="metric-card metric-lighthouse glow-card">
+        <h4>
+          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Lighthouse
+        </h4>
+
+        {lighthousePages.map((page) => (
+          <div class="lh-page">
+            <p class="lh-page-label">
+              <a href={page.href}>{page.label}</a>
+            </p>
+            <ul class="lh-gauges">
+              {lighthouseCategories.map(({ key, label }) => {
+                const value = page.scores[key];
+                return (
+                  <li
+                    class={`lh-gauge ${tone(value)}`}
+                    style={`--off:${100 - value}`}
+                  >
+                    <svg
+                      viewBox="0 0 100 100"
+                      role="img"
+                      aria-label={`${label} de ${page.label}: ${value} de 100`}
+                    >
+                      <circle class="lh-track" cx="50" cy="50" r="44" />
+                      <circle
+                        class="lh-fill"
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        pathLength="100"
+                      />
+                      <text x="50" y="50" aria-hidden="true">
+                        {value}
+                      </text>
+                    </svg>
+                    <span class="lh-label">{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </article>
+
+      <article class="metric-card metric-openssf glow-card">
+        <h4>
+          <i class="fa-solid fa-award" aria-hidden="true"></i> OpenSSF Best
+          Practices
+        </h4>
+        <p class="metric-big">
+          <span class="metric-level">{openssf.level}</span>
+          <span class="metric-sub">{criteriaPercent}%</span>
+        </p>
+        <div
+          class="metric-bar"
+          role="img"
+          aria-label={`${openssf.criteriaMet} de ${openssf.criteriaTotal} critérios atendidos`}
+        >
+          <span style={`width:${criteriaPercent}%`}></span>
+        </div>
+        <p class="metric-note">
+          {openssf.criteriaMet} de {openssf.criteriaTotal} critérios atendidos.
+          Selo conquistado em{" "}
+          <time
+            datetime={openssf.achievedAt}
+          >{`${formatDate(openssf.achievedAt)}.`}</time>
+        </p>
+        <p class="metric-note">
+          Série <strong>Baseline</strong>: nível {baseline.level} conquistado.
+          <a
+            class="metric-link inline"
+            href={baseline.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver baseline
+          </a>
+        </p>
+        <a
+          class="metric-link"
+          href={openssf.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver certificação OpenSSF Best Practices (abre em nova aba)"
+        >
+          Ver certificação
+          <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </article>
+
+      <article class="metric-card metric-scorecard glow-card">
+        <h4>
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> OpenSSF
+          Scorecard
+        </h4>
+        {scorecard ? (
+          <>
+            <p class="metric-big">
+              <span class="metric-level">{scorecard.score.toFixed(1)}</span>
+              <span class="metric-sub">/ 10</span>
+            </p>
+            {scorecard.date ? (
+              <p class="metric-note">
+                Análise automática da segurança do repositório, de{" "}
+                <time
+                  datetime={scorecard.date}
+                >{`${formatDate(scorecard.date)}.`}</time>
+              </p>
+            ) : (
+              <p class="metric-note">
+                Análise automática da segurança do repositório.
+              </p>
+            )}
+          </>
+        ) : (
+          <p class="metric-note">
+            Análise automática e semanal da segurança do repositório. Veja a
+            nota atual no relatório.
+          </p>
+        )}
+        <a
+          class="metric-link"
+          href={scorecardViewerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ver relatório do OpenSSF Scorecard (abre em nova aba)"
+        >
+          Ver relatório
+          <i
+            class="fa-solid fa-arrow-up-right-from-square"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </article>
+
+      <article class="metric-card metric-wide glow-card">
+        {metricBadgeGroups.map((group, index) => (
+          <>
+            <h4 class={index > 0 ? "metric-subtitle" : undefined}>
+              <i class={group.icon} aria-hidden="true" /> {group.title}
+            </h4>
+            <SkillBadges badges={resolveBadges(group.names)} />
+          </>
+        ))}
+        <p class="metric-note">
+          Código aberto sob licença MIT.
+          <a
+            class="metric-link inline"
+            href={repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ver o repositório no GitHub (abre em nova aba)"
+          >
+            Ver o repositório
+          </a>
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

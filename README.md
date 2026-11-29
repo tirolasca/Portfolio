@@ -15,6 +15,10 @@ Uma experiência digital que combina desempenho, acessibilidade, interatividade 
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?style=flat&logo=vercel&logoColor=white)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17020/badge)](https://www.bestpractices.dev/projects/17020)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/17020/baseline)](https://www.bestpractices.dev/projects/17020)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tirolasca/Portfolio/badge)](https://scorecard.dev/viewer/?uri=github.com/tirolasca/Portfolio)
+
 <img src="docs/preview.webp" alt="Prévia da página inicial do portfólio" width="760" />
 
 <img src="https://raw.githubusercontent.com/tirolasca/tirolasca/main/assets/divider.svg" alt="" width="100%">
@@ -116,6 +120,7 @@ Os projetos são organizados em uma coleção de conteúdo do Astro. Cada projet
 ![Gitleaks](https://img.shields.io/badge/Gitleaks-181717?style=for-the-badge&logo=git&logoColor=white)
 ![zizmor](https://img.shields.io/badge/zizmor-181717?style=for-the-badge&logo=github&logoColor=white)
 ![OpenSSF Scorecard](https://img.shields.io/badge/OpenSSF%20Scorecard-1F6FEB?style=for-the-badge&logo=openssf&logoColor=white)
+![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-00549E?style=for-the-badge&logo=owasp&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
 ### Visão técnica por camada
@@ -131,7 +136,7 @@ Os projetos são organizados em uma coleção de conteúdo do Astro. Cada projet
 | **Testes**           | Vitest, fast-check, happy-dom, Playwright e axe-core.             |
 | **Qualidade**        | ESLint, Stylelint, Prettier, CSpell e Knip.                       |
 | **Desempenho**       | Lighthouse CI, size-limit, Linkinator e Sonda.                    |
-| **Segurança**        | CodeQL, zizmor, OSV-Scanner, Gitleaks e Dependabot.               |
+| **Segurança**        | CodeQL, zizmor, OSV-Scanner, Gitleaks, OWASP ZAP e Dependabot.    |
 | **CI/CD**            | GitHub Actions e deploy na Vercel.                                |
 | **SEO**              | Sitemap, canonical, Open Graph, Twitter Cards e JSON-LD.          |
 
@@ -328,7 +333,7 @@ O projeto utiliza a arquitetura de componentes do Astro, separando conteúdo, in
 ```text
 Portfolio/
 ├── .github/
-│   └── workflows/             # CI, CodeQL, zizmor, OSV, Gitleaks e Scorecard
+│   └── workflows/             # CI, CodeQL, zizmor, OSV, Gitleaks, Scorecard e ZAP
 ├── docs/                      # Documentação técnica e imagens
 ├── public/                    # Arquivos públicos, favicons, manifest e currículo
 ├── scripts/
@@ -475,14 +480,16 @@ Os testes E2E também verificam aspectos relacionados à estrutura e aos metadad
 
 A segurança é tratada em diferentes etapas do desenvolvimento e da integração contínua.
 
-| Ferramenta            | Finalidade                                                                 |
-| --------------------- | -------------------------------------------------------------------------- |
-| **CodeQL**            | Análise estática do código JavaScript e TypeScript.                        |
-| **Dependabot**        | Identificação e atualização de dependências vulneráveis ou desatualizadas. |
-| **OSV-Scanner**       | Verificação de vulnerabilidades conhecidas nas dependências.               |
-| **Gitleaks**          | Detecção de possíveis segredos e credenciais no repositório.               |
-| **zizmor**            | Análise de segurança dos workflows do GitHub Actions.                      |
-| **OpenSSF Scorecard** | Avaliação automatizada de práticas de segurança do repositório.            |
+| Ferramenta                 | Finalidade                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| **CodeQL**                 | Análise estática do código JavaScript e TypeScript.                                              |
+| **Dependabot**             | Identificação e atualização de dependências vulneráveis ou desatualizadas.                       |
+| **OSV-Scanner**            | Verificação de vulnerabilidades conhecidas nas dependências.                                     |
+| **Gitleaks**               | Detecção de possíveis segredos e credenciais no repositório.                                     |
+| **zizmor**                 | Análise de segurança dos workflows do GitHub Actions.                                            |
+| **OpenSSF Scorecard**      | Avaliação automatizada de práticas de segurança do repositório.                                  |
+| **OWASP ZAP**              | Varredura passiva semanal do site publicado (cabeçalhos, CSP, cookies).                          |
+| **OpenSSF Best Practices** | Selo nível _passing_ (67 de 67 critérios), conquistado em 25/11/2026, e selo _baseline_ nível 1. |
 
 ### Outras medidas
 

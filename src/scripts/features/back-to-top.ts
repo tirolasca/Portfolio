@@ -1,40 +1,83 @@
 import { scrollBehavior } from "../state";
 
+/**
+ * Botão "voltar ao topo" com anel de progresso da leitura.
+ *
+ * - Leituras de layout primeiro e escritas depois, uma vez por quadro (rAF).
+ * - O rodapé é observado com IntersectionObserver: só medimos a posição dele
+ *   enquanto está na tela, em vez de ler a geometria a cada evento de rolagem.
+ * - O botão sobe via `--btt-lift` (propriedade CSS `translate`, sem layout).
+ * - Ao ativar, a rolagem respeita `prefers-reduced-motion` e o foco vai para o
+ *   início da página, para quem navega por teclado continuar de lá.
+ */
 export function initBackToTop() {
-  const backToTop = document.querySelector<HTMLElement>(".back-to-top");
-
-  if (!backToTop) return;
+  const button = document.querySelector<HTMLAnchorElement>(".back-to-top");
+  if (!button) return;
 
   const footer = document.querySelector<HTMLElement>(".site-footer, footer");
+  const root = document.documentElement;
 
-  /**
-   * Como o botão usa position: fixed, só o elevamos quando o rodapé entra
-   * na viewport. A distância restante do documento não é um bottom válido.
-   * O deslocamento-base permanece definido no CSS para desktop e mobile.
-   */
-  const updatePosition = () => {
-    const footerTop = footer?.getBoundingClientRect().top ?? Infinity;
-    const overlap = Math.max(0, window.innerHeight - footerTop);
+  /** Altura mínima de rolagem para o botão aparecer. */
+  const SHOW_AFTER_PX = 300;
 
-    if (overlap > 0) {
-      backToTop.style.bottom = `calc(var(--back-to-top-offset, 20px) + ${Math.ceil(overlap)}px)`;
-    } else {
-      backToTop.style.removeProperty("bottom");
-    }
+  let footerInView = false;
+  let frame = 0;
+
+  const update = () => {
+    frame = 0;
+
+    // leituras
+    const scrollY = window.scrollY;
+    const viewport = window.innerHeight;
+    const scrollable = root.scrollHeight - viewport;
+    const progress =
+      scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
+    const lift =
+      footerInView && footer
+        ? Math.max(0, viewport - footer.getBoundingClientRect().top)
+        : 0;
+
+    // escritas
+    button.classList.toggle(
+      "visible",
+      scrollY > Math.max(SHOW_AFTER_PX, viewport * 0.5),
+    );
+    button.style.setProperty("--btt-offset", (100 - progress * 100).toFixed(1));
+    button.style.setProperty("--btt-lift", `${Math.ceil(lift)}px`);
   };
 
-  const updateVisibility = () => {
-    backToTop.classList.toggle("visible", window.scrollY > 200);
-    updatePosition();
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
   };
 
-  window.addEventListener("scroll", updateVisibility, { passive: true });
-  window.addEventListener("resize", updatePosition, { passive: true });
+  if (footer && "IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      footerInView = entries.some((entry) => entry.isIntersecting);
+      schedule();
+    }).observe(footer);
+  }
 
-  updateVisibility();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+  update();
 
-  backToTop.addEventListener("click", (event) => {
+  button.addEventListener("click", (event) => {
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: scrollBehavior() });
+
+    // leva o foco ao início (sem rolar de novo) para teclado e leitores de tela
+    const id = button.getAttribute("href")?.replace(/^#/, "");
+    const target = id ? document.getElementById(id) : null;
+    if (target) {
+      if (!target.hasAttribute("tabindex")) {
+        target.setAttribute("tabindex", "-1");
+        target.addEventListener(
+          "blur",
+          () => target.removeAttribute("tabindex"),
+          { once: true },
+        );
+      }
+      target.focus({ preventScroll: true });
+    }
   });
 }
