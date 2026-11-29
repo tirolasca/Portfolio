@@ -21,6 +21,7 @@ jobs:
       attestations: write # gravar a atestação
     env:
       TAG: ${{ github.ref_name }}
+
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,13 +30,16 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
+          package-manager-cache: false
 
       - name: Gerar pacote, SBOM e SHA256SUMS
         run: |
           mkdir release
           git archive --format=tar.gz --prefix="portfolio-${TAG}/" -o "release/portfolio-${TAG}.tar.gz" "${TAG}"
+
           # SBOM CycloneDX só das dependências de produção, lido do package-lock.json
           npm sbom --sbom-format cyclonedx --package-lock-only --omit=dev > "release/portfolio-${TAG}.sbom.cdx.json"
+
           cd release
           sha256sum "portfolio-${TAG}.tar.gz" "portfolio-${TAG}.sbom.cdx.json" > SHA256SUMS
           cat SHA256SUMS
