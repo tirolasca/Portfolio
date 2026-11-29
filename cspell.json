@@ -18,6 +18,14 @@
   // nomes próprios, termos técnicos, slugs do Simple Icons e ids sem acento
   // (curriculo, conteudo, formacao). Palavra nova que seja legítima entra aqui.
   "words": [
+    "signoff",
+    "Sigstore",
+    "SBOM",
+    "sbom",
+    "cyclonedx",
+    "gpgsign",
+    "signingkey",
+    "CycloneDX",
     "activedescendant",
     "adblock",
     "aerocode",
@@ -148,6 +156,10 @@
     "owasp",
     "canva",
     "trello",
-    "figma"
+    "figma",
+    "sublicensable",
+    "Kharlampidi",
+    "Packagist",
+    "simpleicons"
   ]
 }

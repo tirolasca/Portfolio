@@ -33,7 +33,23 @@ const LABELS = [
   "Mobile",
   "IA & Automação",
 ];
-const VALUES = [8.5, 8, 8.5, 7.5, 5.5, 5, 6.5, 8];
+/**
+ * Autoavaliação de 0 a 10, na mesma ordem de LABELS. Só mudam aqui as áreas com
+ * evidência verificável neste repositório; as demais ficam como estavam e não
+ * devem ser alteradas sem evidência em algum projeto.
+ *
+ * - Frontend 9: Astro 7 + TypeScript estrito, CSS modular com dois temas,
+ *   acessibilidade verificada com axe (Playwright), Lighthouse 97–100 e CI com
+ *   orçamento de tamanho. Não chega a 10: faltam testes com usuários reais e
+ *   uma bateria de testes visuais.
+ * - DevOps 6.5: sete workflows (CI com lint, testes, build, size-limit, links,
+ *   E2E e Lighthouse CI; CodeQL, OSV-Scanner, Gitleaks, zizmor, Scorecard e ZAP),
+ *   Dependabot com cooldown e actions fixadas por SHA. Não há infraestrutura
+ *   própria, containers nem releases assinadas, por isso não passa disso.
+ * - Backend, Banco de Dados, Cloud, Mobile e IA: este repositório é um site
+ *   estático e não evidencia essas áreas, então os valores foram mantidos.
+ */
+const VALUES = [9, 8, 8.5, 7.5, 5.5, 6.5, 6.5, 8];
 const FONT = "'Inter', sans-serif";
 
 /** O tema escuro é uma classe no <html> (veja core/theme.ts). */

@@ -68,6 +68,9 @@ function init() {
       m.initSkillConstellation(),
     ),
   );
+  whenNear(".lh-gauges", () =>
+    import("./features/lighthouse-tips").then((m) => m.initLighthouseTips()),
+  );
   whenNear("#swotChart", () =>
     import("./features/swot-chart").then((m) => m.initSwotChart()),
   );

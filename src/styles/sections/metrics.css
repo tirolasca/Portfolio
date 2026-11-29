@@ -42,15 +42,45 @@
 .metric-card h4 {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
   font-size: 1.05rem;
-  color: var(--accent-1-text);
+  font-weight: 700;
+
+  /* mesma cor de título dos cards de habilidades (o tema escuro troca abaixo) */
+  color: #004b45;
+}
+
+/* Ícone em caixa tingida, igual ao `.skill-card-icon` das habilidades:
+   a cor vem do título (currentcolor), então segue o tema claro e o escuro. */
+.metric-card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentcolor 22%, transparent);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.metric-card:hover .metric-card-icon {
+  transform: rotate(-6deg) scale(1.08);
+  background: color-mix(in srgb, currentcolor 20%, transparent);
 }
 
 .metric-lighthouse,
 .metric-wide {
   grid-column: 1 / -1;
+}
+
+/* a explicação do Lighthouse sobrepõe os cards seguintes */
+.metric-lighthouse {
+  z-index: 5;
 }
 
 .metric-subtitle {
@@ -75,6 +105,7 @@
 }
 
 .lh-gauges {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
@@ -98,6 +129,88 @@
 
 .lh-gauge.poor {
   --lh-color: #ff4e42;
+}
+
+/* o gauge inteiro é um botão: foco, hover e toque abrem a explicação */
+.lh-trigger {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: help;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lh-trigger:focus-visible {
+  outline: 2px solid var(--accent-neon);
+  outline-offset: 2px;
+}
+
+.lh-gauge:hover .lh-trigger,
+.lh-gauge.open .lh-trigger {
+  border-color: rgb(var(--accent-1-light-rgb), 0.45);
+  background: rgb(var(--accent-1-light-rgb), 0.08);
+  transform: translateY(-2px);
+}
+
+.lh-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  gap: 6px;
+  max-height: min(60vh, 26rem);
+  padding: 14px 16px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 28%);
+  color: var(--text-main);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  text-align: left;
+
+  /* sem `visibility: hidden`, para o leitor de tela ler pela descrição do botão */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.lh-tip p {
+  margin: 0;
+}
+
+.lh-tip-title {
+  font-weight: 700;
+  color: var(--text-title);
+}
+
+.lh-tip-source {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+}
+
+.lh-gauge:hover .lh-tip,
+.lh-gauge:focus-within .lh-tip,
+.lh-gauge.open .lh-tip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 
 .lh-gauge svg {
@@ -205,6 +318,26 @@
   outline: 2px solid var(--accent-neon);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-trigger,
+  .lh-tip,
+  .metric-card-icon {
+    transition: none;
+  }
+
+  .lh-gauge:hover .lh-trigger,
+  .lh-gauge.open .lh-trigger,
+  .metric-card:hover .metric-card-icon {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lh-tip {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* ---------- Responsivo ---------- */

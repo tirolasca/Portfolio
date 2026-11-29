@@ -93,6 +93,34 @@
   animation: glow-breathe 2.4s ease-in-out infinite alternate;
 }
 
+/* Arco neon que percorre o círculo de percurso. É um gradiente cônico
+   recortado em anel; só `transform` anima, então fica na GPU. */
+.back-to-top::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 62%,
+    rgb(var(--accent-neon-rgb), 0.15) 74%,
+    rgb(var(--accent-neon-rgb), 0.95) 98%,
+    transparent 100%
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 3px),
+    #000 calc(100% - 2.5px)
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.back-to-top.visible::after {
+  opacity: 0.85;
+  animation: btt-sweep 3.2s linear infinite;
+}
+
 /* Anel de progresso */
 .back-to-top-ring {
   position: absolute;
@@ -135,8 +163,29 @@
   stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  filter: drop-shadow(0 0 3px rgb(var(--accent-neon-rgb), 0.55));
+  filter: drop-shadow(0 0 4px rgb(var(--accent-neon-rgb), 0.7));
   transition: transform 0.25s ease;
+}
+
+.back-to-top.visible .back-to-top-arrow {
+  animation: btt-arrow-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes btt-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes btt-arrow-pulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-1.5px) scale(1.08);
+  }
 }
 
 /* Rótulo ao passar o mouse ou focar (só desktop) */
@@ -169,8 +218,13 @@
       0 0 22px rgb(var(--accent-1-light-rgb), 0.35);
   }
 
-  .back-to-top:hover .back-to-top-arrow {
-    transform: translateY(-2px);
+  .back-to-top.visible:hover::after {
+    opacity: 1;
+    animation-duration: 1.4s;
+  }
+
+  .back-to-top.visible:hover .back-to-top-arrow {
+    animation-duration: 1.2s;
   }
 
   .back-to-top:hover .back-to-top-label,
@@ -187,6 +241,11 @@
 .back-to-top:focus-visible {
   outline: 2px solid var(--accent-neon);
   outline-offset: 4px;
+}
+
+.back-to-top.visible:focus-visible::after {
+  opacity: 1;
+  animation-duration: 1.4s;
 }
 
 /* ==========================================================================
@@ -234,6 +293,16 @@
     animation: none !important;
     transform: none;
   }
+
+  .back-to-top::after,
+  .back-to-top.visible .back-to-top-arrow {
+    animation: none !important;
+    transform: none;
+  }
+
+  .back-to-top::after {
+    display: none;
+  }
 }
 
 /* Modo de alto contraste: usa as cores do sistema */
@@ -252,7 +321,8 @@
     stroke: Highlight;
   }
 
-  .back-to-top::before {
+  .back-to-top::before,
+  .back-to-top::after {
     display: none;
   }
 }

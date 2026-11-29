@@ -1,0 +1,32 @@
+name: Relatar um bug
+description: Algo no portfólio não funciona como esperado.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Falhas de segurança devem ser relatadas em privado (veja a SECURITY.md), não aqui.
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e o que era esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abrir a página...
+        2. Clicar em...
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador, sistema e tema
+      placeholder: Firefox 140, Android 15, tema escuro
+  - type: textarea
+    id: extra
+    attributes:
+      label: Capturas de tela ou mensagens do console

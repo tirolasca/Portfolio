@@ -42,6 +42,50 @@ Obrigado pelo interesse em contribuir com o **Portfolio**! Este documento descre
 
    Exemplos de prefixos: `fix/` para correções, `feat/` para funcionalidades, `docs/` para documentação, `test/` para testes e `chore/` para manutenção.
 
+## Developer Certificate of Origin (DCO)
+
+Este projeto usa o [Developer Certificate of Origin](https://developercertificate.org/) (DCO 1.1). Ao enviar uma contribuição, você declara que tem o direito de enviá-la sob a licença do projeto (MIT).
+
+Para isso, assine cada commit com `-s`, que acrescenta a linha `Signed-off-by` com o nome e o e-mail configurados no Git:
+
+```bash
+git commit -s -m "fix: descrição curta da mudança"
+```
+
+Resultado esperado no fim da mensagem do commit:
+
+```text
+Signed-off-by: Seu Nome <seu-email@exemplo.com>
+```
+
+Esqueceu de assinar? Corrija sem reescrever o histórico de outras pessoas:
+
+```bash
+# último commit
+git commit --amend -s --no-edit
+
+# vários commits da sua branch (reescreve só a sua branch, nunca a main)
+git rebase --signoff origin/main
+```
+
+> A exigência de _sign-off_ ainda **não é aplicada automaticamente**. Hoje o mantenedor confere nos Pull Requests. Para automatizar, pode-se instalar o app DCO do GitHub ou criar um workflow de verificação; isso bloquearia PRs sem assinatura, inclusive os do Dependabot, que exigiriam tratamento próprio. Por isso a automação não foi habilitada sem essa decisão.
+
+## Commits assinados
+
+Assinar o commit (`-S`) é diferente do sign-off do DCO (`-s`): a assinatura criptográfica prova **quem** fez o commit, e o GitHub mostra o selo _Verified_. É recomendada e é a prática do mantenedor. Para contribuições externas ela é opcional.
+
+Configuração com chave SSH (a mais simples):
+
+```bash
+git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+```
+
+Depois, cadastre a **mesma chave pública** em GitHub → Settings → SSH and GPG keys → New SSH key, escolhendo o tipo **Signing Key**. Para conferir localmente: `git log --show-signature -1` (para o SSH, configure também `gpg.ssh.allowedSignersFile`).
+
+Para assinar e fazer o sign-off juntos: `git commit -s -S -m "mensagem"`.
+
 ## Desenvolver e testar
 
 Faça mudanças pequenas e focadas. Preserve os padrões existentes de Astro, TypeScript estrito, acessibilidade, segurança e desempenho.
