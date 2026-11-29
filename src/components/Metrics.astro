@@ -108,9 +108,9 @@ const criteriaPercent = Math.round(
         <p class="metric-note">
           {openssf.criteriaMet} de {openssf.criteriaTotal} critérios atendidos.
           Selo conquistado em{" "}
-          <time datetime={openssf.achievedAt}>
-            {`${formatDate(openssf.achievedAt)}.`}
-          </time>
+          <time
+            datetime={openssf.achievedAt}
+          >{`${formatDate(openssf.achievedAt)}.`}</time>
         </p>
         <p class="metric-note">
           Série <strong>Baseline</strong>: nível {baseline.level} conquistado.
@@ -119,7 +119,6 @@ const criteriaPercent = Math.round(
             href={baseline.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Ver o selo OpenSSF Baseline nível ${baseline.level} (abre em nova aba)`}
           >
             Ver baseline
           </a>
@@ -153,9 +152,9 @@ const criteriaPercent = Math.round(
             {scorecard.date ? (
               <p class="metric-note">
                 Análise automática da segurança do repositório, de{" "}
-                <time datetime={scorecard.date}>
-                  {`${formatDate(scorecard.date)}.`}
-                </time>
+                <time
+                  datetime={scorecard.date}
+                >{`${formatDate(scorecard.date)}.`}</time>
               </p>
             ) : (
               <p class="metric-note">

@@ -70,18 +70,25 @@ test("badges de tecnologias vêm de uma única fonte (home e currículo iguais)"
   page,
 }) => {
   await prepare(page);
-  const alts = async (path: string) => {
+
+  const alts = async (path: string, selector: string) => {
     await page.goto(path);
+
     return page
-      .locator(".skill-badges img")
+      .locator(selector)
       .evaluateAll((imgs) =>
         imgs.map(
           (i) => `${(i as HTMLImageElement).alt}|${i.getAttribute("src")}`,
         ),
       );
   };
-  const home = await alts("/");
-  const resume = await alts("/curriculo.html");
+
+  const home = await alts("/", ".skills .skill-badges img");
+  const resume = await alts(
+    "/curriculo.html",
+    ".curriculo-page .curriculo-right .skill-badges img",
+  );
+
   expect(home.length).toBeGreaterThan(50);
   expect(resume).toEqual(home);
   expect(home.every((x) => /\|\/badges\/[a-z0-9-]+\.svg$/.test(x))).toBe(true);
