@@ -25,7 +25,8 @@ O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com
 
 - Radar de competências: Frontend de 8,5 para 9 e DevOps de 5 para 6,5, com a evidência registrada em `src/scripts/features/swot-chart.ts`; as demais áreas ficaram iguais por falta de evidência neste repositório.
 - Botão de voltar ao topo: arco neon que percorre o círculo, seta que pulsa e foco/hover mais evidentes (só `transform` e `opacity`; desligado com movimento reduzido).
-- Seção de métricas: cada indicador do Lighthouse abre uma explicação (mouse, teclado e toque) e os ícones dos cards usam o mesmo padrão das habilidades.
+- Seção de métricas: cada indicador do Lighthouse abre uma explicação em cartão (nota, o que avalia, por que não é 100 e como melhorar) por mouse, teclado e toque; o ícone do título e os ícones dos cards seguem as cores da identidade visual.
+- Orçamento de CSS do `size-limit` de 30 para 31 kB, por causa dos estilos do tooltip e do botão de voltar ao topo.
 
 ### Segurança
 

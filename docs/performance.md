@@ -119,7 +119,7 @@ npx lighthouse http://localhost:4321 --view            # mobile
 
 | Grupo                               | Medido  | Limite |
 | ----------------------------------- | ------- | ------ |
-| CSS (total)                         | 25,5 kB | 30 kB  |
+| CSS (total)                         | 25,5 kB | 31 kB  |
 | JS de entrada (`Base`)              | 5,6 kB  | 7 kB   |
 | JS sob demanda, sem o Chart.js      | ~48 kB  | 56 kB  |
 | Chart.js (`swot-chart`, só o radar) | 55,4 kB | 62 kB  |

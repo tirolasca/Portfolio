@@ -75,6 +75,7 @@ const criteriaPercent = Math.round(
                       type="button"
                       class="lh-trigger"
                       aria-describedby={tipId}
+                      aria-label={`${label} de ${page.label}: ${value} de 100. Ver explicação`}
                     >
                       <svg viewBox="0 0 100 100" aria-hidden="true">
                         <circle class="lh-track" cx="50" cy="50" r="44" />
@@ -92,31 +93,35 @@ const criteriaPercent = Math.round(
                       <span class="lh-label">{label}</span>
                     </button>
                     <div class="lh-tip" id={tipId} role="tooltip">
-                      <p class="lh-tip-title">
-                        {label} · {value}/100
-                      </p>
-                      <p>{info.what}</p>
-                      <p>{info.measures}</p>
-                      {gap ? (
-                        <>
-                          <p>
-                            <strong>Por que não é 100:</strong> {gap.why}
-                          </p>
-                          <p>
-                            <strong>Como melhorar:</strong> {info.improve}
-                          </p>
+                      <div class="lh-tip-card">
+                        <p class="lh-tip-head">
+                          <span class="lh-tip-score">{value}</span>
+                          <span class="lh-tip-name">{label}</span>
+                        </p>
+                        <p class="lh-tip-lead">{info.what}</p>
+                        <dl class="lh-tip-list">
+                          <dt>O que avalia</dt>
+                          <dd>{info.measures}</dd>
+                          {gap ? (
+                            <>
+                              <dt class="lh-tip-gap">Por que não é 100</dt>
+                              <dd>{gap.why}</dd>
+                              <dt>Como melhorar</dt>
+                              <dd>{info.improve}</dd>
+                            </>
+                          ) : (
+                            <>
+                              <dt class="lh-tip-gap">Por que é {value}</dt>
+                              <dd>{info.perfect}</dd>
+                              <dt>Para ir além</dt>
+                              <dd>{info.improve}</dd>
+                            </>
+                          )}
+                        </dl>
+                        {gap && (
                           <p class="lh-tip-source">Fonte: {gap.evidence}</p>
-                        </>
-                      ) : (
-                        <>
-                          <p>
-                            <strong>Nota máxima:</strong> {info.perfect}
-                          </p>
-                          <p>
-                            <strong>Para ir além:</strong> {info.improve}
-                          </p>
-                        </>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </li>
                 );

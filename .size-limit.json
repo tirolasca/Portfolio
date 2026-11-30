@@ -2,7 +2,7 @@
   {
     "name": "CSS (total)",
     "path": "dist/_astro/*.css",
-    "limit": "30 kB",
+    "limit": "31 kB",
     "gzip": true
   },
   {

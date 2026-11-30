@@ -13,6 +13,18 @@
   margin-bottom: 12px;
 }
 
+/* Ícone do título na mesma cor do texto do título (e com o mesmo brilho neon) */
+.metrics-section .titulo-metricas i {
+  margin-right: 0.35em;
+  color: var(--glitch-color);
+  filter: drop-shadow(0 0 6px rgb(var(--accent-neon-rgb), 0.6));
+  transition: transform 0.3s ease;
+}
+
+.metrics-section .titulo-metricas:hover i {
+  transform: scale(1.12) rotate(-6deg);
+}
+
 .metrics-lead {
   max-width: 62ch;
   margin: 0 auto 28px;
@@ -162,24 +174,15 @@
   transform: translateY(-2px);
 }
 
+/* Camada de posição: o `padding-top` cobre o vão entre o gauge e o cartão,
+   para o mouse poder subir até o texto sem fechá-lo. */
 .lh-tip {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   right: 0;
   left: 0;
   z-index: 10;
-  display: grid;
-  gap: 6px;
-  max-height: min(60vh, 26rem);
-  padding: 14px 16px;
-  overflow-y: auto;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 28%);
-  color: var(--text-main);
-  font-size: 0.86rem;
-  line-height: 1.5;
+  padding-top: 10px;
   text-align: left;
 
   /* sem `visibility: hidden`, para o leitor de tela ler pela descrição do botão */
@@ -191,16 +194,80 @@
     transform 0.2s ease;
 }
 
-.lh-tip p {
+.lh-tip-card {
+  display: grid;
+  gap: 10px;
+  max-height: min(70vh, 30rem);
+  padding: 16px 18px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--lh-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 30%);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.lh-tip :is(p, dl, dd) {
   margin: 0;
 }
 
-.lh-tip-title {
+.lh-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lh-tip-score {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.4em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--lh-color);
+  color: #111;
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.lh-tip-name {
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-title);
 }
 
+.lh-tip-lead {
+  color: var(--text-title);
+  font-weight: 600;
+}
+
+.lh-tip-list {
+  display: grid;
+  gap: 2px;
+}
+
+.lh-tip-list dt {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-sub);
+}
+
+.lh-tip-list dt:not(:first-child) {
+  margin-top: 8px;
+}
+
+.lh-tip-list dt.lh-tip-gap {
+  color: var(--accent-1-text);
+}
+
 .lh-tip-source {
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border);
   font-size: 0.78rem;
   color: var(--text-sub);
 }
@@ -211,6 +278,32 @@
   opacity: 1;
   pointer-events: auto;
   transform: none;
+}
+
+/* Telas largas: o cartão fica sob o próprio gauge (centrado, e colado à borda
+   nos gauges das pontas). Em telas estreitas ele ocupa a largura da linha. */
+@media (width >= 641px) {
+  .lh-gauge {
+    position: relative;
+  }
+
+  .lh-tip {
+    right: auto;
+    left: 50%;
+    width: min(380px, 90vw);
+    margin-left: calc(min(380px, 90vw) / -2);
+  }
+
+  .lh-gauge:first-child .lh-tip {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .lh-gauge:last-child .lh-tip {
+    right: 0;
+    left: auto;
+    margin-left: 0;
+  }
 }
 
 .lh-gauge svg {
@@ -323,20 +416,19 @@
 @media (prefers-reduced-motion: reduce) {
   .lh-trigger,
   .lh-tip,
-  .metric-card-icon {
+  .metric-card-icon,
+  .metrics-section .titulo-metricas i {
     transition: none;
+  }
+
+  .metrics-section .titulo-metricas:hover i {
+    transform: none;
   }
 
   .lh-gauge:hover .lh-trigger,
   .lh-gauge.open .lh-trigger,
   .metric-card:hover .metric-card-icon {
     transform: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .lh-tip {
-    border: 1px solid CanvasText;
   }
 }
 
