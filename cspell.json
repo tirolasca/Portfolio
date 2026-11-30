@@ -155,6 +155,8 @@
     "sublicensable",
     "Kharlampidi",
     "Packagist",
-    "simpleicons"
+    "simpleicons",
+    "sbom",
+    "cyclonedx"
   ]
 }
