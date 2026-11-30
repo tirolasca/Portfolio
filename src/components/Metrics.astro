@@ -92,7 +92,12 @@ const criteriaPercent = Math.round(
                       </svg>
                       <span class="lh-label">{label}</span>
                     </button>
-                    <div class="lh-tip" id={tipId} role="tooltip">
+                    <div
+                      class="lh-tip"
+                      id={tipId}
+                      role="tooltip"
+                      popover="manual"
+                    >
                       <div class="lh-tip-card">
                         <p class="lh-tip-head">
                           <span class="lh-tip-score">{value}</span>

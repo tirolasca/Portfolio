@@ -174,24 +174,26 @@
   transform: translateY(-2px);
 }
 
-/* Camada de posição: o `padding-top` cobre o vão entre o gauge e o cartão,
-   para o mouse poder subir até o texto sem fechá-lo. */
+/* O cartão é um popover (camada superior do navegador): não é cortado pelo
+   `overflow` nem coberto pelos cards vizinhos. O JS define `top` e `left`. */
 .lh-tip {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  left: 0;
-  z-index: 10;
-  padding-top: 10px;
+  position: fixed;
+  inset: auto;
+  width: min(380px, calc(100vw - 24px));
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: inherit;
   text-align: left;
+}
 
-  /* sem `visibility: hidden`, para o leitor de tela ler pela descrição do botão */
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(-4px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+/* sem suporte a popover, o texto continua só como descrição do botão */
+@supports not selector(:popover-open) {
+  .lh-tip {
+    display: none;
+  }
 }
 
 .lh-tip-card {
@@ -270,40 +272,6 @@
   border-top: 1px solid var(--glass-border);
   font-size: 0.78rem;
   color: var(--text-sub);
-}
-
-.lh-gauge:hover .lh-tip,
-.lh-gauge:focus-within .lh-tip,
-.lh-gauge.open .lh-tip {
-  opacity: 1;
-  pointer-events: auto;
-  transform: none;
-}
-
-/* Telas largas: o cartão fica sob o próprio gauge (centrado, e colado à borda
-   nos gauges das pontas). Em telas estreitas ele ocupa a largura da linha. */
-@media (width >= 641px) {
-  .lh-gauge {
-    position: relative;
-  }
-
-  .lh-tip {
-    right: auto;
-    left: 50%;
-    width: min(380px, 90vw);
-    margin-left: calc(min(380px, 90vw) / -2);
-  }
-
-  .lh-gauge:first-child .lh-tip {
-    left: 0;
-    margin-left: 0;
-  }
-
-  .lh-gauge:last-child .lh-tip {
-    right: 0;
-    left: auto;
-    margin-left: 0;
-  }
 }
 
 .lh-gauge svg {
@@ -415,7 +383,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lh-trigger,
-  .lh-tip,
   .metric-card-icon,
   .metrics-section .titulo-metricas i {
     transition: none;
