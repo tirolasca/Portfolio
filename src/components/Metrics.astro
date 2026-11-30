@@ -2,6 +2,8 @@
 import SkillBadges from "./SkillBadges.astro";
 import {
   lighthouseCategories,
+  lighthouseExplanations,
+  lighthouseGapNotes,
   lighthousePages,
   metricBadgeGroups,
   openssfBaseline as baseline,
@@ -47,7 +49,10 @@ const criteriaPercent = Math.round(
     <div class="metrics-grid">
       <article class="metric-card metric-lighthouse glow-card">
         <h4>
-          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i> Lighthouse
+          <span class="metric-card-icon" aria-hidden="true">
+            <i class="fa-solid fa-gauge-high"></i>
+          </span>{" "}
+          Lighthouse
         </h4>
 
         {lighthousePages.map((page) => (
@@ -58,29 +63,70 @@ const criteriaPercent = Math.round(
             <ul class="lh-gauges">
               {lighthouseCategories.map(({ key, label }) => {
                 const value = page.scores[key];
+                const info = lighthouseExplanations[key];
+                const gap = lighthouseGapNotes[`${page.id}:${key}`];
+                const tipId = `lh-tip-${page.id}-${key}`;
                 return (
                   <li
                     class={`lh-gauge ${tone(value)}`}
                     style={`--off:${100 - value}`}
                   >
-                    <svg
-                      viewBox="0 0 100 100"
-                      role="img"
-                      aria-label={`${label} de ${page.label}: ${value} de 100`}
+                    <button
+                      type="button"
+                      class="lh-trigger"
+                      aria-describedby={tipId}
                     >
-                      <circle class="lh-track" cx="50" cy="50" r="44" />
-                      <circle
-                        class="lh-fill"
-                        cx="50"
-                        cy="50"
-                        r="44"
-                        pathLength="100"
-                      />
-                      <text x="50" y="50" aria-hidden="true">
-                        {value}
-                      </text>
-                    </svg>
-                    <span class="lh-label">{label}</span>
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <circle class="lh-track" cx="50" cy="50" r="44" />
+                        <circle
+                          class="lh-fill"
+                          cx="50"
+                          cy="50"
+                          r="44"
+                          pathLength="100"
+                        />
+                        <text x="50" y="50">
+                          {value}
+                        </text>
+                      </svg>
+                      <span class="lh-label">{label}</span>
+                    </button>
+                    <div
+                      class="lh-tip"
+                      id={tipId}
+                      role="tooltip"
+                      popover="manual"
+                    >
+                      <div class="lh-tip-card">
+                        <p class="lh-tip-head">
+                          <span class="lh-tip-score">{value}</span>
+                          <span class="lh-tip-name">{label}</span>
+                        </p>
+                        <p class="lh-tip-lead">{info.what}</p>
+                        <dl class="lh-tip-list">
+                          <dt>O que avalia</dt>
+                          <dd>{info.measures}</dd>
+                          {gap ? (
+                            <>
+                              <dt class="lh-tip-gap">Por que não é 100</dt>
+                              <dd>{gap.why}</dd>
+                              <dt>Como melhorar</dt>
+                              <dd>{info.improve}</dd>
+                            </>
+                          ) : (
+                            <>
+                              <dt class="lh-tip-gap">Por que é {value}</dt>
+                              <dd>{info.perfect}</dd>
+                              <dt>Para ir além</dt>
+                              <dd>{info.improve}</dd>
+                            </>
+                          )}
+                        </dl>
+                        {gap && (
+                          <p class="lh-tip-source">Fonte: {gap.evidence}</p>
+                        )}
+                      </div>
+                    </div>
                   </li>
                 );
               })}
@@ -91,8 +137,10 @@ const criteriaPercent = Math.round(
 
       <article class="metric-card metric-openssf glow-card">
         <h4>
-          <i class="fa-solid fa-award" aria-hidden="true"></i> OpenSSF Best
-          Practices
+          <span class="metric-card-icon" aria-hidden="true">
+            <i class="fa-solid fa-award"></i>
+          </span>{" "}
+          OpenSSF Best Practices
         </h4>
         <p class="metric-big">
           <span class="metric-level">{openssf.level}</span>
@@ -140,8 +188,10 @@ const criteriaPercent = Math.round(
 
       <article class="metric-card metric-scorecard glow-card">
         <h4>
-          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> OpenSSF
-          Scorecard
+          <span class="metric-card-icon" aria-hidden="true">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>{" "}
+          OpenSSF Scorecard
         </h4>
         {scorecard ? (
           <>
@@ -187,7 +237,10 @@ const criteriaPercent = Math.round(
         {metricBadgeGroups.map((group, index) => (
           <>
             <h4 class={index > 0 ? "metric-subtitle" : undefined}>
-              <i class={group.icon} aria-hidden="true" /> {group.title}
+              <span class="metric-card-icon" aria-hidden="true">
+                <i class={group.icon} />
+              </span>{" "}
+              {group.title}
             </h4>
             <SkillBadges badges={resolveBadges(group.names)} />
           </>

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Relatar uma vulnerabilidade (privado)
+    url: https://github.com/tirolasca/Portfolio/security/advisories/new
+    about: Não abra uma Issue pública para falhas de segurança. Veja a SECURITY.md.

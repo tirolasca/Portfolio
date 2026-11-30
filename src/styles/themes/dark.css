@@ -197,7 +197,8 @@ html.dark.show-scrollbar {
   box-shadow: var(--glass-dark-shadow);
 }
 
-.dark .skill-card h4 {
+.dark .skill-card h4,
+.dark .metric-card h4 {
   color: var(--accent-1);
 }
 

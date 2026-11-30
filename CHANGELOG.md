@@ -15,6 +15,23 @@ O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com
 - Workflow `zap.yml`: varredura passiva do OWASP ZAP no site publicado (semanal e sob demanda), com regras em `.zap/rules.tsv`.
 - Selo OpenSSF Baseline (nível 1) no `README.md` e na seção de métricas.
 
+- `GOVERNANCE.md`, com responsáveis, revisão de mudanças, acessos e evolução recomendada.
+- Diretório `LICENSES/` com os textos das licenças de terceiros distribuídos (Font Awesome, Simple Icons, Inter, Chart.js, Swiper, web-vitals e Speed Insights).
+- Documentação: `docs/usage.md` (guia de uso), `docs/dependencies.md`, `docs/architecture.md` (com diagramas Mermaid) e `docs/security-assessment.md` e `docs/openssf-compliance.md` (matriz de conformidade).
+- `CODE_OF_CONDUCT.md`, templates de Issue e de Pull Request e o workflow `release.yml` (pacote, `SHA256SUMS` SBOM CycloneDX e atestação Sigstore ao publicar uma tag `vX.Y.Z`; ainda não executado), além de `docs/releases.md` e da seção de commits assinados no `CONTRIBUTING.md`.
+- Seção sobre o DCO (`git commit -s`) no `CONTRIBUTING.md`.
+
+### Alterado
+
+- Radar de competências: Frontend de 8,5 para 9 e DevOps de 5 para 6,5, com a evidência registrada em `src/scripts/features/swot-chart.ts`; as demais áreas ficaram iguais por falta de evidência neste repositório.
+- Botão de voltar ao topo: arco neon que percorre o círculo, seta que pulsa e foco/hover mais evidentes (só `transform` e `opacity`; desligado com movimento reduzido).
+- Seção de métricas: cada indicador do Lighthouse abre uma explicação em cartão (nota, o que avalia, por que não é 100 e como melhorar) por mouse, teclado e toque; o ícone do título e os ícones dos cards seguem as cores da identidade visual.
+- Orçamento de CSS do `size-limit` de 30 para 31 kB, por causa dos estilos do tooltip e do botão de voltar ao topo.
+
+### Segurança
+
+- `SECURITY.md` ampliada com versões suportadas, prazos, classificação de severidade, divulgação responsável e comunicação de incidentes; link para `docs/security.md` corrigido (apontava para `docs/SECURITY.md`).
+
 ### Corrigido
 
 - A barra de rolagem da página não pisca mais ao chegar ao fim da página: a largura dela agora é constante, e só a cor muda ao rolar.

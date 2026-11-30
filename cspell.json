@@ -18,6 +18,8 @@
   // nomes próprios, termos técnicos, slugs do Simple Icons e ids sem acento
   // (curriculo, conteudo, formacao). Palavra nova que seja legítima entra aqui.
   "words": [
+    "signingkey",
+    "CycloneDX",
     "activedescendant",
     "adblock",
     "aerocode",
@@ -114,6 +116,7 @@
     "softskills",
     "springboot",
     "springsecurity",
+    "sigstore",
     "streamlit",
     "sympy",
     "tidb",
@@ -148,6 +151,12 @@
     "owasp",
     "canva",
     "trello",
-    "figma"
+    "figma",
+    "sublicensable",
+    "Kharlampidi",
+    "Packagist",
+    "simpleicons",
+    "sbom",
+    "cyclonedx"
   ]
 }

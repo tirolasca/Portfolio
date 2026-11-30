@@ -648,14 +648,22 @@ O projeto utiliza verificações independentes para encontrar problemas de códi
 
 ## 📚 Documentação adicional
 
-| Documento                                        | Conteúdo                                         |
-| ------------------------------------------------ | ------------------------------------------------ |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md)             | Como preparar o ambiente, testar e contribuir.   |
-| [`SECURITY.md`](SECURITY.md)                     | Como reportar vulnerabilidades de forma privada. |
-| [`docs/security.md`](docs/security.md)           | Cabeçalhos HTTP, CSP e segurança do GitHub.      |
-| [`docs/configuration.md`](docs/configuration.md) | Variáveis de ambiente e integrações externas.    |
-| [`docs/performance.md`](docs/performance.md)     | Metodologia e resultados de desempenho.          |
-| [`LICENSE`](LICENSE)                             | Termos da licença MIT.                           |
+| Documento                                                    | Conteúdo                                                                   |
+| ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md)                         | Como preparar o ambiente, testar e contribuir.                             |
+| [`SECURITY.md`](SECURITY.md)                                 | Como reportar vulnerabilidades de forma privada.                           |
+| [`docs/security.md`](docs/security.md)                       | Cabeçalhos HTTP, CSP e segurança do GitHub.                                |
+| [`docs/usage.md`](docs/usage.md)                             | Guia de uso: tema, idioma, terminal, contato e atalhos.                    |
+| [`docs/architecture.md`](docs/architecture.md)               | Arquitetura, camadas, fluxos e integrações (com diagramas).                |
+| [`docs/dependencies.md`](docs/dependencies.md)               | Seleção, instalação, atualização e auditoria de dependências.              |
+| [`docs/security-assessment.md`](docs/security-assessment.md) | Avaliação de ameaças e riscos do portfólio.                                |
+| [`docs/openssf-compliance.md`](docs/openssf-compliance.md)   | Matriz de conformidade com o OpenSSF Best Practices e o Security Baseline. |
+| [`docs/releases.md`](docs/releases.md)                       | Versionamento, SBOM, hashes e verificação das releases.                    |
+| [`docs/configuration.md`](docs/configuration.md)             | Variáveis de ambiente e integrações externas.                              |
+| [`docs/performance.md`](docs/performance.md)                 | Metodologia e resultados de desempenho.                                    |
+| [`LICENSE`](LICENSE)                                         | Termos da licença MIT.                                                     |
+| [`GOVERNANCE.md`](GOVERNANCE.md)                             | Responsáveis, revisão de mudanças e acessos.                               |
+| [`LICENSES/`](LICENSES/README.md)                            | Textos das licenças dos recursos de terceiros.                             |
 
 ## 🔭 Próximos passos
 
@@ -676,8 +684,9 @@ Entre os principais créditos:
 - **Inter** — família tipográfica, licenciada sob SIL Open Font License 1.1.
 - **Font Awesome Free** — ícones, com licenças específicas para fontes, código e recursos gráficos.
 - **Simple Icons** — logos de tecnologias, disponibilizados sob CC0.
-- **Swiper** — componentes de carrossel.
-- **Chart.js** — visualização de dados.
+- **Swiper** — componentes de carrossel (MIT).
+- **Chart.js** — visualização de dados (MIT).
+- **web-vitals** e **@vercel/speed-insights** — medição de desempenho (Apache 2.0).
 - **Playwright** e **Vitest** — ferramentas de testes.
 
 Os recursos de terceiros permanecem sujeitos às respectivas licenças e condições de uso.
@@ -688,7 +697,7 @@ Este projeto é distribuído sob a licença **MIT**.
 
 Você pode usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e vender cópias do software, desde que mantenha o aviso de copyright e o texto da licença nas cópias ou partes substanciais do software.
 
-Consulte o arquivo [`LICENSE`](LICENSE) para conhecer os termos completos.
+Consulte o arquivo [`LICENSE`](LICENSE) para conhecer os termos completos. Os textos das licenças de terceiros estão em [`LICENSES/`](LICENSES/README.md).
 
 Fontes, ícones, imagens, bibliotecas e outros recursos de terceiros continuam sujeitos às suas respectivas licenças.
 
