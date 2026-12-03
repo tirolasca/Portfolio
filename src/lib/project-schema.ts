@@ -260,8 +260,6 @@ const caseStudy = <TImage extends z.ZodType>(image: () => TImage) =>
     videos: z.array(z.object({ title: text, url: httpsUrl })).optional(),
   });
 
-export type CaseStudy = z.infer<ReturnType<typeof caseStudy<z.ZodType>>>;
-
 /**
  * Schema de um projeto. Recebe o helper `image()` do Astro para que a imagem
  * passe pelo pipeline do `astro:assets` (nos testes, basta um `z.string()`).
