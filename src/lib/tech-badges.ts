@@ -18,12 +18,14 @@ export interface TechBadge {
  * `skills.ts`: se faltar, o build falha em vez de mostrar badge quebrado.
  */
 export function techBadge(id: TechId): TechBadge {
-  const alt = TECH_LABELS[id];
+  return techBadgeByName(TECH_LABELS[id]);
+}
+
+/** Badge pelo nome exato em `skills.ts` (usado por `caseStudy.extraTech`). */
+export function techBadgeByName(alt: string): TechBadge {
   const badge = byAlt.get(alt);
   if (!badge) {
-    throw new Error(
-      `Tecnologia "${alt}" (${id}) não tem badge em src/data/skills.ts`,
-    );
+    throw new Error(`Tecnologia "${alt}" não tem badge em src/data/skills.ts`);
   }
   return {
     alt,

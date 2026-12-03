@@ -1,0 +1,95 @@
+---
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface GalleryItem {
+  image: ImageMetadata;
+  alt: string;
+  caption?: string | undefined;
+  kind: "screenshot" | "gif" | "diagram";
+}
+
+interface Props {
+  items: readonly GalleryItem[];
+}
+
+const { items } = Astro.props;
+
+const THUMB_WIDTH = 640;
+const FULL_WIDTH = 1800;
+
+/**
+ * GIF animado e SVG não passam pelo otimizador (virariam imagem estática ou
+ * seriam rasterizados): vão como estão. O resto sai em WebP, em duas larguras.
+ */
+const shots = await Promise.all(
+  items.map(async (item) => {
+    const asIs = item.kind === "gif" || item.image.format === "svg";
+    if (asIs) {
+      return {
+        ...item,
+        thumb: item.image.src,
+        full: item.image.src,
+        width: item.image.width,
+        height: item.image.height,
+      };
+    }
+    const thumb = await getImage({
+      src: item.image,
+      width: Math.min(THUMB_WIDTH, item.image.width),
+      format: "webp",
+      quality: 74,
+    });
+    const full = await getImage({
+      src: item.image,
+      width: Math.min(FULL_WIDTH, item.image.width),
+      format: "webp",
+      quality: 82,
+    });
+    return {
+      ...item,
+      thumb: thumb.src,
+      full: full.src,
+      width: thumb.attributes.width as number,
+      height: thumb.attributes.height as number,
+    };
+  }),
+);
+
+const KIND_LABEL = {
+  screenshot: "Captura de tela",
+  gif: "Animação",
+  diagram: "Diagrama",
+} as const;
+---
+
+<ul class="case-gallery" aria-label="Imagens do projeto">
+  {shots.map((shot) => (
+    <li>
+      <figure class="case-shot">
+        <a
+          class="case-shot-link"
+          href={shot.full}
+          data-lightbox
+          data-alt={shot.alt}
+          data-caption={shot.caption ?? ""}
+          aria-label={`Ampliar: ${shot.alt}`}
+        >
+          <img
+            src={shot.thumb}
+            alt=""
+            width={shot.width}
+            height={shot.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="case-shot-kind">
+            <i class="fa-solid fa-expand" aria-hidden="true" />
+            {KIND_LABEL[shot.kind]}
+          </span>
+        </a>
+        {shot.caption && <figcaption>{shot.caption}</figcaption>}
+      </figure>
+    </li>
+  ))}
+</ul>

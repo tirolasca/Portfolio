@@ -8,8 +8,14 @@ import AchievementsDrawer from "../../components/AchievementsDrawer.astro";
 import TerminalOverlay from "../../components/TerminalOverlay.astro";
 import GithubModal from "../../components/GithubModal.astro";
 import Footer from "../../components/Footer.astro";
+import CaseSections from "../../components/case/CaseSections.astro";
 import { SITE } from "../../data/site";
-import { TECH_LABELS } from "../../lib/project-schema";
+import { filledCaseSections } from "../../lib/case-study";
+import {
+  PROJECT_CATEGORY_LABELS,
+  PROJECT_STATUS_LABELS,
+  TECH_LABELS,
+} from "../../lib/project-schema";
 import { techBadge } from "../../lib/tech-badges";
 import {
   getProjects,
@@ -52,7 +58,20 @@ const { data: p } = project;
 const { Content } = await render(project);
 const summary = plainText(p.description);
 const pageUrl = new URL(projectHref(project.id), SITE.url).href;
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+const hasBody = !!project.body?.trim();
+const sections = filledCaseSections(p, hasBody);
+
+const CATEGORY_ICON = {
+  academico: "fa-solid fa-graduation-cap",
+  pessoal: "fa-solid fa-user",
+  experimental: "fa-solid fa-flask",
+  profissional: "fa-solid fa-briefcase",
+} as const;
+const STATUS_ICON = {
+  concluido: "fa-solid fa-circle-check",
+  "em-desenvolvimento": "fa-solid fa-screwdriver-wrench",
+  arquivado: "fa-solid fa-box-archive",
+} as const;
 
 const jsonLdExtra = [
   {
@@ -109,6 +128,29 @@ const jsonLdExtra = [
           <i class={p.icon} aria-hidden="true"></i>
           {p.title}
         </h2>
+
+        {(p.category || p.status) && (
+          <ul class="case-meta" aria-label="Categoria e situação">
+            {p.category && (
+              <li class="case-chip">
+                <i
+                  class={`${CATEGORY_ICON[p.category]} case-chip-icon`}
+                  aria-hidden="true"
+                />
+                {PROJECT_CATEGORY_LABELS[p.category]}
+              </li>
+            )}
+            {p.status && (
+              <li class={`case-chip case-status-${p.status}`}>
+                <i
+                  class={`${STATUS_ICON[p.status]} case-chip-icon`}
+                  aria-hidden="true"
+                />
+                {PROJECT_STATUS_LABELS[p.status]}
+              </li>
+            )}
+          </ul>
+        )}
 
         <ul class="case-tech" aria-label="Tecnologias do projeto">
           {p.tech.map((id) => {
@@ -175,53 +217,31 @@ const jsonLdExtra = [
       </figure>
 
       <div class="case-layout">
-        <div class="case-main">
-          <section class="case-panel" aria-labelledby="case-about">
-            <h3 id="case-about">
-              <i class={p.descriptionIcon} aria-hidden="true"></i>
-              Sobre o projeto
-            </h3>
-            <p set:html={p.description} />
-          </section>
+        <nav class="case-toc" aria-label="Nesta página">
+          <p class="case-toc-title" aria-hidden="true">
+            Nesta página
+          </p>
+          <ul>
+            {sections.map((sec) => (
+              <li>
+                <a
+                  class="case-toc-link"
+                  href={`#${sec.id}`}
+                  data-short={sec.short}
+                >
+                  <i class={`${sec.icon} case-toc-icon`} aria-hidden="true" />
+                  {sec.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          {project.body?.trim() && (
-            <section class="case-panel" aria-labelledby="case-study">
-              <h3 id="case-study">
-                <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
-                Estudo de caso
-              </h3>
-              <div class="case-prose">
-                <Content />
-              </div>
-            </section>
-          )}
+        <div class="case-sections">
+          <CaseSections data={p} hasBody={hasBody}>
+            <Content />
+          </CaseSections>
         </div>
-
-        <aside class="case-aside" aria-label="Ficha do projeto">
-          <section class="case-panel" aria-labelledby="case-links">
-            <h3 id="case-links">Links</h3>
-            <ul class="case-links">
-              <li>
-                <a href={p.demo} target="_blank" rel="noopener noreferrer">
-                  <i class={p.demoIcon} aria-hidden="true"></i>
-                  <span>
-                    Projeto online
-                    <small>{host(p.demo)}</small>
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a href={p.repo} target="_blank" rel="noopener noreferrer">
-                  <i class={p.repoIcon} aria-hidden="true"></i>
-                  <span>
-                    Repositório
-                    <small>{host(p.repo)}</small>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </section>
-        </aside>
       </div>
 
       <nav class="case-pager" aria-label="Outros projetos">

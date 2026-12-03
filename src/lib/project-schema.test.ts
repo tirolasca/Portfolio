@@ -35,6 +35,40 @@ describe("projectSchema", () => {
     expect(parsed.credentials).toHaveLength(1);
   });
 
+  it("estudo de caso é opcional e aceita blocos parciais", () => {
+    const parsed = schema.parse({
+      ...valid,
+      category: "academico",
+      status: "concluido",
+      caseStudy: {
+        problem: { summary: ["Texto"] },
+        gallery: [{ image: "../x.webp", alt: "Tela" }],
+      },
+    });
+    expect(parsed.caseStudy?.gallery?.[0]?.kind).toBe("screenshot");
+  });
+
+  it.each([
+    ["status desconhecido", { status: "pronto" }],
+    ["categoria desconhecida", { category: "outra" }],
+    ["docs sem https", { docs: "http://x.dev" }],
+    ["bloco vazio", { caseStudy: { problem: { summary: [] } } }],
+    [
+      "métrica sem fonte",
+      {
+        caseStudy: {
+          results: { metrics: [{ label: "a", value: "1" }] },
+        },
+      },
+    ],
+    [
+      "vídeo sem https",
+      { caseStudy: { videos: [{ title: "v", url: "http://x.dev" }] } },
+    ],
+  ])("rejeita %s", (_name, override) => {
+    expect(schema.safeParse({ ...valid, ...override }).success).toBe(false);
+  });
+
   it.each([
     ["demo sem https", { demo: "http://exemplo.dev" }],
     ["repo que não é URL", { repo: "github.com/x/y" }],

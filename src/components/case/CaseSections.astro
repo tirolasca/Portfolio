@@ -1,0 +1,385 @@
+---
+import CaseBlock from "./CaseBlock.astro";
+import CaseGallery from "./CaseGallery.astro";
+import CaseSection from "./CaseSection.astro";
+import {
+  CASE_SECTIONS,
+  filledCaseSections,
+  groupTech,
+  missingCaseSections,
+} from "../../lib/case-study";
+import type { Project } from "../../lib/projects";
+import { SOFT_SKILLS } from "../../lib/project-schema";
+import { techBadgeByName } from "../../lib/tech-badges";
+
+interface Props {
+  data: Project["data"];
+  /** o corpo Markdown do projeto tem conteúdo (seção "Notas do projeto") */
+  hasBody: boolean;
+}
+
+const { data: p, hasBody } = Astro.props;
+const c = p.caseStudy;
+
+const shown = new Set(filledCaseSections(p, hasBody).map((s) => s.id));
+const section = (id: (typeof CASE_SECTIONS)[number]["id"]) => {
+  const def = CASE_SECTIONS.find((s) => s.id === id);
+  if (!def) throw new Error(`Seção desconhecida: ${id}`);
+  return def;
+};
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+const techGroups = groupTech(p);
+// o aviso de "em preparação" só existe no desenvolvimento; o site publicado
+// esconde o que está vazio
+const todo = import.meta.env.DEV
+  ? missingCaseSections(p, hasBody).filter((t) => t !== "Notas do projeto")
+  : [];
+---
+
+{todo.length > 0 && (
+  <aside class="case-todo" aria-label="Seções ainda sem conteúdo">
+    <strong>Em preparação (aparece só no modo de desenvolvimento)</strong>
+    <p class="case-todo-text">
+      Preencha <code>caseStudy</code> no frontmatter para publicar:{" "}
+      {todo.join(", ")}.
+    </p>
+  </aside>
+)}
+
+<CaseSection {...section("sobre")}>
+  <p set:html={p.description} />
+</CaseSection>
+
+{shown.has("contexto") && c?.context && (
+  <CaseSection {...section("contexto")}>
+    <CaseBlock items={c.context.proposal} />
+    {c.context.origin && (
+      <CaseBlock title="Como surgiu a necessidade" items={c.context.origin} />
+    )}
+    {c.context.audience && (
+      <CaseBlock title="Para quem é" items={c.context.audience} list />
+    )}
+  </CaseSection>
+)}
+
+{shown.has("problema") && c?.problem && (
+  <CaseSection {...section("problema")}>
+    <CaseBlock items={c.problem.summary} />
+    <div class="case-columns">
+      {c.problem.before && (
+        <CaseBlock title="Antes da solução" items={c.problem.before} list />
+      )}
+      {c.problem.motivation && (
+        <CaseBlock title="Por que resolver" items={c.problem.motivation} list />
+      )}
+      {c.problem.needs && (
+        <CaseBlock
+          title="Necessidades e limitações"
+          items={c.problem.needs}
+          list
+        />
+      )}
+    </div>
+  </CaseSection>
+)}
+
+{shown.has("objetivos") && c?.objectives && (
+  <CaseSection {...section("objetivos")}>
+    <div class="case-columns">
+      <CaseBlock title="Principais" items={c.objectives.main} list />
+      {c.objectives.secondary && (
+        <CaseBlock title="Secundários" items={c.objectives.secondary} list />
+      )}
+    </div>
+  </CaseSection>
+)}
+
+{shown.has("solucao") && c?.solution && (
+  <CaseSection {...section("solucao")}>
+    <CaseBlock items={c.solution.summary} />
+    <div class="case-columns">
+      {c.solution.features && (
+        <CaseBlock title="Funcionalidades" items={c.solution.features} list />
+      )}
+      {c.solution.rules && (
+        <CaseBlock title="Regras de negócio" items={c.solution.rules} list />
+      )}
+      {c.solution.decisions && (
+        <CaseBlock
+          title="Decisões técnicas e arquiteturais"
+          items={c.solution.decisions}
+          list
+        />
+      )}
+      {c.solution.differentials && (
+        <CaseBlock title="Diferenciais" items={c.solution.differentials} list />
+      )}
+    </div>
+  </CaseSection>
+)}
+
+<CaseSection {...section("tecnologias")}>
+  <div class="case-tech-groups">
+    {techGroups.map((group) => (
+      <div class="case-tech-group">
+        <h4>{group.label}</h4>
+        <ul class="case-tech-list">
+          {group.items.map((item) => {
+            const badge = techBadgeByName(item.label);
+            return (
+              <li>
+                <img
+                  src={badge.src}
+                  alt={badge.alt}
+                  title={badge.alt}
+                  width={badge.width}
+                  height="28"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </div>
+</CaseSection>
+
+{shown.has("arquitetura") && c?.architecture && (
+  <CaseSection {...section("arquitetura")}>
+    <CaseBlock items={c.architecture.summary} />
+    {c.architecture.diagram && (
+      <CaseGallery
+        items={[
+          {
+            image: c.architecture.diagram.image,
+            alt: c.architecture.diagram.alt,
+            caption: c.architecture.diagram.caption,
+            kind: "diagram",
+          },
+        ]}
+      />
+    )}
+    {c.architecture.modules && (
+      <div class="case-block">
+        <h4>Serviços e módulos</h4>
+        <ul class="case-modules">
+          {c.architecture.modules.map((m) => (
+            <li>
+              <strong>{m.name}</strong>
+              <span>{m.role}</span>
+              {m.detail && <small>{m.detail}</small>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div class="case-columns">
+      {c.architecture.data && (
+        <CaseBlock
+          title="Modelagem e gestão dos dados"
+          items={c.architecture.data}
+          list
+        />
+      )}
+      {c.architecture.communication && (
+        <CaseBlock
+          title="Comunicação entre componentes"
+          items={c.architecture.communication}
+          list
+        />
+      )}
+      {c.architecture.methodology && (
+        <CaseBlock
+          title="Metodologia de desenvolvimento"
+          items={c.architecture.methodology}
+          list
+        />
+      )}
+      {c.architecture.versioning && (
+        <CaseBlock
+          title="Versionamento e colaboração"
+          items={c.architecture.versioning}
+          list
+        />
+      )}
+    </div>
+  </CaseSection>
+)}
+
+{shown.has("desafios") && c?.challenges && (
+  <CaseSection {...section("desafios")}>
+    <div class="case-challenges">
+      {c.challenges.map((ch) => (
+        <article class="case-challenge">
+          <h4>{ch.title}</h4>
+          <dl>
+            <dt>Dificuldade</dt>
+            <dd>{ch.problem}</dd>
+            {ch.why && (
+              <>
+                <dt>Por que importava</dt>
+                <dd>{ch.why}</dd>
+              </>
+            )}
+            {ch.investigation && (
+              <>
+                <dt>Como foi investigada</dt>
+                <dd>{ch.investigation}</dd>
+              </>
+            )}
+            <dt>Solução técnica</dt>
+            <dd>{ch.solution}</dd>
+            {ch.learning && (
+              <>
+                <dt>O que foi aprendido</dt>
+                <dd>{ch.learning}</dd>
+              </>
+            )}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </CaseSection>
+)}
+
+{shown.has("atuacao") && c?.contribution && (
+  <CaseSection {...section("atuacao")}>
+    <CaseBlock items={c.contribution.summary} />
+    {c.contribution.skills && (
+      <ul class="case-skills">
+        {c.contribution.skills.map((item) => (
+          <li>
+            <strong>
+              <i
+                class={`${SOFT_SKILLS[item.skill].icon} case-skill-icon`}
+                aria-hidden="true"
+              />
+              {SOFT_SKILLS[item.skill].label}
+            </strong>
+            <p class="case-skill-text">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </CaseSection>
+)}
+
+{shown.has("resultados") && c?.results && (
+  <CaseSection {...section("resultados")}>
+    {c.results.metrics && (
+      <ul class="case-metrics" aria-label="Resultados mensuráveis">
+        {c.results.metrics.map((m) => (
+          <li>
+            <strong>{m.value}</strong>
+            <span>{m.label}</span>
+            <small>Fonte: {m.source}</small>
+          </li>
+        ))}
+      </ul>
+    )}
+    <div class="case-columns">
+      {c.results.delivered && (
+        <CaseBlock
+          title="Funcionalidades entregues"
+          items={c.results.delivered}
+          list
+        />
+      )}
+      {c.results.solved && (
+        <CaseBlock
+          title="Problemas solucionados"
+          items={c.results.solved}
+          list
+        />
+      )}
+      {c.results.improvements && (
+        <CaseBlock
+          title="Melhorias proporcionadas"
+          items={c.results.improvements}
+          list
+        />
+      )}
+      {c.results.learned && (
+        <CaseBlock
+          title="Conhecimentos adquiridos"
+          items={c.results.learned}
+          list
+        />
+      )}
+      {c.results.next && (
+        <CaseBlock title="Evoluções futuras" items={c.results.next} list />
+      )}
+    </div>
+  </CaseSection>
+)}
+
+<CaseSection {...section("galeria")}>
+  <CaseGallery
+    items={[
+      { image: p.image, alt: p.imageAlt, kind: "screenshot" },
+      ...(c?.gallery ?? []),
+    ]}
+  />
+  {c?.videos?.length ? (
+    <ul class="case-videos" aria-label="Vídeos de demonstração">
+      {c.videos.map((v) => (
+        <li>
+          <a
+            href={v.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="case-video-link btn small outline no-magnet"
+          >
+            <i class="fa-solid fa-circle-play" aria-hidden="true" />
+            {v.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null}
+</CaseSection>
+
+{shown.has("notas") && (
+  <CaseSection {...section("notas")}>
+    <div class="case-prose">
+      <slot />
+    </div>
+  </CaseSection>
+)}
+
+<CaseSection {...section("links")}>
+  <ul class="case-links">
+    <li>
+      <a href={p.demo} target="_blank" rel="noopener noreferrer">
+        <i class={p.demoIcon} aria-hidden="true"></i>
+        <span>
+          Projeto online
+          <small>{host(p.demo)}</small>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href={p.repo} target="_blank" rel="noopener noreferrer">
+        <i class={p.repoIcon} aria-hidden="true"></i>
+        <span>
+          Repositório
+          <small>{host(p.repo)}</small>
+        </span>
+      </a>
+    </li>
+    {p.docs && (
+      <li>
+        <a href={p.docs} target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-book" aria-hidden="true" />
+          <span>
+            Documentação técnica
+            <small>{host(p.docs)}</small>
+          </span>
+        </a>
+      </li>
+    )}
+  </ul>
+</CaseSection>

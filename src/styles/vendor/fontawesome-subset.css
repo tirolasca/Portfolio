@@ -120,6 +120,10 @@
   --fa: "\e522";
 }
 
+.fa-people-group {
+  --fa: "\e533";
+}
+
 .fa-vial-circle-check {
   --fa: "\e596";
 }
@@ -152,8 +156,20 @@
   --fa: "\f024";
 }
 
+.fa-book {
+  --fa: "\f02d";
+}
+
 .fa-forward {
   --fa: "\f04e";
+}
+
+.fa-chevron-left {
+  --fa: "\f053";
+}
+
+.fa-chevron-right {
+  --fa: "\f054";
 }
 
 .fa-circle-check {
@@ -174,6 +190,10 @@
 
 .fa-arrow-right {
   --fa: "\f061";
+}
+
+.fa-expand {
+  --fa: "\f065";
 }
 
 .fa-fire {
@@ -228,8 +248,16 @@
   --fa: "\f0b1";
 }
 
+.fa-link {
+  --fa: "\f0c1";
+}
+
 .fa-cloud {
   --fa: "\f0c2";
+}
+
+.fa-flask {
+  --fa: "\f0c3";
 }
 
 .fa-copy {
@@ -252,6 +280,10 @@
   --fa: "\f0e7";
 }
 
+.fa-sitemap {
+  --fa: "\f0e8";
+}
+
 .fa-lightbulb {
   --fa: "\f0eb";
 }
@@ -260,8 +292,16 @@
   --fa: "\f0ee";
 }
 
+.fa-circle {
+  --fa: "\f111";
+}
+
 .fa-gamepad {
   --fa: "\f11b";
+}
+
+.fa-flag-checkered {
+  --fa: "\f11e";
 }
 
 .fa-terminal {
@@ -276,12 +316,20 @@
   --fa: "\f126";
 }
 
+.fa-puzzle-piece {
+  --fa: "\f12e";
+}
+
 .fa-rocket {
   --fa: "\f135";
 }
 
 .fa-bullseye {
   --fa: "\f140";
+}
+
+.fa-circle-play {
+  --fa: "\f144";
 }
 
 .fa-compass {
@@ -298,6 +346,10 @@
 
 .fa-moon {
   --fa: "\f186";
+}
+
+.fa-box-archive {
+  --fa: "\f187";
 }
 
 .fa-building-columns {
@@ -356,6 +408,10 @@
   --fa: "\f275";
 }
 
+.fa-handshake {
+  --fa: "\f2b5";
+}
+
 .fa-microchip {
   --fa: "\f2db";
 }
@@ -374,6 +430,10 @@
 
 .fa-rotate-right {
   --fa: "\f2f9";
+}
+
+.fa-images {
+  --fa: "\f302";
 }
 
 .fa-up-right-from-square {
@@ -402,6 +462,10 @@
 
 .fa-route {
   --fa: "\f4d7";
+}
+
+.fa-seedling {
+  --fa: "\f4d8";
 }
 
 .fa-wine-glass {
@@ -444,6 +508,10 @@
   --fa: "\f5fc";
 }
 
+.fa-layer-group {
+  --fa: "\f5fd";
+}
+
 .fa-gauge-high {
   --fa: "\f625";
 }
@@ -458,6 +526,10 @@
 
 .fa-dragon {
   --fa: "\f6d5";
+}
+
+.fa-mountain {
+  --fa: "\f6fc";
 }
 
 .fa-network-wired {

@@ -8,6 +8,13 @@ O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com
 
 ### Adicionado
 
+- Página de detalhes dos projetos reformulada como estudo de caso: contexto, problema, objetivos, solução, tecnologias agrupadas por categoria, arquitetura (com diagrama e módulos), desafios, resultados, demonstração e links. Seções sem dados não aparecem; categoria e situação do projeto são opcionais.
+- Menu "Nesta página" com indicador da seção atual e galeria com lightbox (teclado, toque e foco devolvido), ambos carregados sob demanda.
+- Estudos de caso do Mercado Livre, NEWELOG, Signa e Janosys API, escritos a partir dos READMEs dos repositórios, e dois diagramas de arquitetura em SVG.
+- `docs/projetos.md`, com os campos e um modelo de preenchimento.
+- Seção "Minha atuação e soft skills" (`caseStudy.contribution`), com cards de proatividade, autonomia, colaboração, entrega de resultados e outras; desafios técnicos do NEWELOG e do Signa; demonstração em todo projeto (capa com lightbox).
+- Menu lateral global (pontos à direita e barra inferior no celular) lista todas as seções de cada projeto, e a coluna "Nesta página" aparece a partir de 1100 px; a barra inferior rola na horizontal e acompanha a seção atual.
+- Tecnologias extras do estudo de caso agora são badges validados contra `skills.ts`.
 - Seção "Métricas e Certificações" na página inicial, com os resultados do Lighthouse, o selo OpenSSF Best Practices e a nota do OpenSSF Scorecard (buscada no build, sem requisições extras no navegador).
 - Selos do OpenSSF Best Practices e do OpenSSF Scorecard no `README.md`.
 - Anel de progresso da leitura no botão de voltar ao topo.
@@ -23,6 +30,7 @@ O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com
 
 ### Alterado
 
+- Orçamento de CSS do `size-limit` de 31 para 32 kB, por causa dos estilos do estudo de caso e do lightbox.
 - Radar de competências: Frontend de 8,5 para 9 e DevOps de 5 para 6,5, com a evidência registrada em `src/scripts/features/swot-chart.ts`; as demais áreas ficaram iguais por falta de evidência neste repositório.
 - Botão de voltar ao topo: arco neon que percorre o círculo, seta que pulsa e foco/hover mais evidentes (só `transform` e `opacity`; desligado com movimento reduzido).
 - Seção de métricas: cada indicador do Lighthouse abre uma explicação em cartão (nota, o que avalia, por que não é 100 e como melhorar) por mouse, teclado e toque; o ícone do título e os ícones dos cards seguem as cores da identidade visual.

@@ -132,4 +132,102 @@ test.describe("páginas de projeto", () => {
 
     await expect(next).toHaveAttribute("href", "/projetos/planet-spotter.html");
   });
+
+  test("menu interno lista só seções preenchidas e leva até elas", async ({
+    page,
+  }) => {
+    await prepare(page);
+    await page.goto("/projetos/newelog.html");
+
+    const toc = page.getByRole("navigation", { name: "Nesta página" });
+
+    await expect(
+      toc.getByRole("link", { name: "Problema identificado" }),
+    ).toBeVisible();
+
+    await toc.getByRole("link", { name: "Arquitetura e metodologia" }).click();
+
+    await expect(page).toHaveURL(/#arquitetura$/);
+    await expect(page.locator("#arquitetura")).toBeInViewport();
+    await expect(
+      toc.getByRole("link", { name: "Arquitetura e metodologia" }),
+    ).toHaveAttribute("aria-current", "true");
+  });
+
+  test("projeto sem estudo de caso esconde seções vazias", async ({ page }) => {
+    await prepare(page);
+    await page.goto("/projetos/planet-spotter.html");
+
+    await expect(page.locator("#tecnologias")).toBeVisible();
+    await expect(page.locator("#links")).toBeVisible();
+    await expect(page.locator("#problema")).toHaveCount(0);
+    await expect(page.locator("#galeria")).toBeVisible();
+    await expect(page.locator("#atuacao")).toHaveCount(0);
+  });
+
+  test("lightbox abre, navega por teclado e devolve o foco", async ({
+    page,
+  }) => {
+    await prepare(page);
+    await page.goto("/projetos/newelog.html");
+
+    const shot = page.locator("a[data-lightbox]").first();
+
+    await shot.scrollIntoViewIfNeeded();
+    await shot.click();
+
+    const dialog = page.getByRole("dialog", {
+      name: "Galeria de imagens do projeto",
+    });
+
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(".lightbox-image")).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Fechar" })).toBeFocused();
+
+    await page.keyboard.press("Escape");
+
+    await expect(dialog).toBeHidden();
+    await expect(shot).toBeFocused();
+  });
+
+  test("menu lateral lista todas as seções do projeto no desktop e no celular", async ({
+    page,
+  }) => {
+    await prepare(page);
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/projetos/newelog.html");
+
+    const toc = page.getByRole("navigation", { name: "Nesta página" });
+    const sections = await toc.getByRole("link").count();
+
+    expect(sections).toBeGreaterThan(8);
+
+    const tocBox = await toc.boundingBox();
+    const sobreBox = await page.locator("#sobre").boundingBox();
+
+    expect(tocBox!.x + tocBox!.width).toBeLessThanOrEqual(sobreBox!.x);
+
+    // pontos do menu global: uma seção por ponto, mais o contato
+    await expect(page.locator(".side-dot")).toHaveCount(sections + 1);
+    await expect(page.locator('.side-dot[aria-label="Contato"]')).toHaveCount(
+      1,
+    );
+
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.reload();
+
+    await expect(toc).toBeHidden();
+
+    const bar = page.getByRole("navigation", { name: "Navegação mobile" });
+
+    await expect(bar.locator(".nav-mobile-btn")).toHaveCount(sections + 1);
+    await expect(
+      bar.getByRole("button", { name: "Minha atuação e soft skills" }),
+    ).toBeAttached();
+
+    await bar.getByRole("button", { name: "Desafios técnicos" }).click();
+
+    await expect(page.locator("#desafios")).toBeInViewport();
+  });
 });

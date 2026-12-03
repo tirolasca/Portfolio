@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d">
+  <title id="t">Arquitetura do Mercado Livre</title>
+  <desc id="d">A CLI e a interface web em Streamlit usam o núcleo de negócio, que acessa MongoDB, Redis, Cassandra e Neo4j por uma camada de conexões. A web passa antes por uma camada de serviços.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#00ffe0"/>
+    </marker>
+    <style>
+      text{font-family:Inter,system-ui,sans-serif;fill:#e8f6f6}
+      .box{fill:#062a2e;stroke:#00bfae;stroke-width:2}
+      .db{fill:#04181b;stroke:#4a8f93;stroke-width:2}
+      .t{font-size:19px;font-weight:700}
+      .s{font-size:14px;fill:#a9d4d6}
+      .ln{stroke:#00ffe0;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="560" rx="18" fill="#021416"/>
+
+  <rect class="box" x="120" y="30" width="260" height="70" rx="14"/>
+  <text class="t" x="250" y="62" text-anchor="middle">CLI</text>
+  <text class="s" x="250" y="84" text-anchor="middle">menus no terminal</text>
+
+  <rect class="box" x="580" y="30" width="260" height="70" rx="14"/>
+  <text class="t" x="710" y="62" text-anchor="middle">Web (Streamlit)</text>
+  <text class="s" x="710" y="84" text-anchor="middle">web/app.py e páginas</text>
+
+  <rect class="box" x="580" y="150" width="260" height="60" rx="14"/>
+  <text class="t" x="710" y="186" text-anchor="middle">Serviços web</text>
+
+  <rect class="box" x="120" y="250" width="720" height="70" rx="14"/>
+  <text class="t" x="480" y="282" text-anchor="middle">Núcleo de negócio</text>
+  <text class="s" x="480" y="304" text-anchor="middle">regras reutilizadas pela CLI e pela web</text>
+
+  <rect class="box" x="120" y="360" width="720" height="54" rx="14"/>
+  <text class="t" x="480" y="393" text-anchor="middle">Conexões e configuração (sob demanda)</text>
+
+  <rect class="db" x="120" y="460" width="150" height="62" rx="12"/>
+  <text class="t" x="195" y="497" text-anchor="middle">MongoDB</text>
+  <rect class="db" x="330" y="460" width="150" height="62" rx="12"/>
+  <text class="t" x="405" y="497" text-anchor="middle">Redis</text>
+  <rect class="db" x="540" y="460" width="150" height="62" rx="12"/>
+  <text class="t" x="615" y="497" text-anchor="middle">Cassandra</text>
+  <rect class="db" x="750" y="460" width="90" height="62" rx="12"/>
+  <text class="t" x="795" y="497" text-anchor="middle">Neo4j</text>
+
+  <path class="ln" d="M250 100 V248" marker-end="url(#a)"/>
+  <path class="ln" d="M710 100 V148" marker-end="url(#a)"/>
+  <path class="ln" d="M710 210 V248" marker-end="url(#a)"/>
+  <path class="ln" d="M480 320 V358" marker-end="url(#a)"/>
+  <path class="ln" d="M195 414 V458" marker-end="url(#a)"/>
+  <path class="ln" d="M405 414 V458" marker-end="url(#a)"/>
+  <path class="ln" d="M615 414 V458" marker-end="url(#a)"/>
+  <path class="ln" d="M795 414 V458" marker-end="url(#a)"/>
+</svg>

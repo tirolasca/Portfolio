@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="t d">
+  <title id="t">Arquitetura do NEWELOG</title>
+  <desc id="d">O front-end chama o auth-service, o motoristas-service, o manifesto-service e o ranking-service. O manifesto-service e o ranking-service consultam o motoristas-service. Auth e motoristas têm banco PostgreSQL próprio.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#00ffe0"/>
+    </marker>
+    <style>
+      text{font-family:Inter,system-ui,sans-serif;fill:#e8f6f6}
+      .box{fill:#062a2e;stroke:#00bfae;stroke-width:2}
+      .db{fill:#04181b;stroke:#4a8f93;stroke-width:2}
+      .t{font-size:20px;font-weight:700}
+      .s{font-size:14px;fill:#a9d4d6}
+      .l{font-size:13px;fill:#7fe8dc}
+      .ln{stroke:#00ffe0;stroke-width:2;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="600" rx="18" fill="#021416"/>
+
+  <rect class="box" x="360" y="40" width="240" height="84" rx="14"/>
+  <text class="t" x="480" y="78" text-anchor="middle">frota-web</text>
+  <text class="s" x="480" y="102" text-anchor="middle">React + TypeScript + Vite · :5173</text>
+
+  <rect class="box" x="30" y="230" width="200" height="84" rx="14"/>
+  <text class="t" x="130" y="268" text-anchor="middle">auth-service</text>
+  <text class="s" x="130" y="292" text-anchor="middle">Login e JWT · :8082</text>
+
+  <rect class="box" x="270" y="230" width="220" height="84" rx="14"/>
+  <text class="t" x="380" y="268" text-anchor="middle">motoristas-service</text>
+  <text class="s" x="380" y="292" text-anchor="middle">Frota e dashboard · :8080</text>
+
+  <rect class="box" x="530" y="230" width="200" height="84" rx="14"/>
+  <text class="t" x="630" y="268" text-anchor="middle">manifesto-service</text>
+  <text class="s" x="630" y="292" text-anchor="middle">Importação CSV · :8081</text>
+
+  <rect class="box" x="770" y="230" width="170" height="84" rx="14"/>
+  <text class="t" x="855" y="268" text-anchor="middle">ranking-service</text>
+  <text class="s" x="855" y="292" text-anchor="middle">Ranking mensal · :8083</text>
+
+  <rect class="db" x="50" y="440" width="160" height="70" rx="12"/>
+  <text class="t" x="130" y="472" text-anchor="middle">PostgreSQL</text>
+  <text class="s" x="130" y="494" text-anchor="middle">auth</text>
+
+  <rect class="db" x="300" y="440" width="160" height="70" rx="12"/>
+  <text class="t" x="380" y="472" text-anchor="middle">PostgreSQL</text>
+  <text class="s" x="380" y="494" text-anchor="middle">motoristas</text>
+
+  <path class="ln" d="M400 124 V176 H130 V228" marker-end="url(#a)"/>
+  <path class="ln" d="M430 124 V228" marker-end="url(#a)"/>
+  <path class="ln" d="M530 124 V176 H630 V228" marker-end="url(#a)"/>
+  <path class="ln" d="M560 124 V160 H855 V228" marker-end="url(#a)"/>
+  <path class="ln" d="M530 272 H492" marker-end="url(#a)"/>
+  <path class="ln" d="M770 290 H700 V338 H430 V316" marker-end="url(#a)"/>
+  <path class="ln" d="M130 314 V438" marker-end="url(#a)"/>
+  <path class="ln" d="M380 314 V438" marker-end="url(#a)"/>
+
+  <text class="l" x="146" y="168">login</text>
+  <text class="l" x="440" y="150">dashboard, motoristas</text>
+  <text class="l" x="574" y="168">upload CSV</text>
+  <text class="l" x="700" y="152">ranking</text>
+  <text class="l" x="496" y="262">valida e cadastra</text>
+  <text class="l" x="540" y="358">lê as viagens do mês</text>
+
+  <text class="s" x="30" y="570">Os serviços de backend validam o mesmo JWT (HS256) emitido pelo auth-service.</text>
+</svg>
