@@ -89,7 +89,15 @@ export function initSideNavDots() {
     btn.className = "nav-mobile-btn";
     btn.dataset.id = id;
     btn.setAttribute("aria-label", label);
-    btn.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i><span>${short ?? label}</span>`;
+    const iconEl = document.createElement("i");
+    iconEl.classList.add("fa-solid");
+    if (/^fa-[a-z0-9-]+$/i.test(icon)) iconEl.classList.add(icon);
+    else iconEl.classList.add("fa-circle");
+    iconEl.setAttribute("aria-hidden", "true");
+    const labelEl = document.createElement("span");
+    labelEl.textContent = short ?? label;
+    btn.appendChild(iconEl);
+    btn.appendChild(labelEl);
     btn.addEventListener("click", () => {
       document
         .getElementById(id)
