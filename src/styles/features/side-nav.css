@@ -88,3 +88,19 @@
 .nav-mobile-btn:hover {
   background: rgb(var(--accent-1-light-rgb), 0.08);
 }
+
+/* página de projeto: muitas seções, a barra do celular rola na horizontal */
+.side-nav-mobile-bar.is-scrollable {
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.side-nav-mobile-bar.is-scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.side-nav-mobile-bar.is-scrollable .nav-mobile-btn {
+  flex: none;
+}

@@ -1,0 +1,23 @@
+---
+interface Props {
+  /** âncora da seção (#id) e prefixo do id do título */
+  id: string;
+  title: string;
+  /** classes do Font Awesome */
+  icon: string;
+}
+
+const { id, title, icon } = Astro.props;
+---
+
+<section
+  class="case-panel case-section"
+  id={id}
+  aria-labelledby={`${id}-title`}
+>
+  <h3 id={`${id}-title`}>
+    <i class={icon} aria-hidden="true"></i>
+    {title}
+  </h3>
+  <slot />
+</section>

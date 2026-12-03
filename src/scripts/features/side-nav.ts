@@ -16,9 +16,43 @@ const NAV_SECTIONS_CURI = [
   { id: "swot", label: "SWOT", icon: "fa-brain" },
 ];
 
+interface NavItem {
+  id: string;
+  label: string;
+  /** rótulo curto da barra do celular (padrão: label) */
+  short?: string;
+  icon: string;
+}
+
+/**
+ * Página de projeto: as seções são as do menu "Nesta página" (só as que têm
+ * conteúdo), mais o contato. Assim o menu lateral acompanha cada projeto.
+ */
+function caseSections(): NavItem[] {
+  const items = [
+    ...document.querySelectorAll<HTMLAnchorElement>(".case-toc-link"),
+  ].map((link) => {
+    const icon = [...(link.querySelector("i")?.classList ?? [])].find(
+      (name) => name.startsWith("fa-") && name !== "fa-solid",
+    );
+    return {
+      id: link.hash.slice(1),
+      label: link.textContent.trim(),
+      ...(link.dataset.short ? { short: link.dataset.short } : {}),
+      icon: icon ?? "fa-circle",
+    };
+  });
+  return [...items, { id: "contato", label: "Contato", icon: "fa-envelope" }];
+}
+
 export function initSideNavDots() {
   const isCuri = !!document.querySelector<HTMLElement>(".curriculo-page");
-  const list = isCuri ? NAV_SECTIONS_CURI : NAV_SECTIONS_INDEX;
+  const isCase = !!document.querySelector<HTMLElement>(".case-page");
+  const list: readonly NavItem[] = isCase
+    ? caseSections()
+    : isCuri
+      ? NAV_SECTIONS_CURI
+      : NAV_SECTIONS_INDEX;
 
   const nav = document.createElement("nav");
   nav.className = "side-nav-dots";
@@ -46,14 +80,24 @@ export function initSideNavDots() {
   bar.className = "side-nav-mobile-bar";
   bar.setAttribute("aria-label", "Navegação mobile");
 
-  list.forEach(({ id, label, icon }) => {
+  if (isCase) bar.classList.add("is-scrollable");
+
+  list.forEach(({ id, label, short, icon }) => {
     const target = document.getElementById(id);
     if (!target) return;
     const btn = document.createElement("button");
     btn.className = "nav-mobile-btn";
     btn.dataset.id = id;
     btn.setAttribute("aria-label", label);
-    btn.innerHTML = `<i class="fa-solid ${icon}" aria-hidden="true"></i><span>${label}</span>`;
+    const iconEl = document.createElement("i");
+    iconEl.classList.add("fa-solid");
+    if (/^fa-[a-z0-9-]+$/i.test(icon)) iconEl.classList.add(icon);
+    else iconEl.classList.add("fa-circle");
+    iconEl.setAttribute("aria-hidden", "true");
+    const labelEl = document.createElement("span");
+    labelEl.textContent = short ?? label;
+    btn.appendChild(iconEl);
+    btn.appendChild(labelEl);
     btn.addEventListener("click", () => {
       document
         .getElementById(id)
@@ -87,7 +131,15 @@ function observeActiveSection(ids: string[]) {
   const labelTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
   const setActive = (id: string, active: boolean) => {
-    buttons.get(id)?.classList.toggle("active", active);
+    const button = buttons.get(id);
+    button?.classList.toggle("active", active);
+    // barra rolável (página de projeto): mantém o botão ativo à vista
+    const bar = button?.parentElement;
+    if (button && active && bar?.classList.contains("is-scrollable")) {
+      bar.scrollTo({
+        left: button.offsetLeft - (bar.clientWidth - button.offsetWidth) / 2,
+      });
+    }
 
     const dot = dots.get(id);
     if (!dot) return;

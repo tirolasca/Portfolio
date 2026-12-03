@@ -1,0 +1,24 @@
+---
+interface Props {
+  /** subtítulo do bloco (h4); sem ele o bloco é só o texto */
+  title?: string;
+  items: readonly string[];
+  /** true: lista com marcadores; false: um parágrafo por item */
+  list?: boolean;
+}
+
+const { title, items, list = false } = Astro.props;
+---
+
+<div class="case-block">
+  {title && <h4>{title}</h4>}
+  {list ? (
+    <ul class="case-list">
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  ) : (
+    items.map((item) => <p>{item}</p>)
+  )}
+</div>

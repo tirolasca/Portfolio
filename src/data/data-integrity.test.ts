@@ -54,6 +54,17 @@ describe("projects", () => {
     },
   );
 
+  it("tecnologias extras do estudo de caso têm badge em skills.ts", () => {
+    const badges = new Set(
+      skillCategories.flatMap((c) => c.badges.map((b) => b.alt)),
+    );
+    for (const p of projects) {
+      for (const extra of p.result.data?.caseStudy?.extraTech ?? []) {
+        expect(badges.has(extra.name), `${p.slug}: ${extra.name}`).toBe(true);
+      }
+    }
+  });
+
   it("slugs em kebab-case, sem repetição", () => {
     const slugs = projects.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

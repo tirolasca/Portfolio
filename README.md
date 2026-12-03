@@ -403,6 +403,8 @@ src/lib/project-schema.ts
 
 O build verifica os dados e pode falhar quando existem campos obrigatórios ausentes ou valores inválidos.
 
+Para o estudo de caso completo (contexto, problema, arquitetura, desafios, resultados, galeria com lightbox), veja [docs/projetos.md](docs/projetos.md).
+
 As imagens devem seguir a organização utilizada pelos projetos existentes, preferencialmente em `src/assets/img/`.
 
 ### Adicionar uma tecnologia

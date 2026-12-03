@@ -18,6 +18,20 @@
   // nomes próprios, termos técnicos, slugs do Simple Icons e ids sem acento
   // (curriculo, conteudo, formacao). Palavra nova que seja legítima entra aqui.
   "words": [
+    "EASA",
+    "atuacao",
+    "colaboracao",
+    "comunicacao",
+    "gamificado",
+    "resolucao",
+    "academico",
+    "concluido",
+    "solucao",
+    "lightbox",
+    "Colab",
+    "Koitech",
+    "Stax",
+    "gamificação",
     "signingkey",
     "CycloneDX",
     "activedescendant",

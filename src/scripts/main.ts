@@ -3,7 +3,8 @@
  *  1. crítico   → aqui (tema, cursor, revelar ao rolar, abertura, navegação)
  *  2. ocioso    → deferred.ts (efeitos, conquistas, GitHub, tradução…)
  *  3. por perto → carrossel, constelação de skills e gráfico SWOT (Chart.js)
- *  4. no clique → terminal, resumo de 30s, credenciais de teste e formulário de e-mail
+ *  4. no clique → terminal, resumo de 30s, credenciais de teste, lightbox da galeria
+ *                 e formulário de e-mail
  */
 import { PUBLIC_VITALS_URL } from "astro:env/client";
 import { initCursor } from "./core/cursor";
@@ -74,6 +75,9 @@ function init() {
   whenNear("#swotChart", () =>
     import("./features/swot-chart").then((m) => m.initSwotChart()),
   );
+  whenNear(".case-toc", () =>
+    import("./features/case-nav").then((m) => m.initCaseNav()),
+  );
 
   // 4. na interação
   lazyFeature("#terminal-btn", () =>
@@ -81,6 +85,9 @@ function init() {
   );
   lazyFeature("#summary-mode-btn", () =>
     import("./features/summary-mode").then((m) => m.initSummaryMode()),
+  );
+  lazyFeature("a[data-lightbox]", () =>
+    import("./features/case-gallery").then((m) => m.initCaseGallery()),
   );
   lazyFeature(".project-help-btn", () =>
     import("./features/project-credentials").then((m) =>
