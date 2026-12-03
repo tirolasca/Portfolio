@@ -8,9 +8,9 @@ test.describe("páginas de projeto", () => {
 
     const link = page.locator('a[href="/projetos/newelog.html"]').first();
 
-    await expect(link).toHaveText(/Detalhes/);
+    await expect(link).toContainText("Detalhes");
 
-    await link.evaluate((element: HTMLElement) => element.click());
+    await link.click();
 
     await expect(page).toHaveURL(/\/projetos\/newelog\.html$/);
     await expect(page.locator("main h2")).toContainText("NEWELOG");
@@ -30,13 +30,18 @@ test.describe("páginas de projeto", () => {
     await expect(page.locator(".project-help-btn")).toBeVisible();
 
     const external = page.locator('main a[target="_blank"]');
+    await expect(external).toHaveCount(8);
 
-    await expect(external).toHaveCount(7);
+    const externalLinks = await external.evaluateAll((elements) =>
+      elements.map((element) => ({
+        rel: element.getAttribute("rel") ?? "",
+        href: element.getAttribute("href"),
+      })),
+    );
 
-    for (const rel of await external.evaluateAll((elements) =>
-      elements.map((element) => element.getAttribute("rel")),
-    )) {
-      expect(rel).toContain("noopener");
+    for (const link of externalLinks) {
+      expect(link.rel.split(/\s+/)).toContain("noopener");
+      expect(link.href).toBeTruthy();
     }
 
     expect(errors).toEqual([]);
@@ -145,24 +150,38 @@ test.describe("páginas de projeto", () => {
       toc.getByRole("link", { name: "Problema identificado" }),
     ).toBeVisible();
 
-    await toc.getByRole("link", { name: "Arquitetura e metodologia" }).click();
+    const architectureLink = toc.getByRole("link", {
+      name: "Arquitetura e metodologia",
+    });
+
+    await architectureLink.click();
 
     await expect(page).toHaveURL(/#arquitetura$/);
     await expect(page.locator("#arquitetura")).toBeInViewport();
-    await expect(
-      toc.getByRole("link", { name: "Arquitetura e metodologia" }),
-    ).toHaveAttribute("aria-current", "true");
+
+    await expect(architectureLink).toHaveAttribute("aria-current", "true");
   });
 
-  test("projeto sem estudo de caso esconde seções vazias", async ({ page }) => {
+  test("projeto com estudo parcial exibe seções preenchidas e esconde vazias", async ({
+    page,
+  }) => {
     await prepare(page);
     await page.goto("/projetos/planet-spotter.html");
 
+    // Seções permanentes.
     await expect(page.locator("#tecnologias")).toBeVisible();
-    await expect(page.locator("#links")).toBeVisible();
-    await expect(page.locator("#problema")).toHaveCount(0);
     await expect(page.locator("#galeria")).toBeVisible();
-    await expect(page.locator("#atuacao")).toHaveCount(0);
+    await expect(page.locator("#links")).toBeVisible();
+
+    // Seções preenchidas no frontmatter.
+    await expect(page.locator("#contexto")).toBeVisible();
+    await expect(page.locator("#atuacao")).toBeVisible();
+    await expect(page.locator("#resultados")).toBeVisible();
+
+    // Seções sem dados.
+    await expect(page.locator("#problema")).toHaveCount(0);
+    await expect(page.locator("#objetivos")).toHaveCount(0);
+    await expect(page.locator("#arquitetura")).toHaveCount(0);
   });
 
   test("lightbox abre, navega por teclado e devolve o foco", async ({
@@ -181,12 +200,20 @@ test.describe("páginas de projeto", () => {
     });
 
     await expect(dialog).toBeVisible();
+
     await expect(dialog.locator(".lightbox-image")).toBeVisible();
+
     await expect(dialog.getByRole("button", { name: "Fechar" })).toBeFocused();
+
+    // Navegação por teclado.
+    await page.keyboard.press("ArrowRight");
+
+    await expect(dialog.locator(".lightbox-image")).toBeVisible();
 
     await page.keyboard.press("Escape");
 
     await expect(dialog).toBeHidden();
+
     await expect(shot).toBeFocused();
   });
 
@@ -199,6 +226,7 @@ test.describe("páginas de projeto", () => {
     await page.goto("/projetos/newelog.html");
 
     const toc = page.getByRole("navigation", { name: "Nesta página" });
+
     const sections = await toc.getByRole("link").count();
 
     expect(sections).toBeGreaterThan(8);
@@ -206,24 +234,34 @@ test.describe("páginas de projeto", () => {
     const tocBox = await toc.boundingBox();
     const sobreBox = await page.locator("#sobre").boundingBox();
 
+    expect(tocBox).not.toBeNull();
+    expect(sobreBox).not.toBeNull();
+
     expect(tocBox!.x + tocBox!.width).toBeLessThanOrEqual(sobreBox!.x);
 
-    // pontos do menu global: uma seção por ponto, mais o contato
+    // Uma seção por ponto, mais o contato.
     await expect(page.locator(".side-dot")).toHaveCount(sections + 1);
+
     await expect(page.locator('.side-dot[aria-label="Contato"]')).toHaveCount(
       1,
     );
 
+    // Verificação da navegação mobile.
     await page.setViewportSize({ width: 390, height: 800 });
     await page.reload();
 
     await expect(toc).toBeHidden();
 
-    const bar = page.getByRole("navigation", { name: "Navegação mobile" });
+    const bar = page.getByRole("navigation", {
+      name: "Navegação mobile",
+    });
 
     await expect(bar.locator(".nav-mobile-btn")).toHaveCount(sections + 1);
+
     await expect(
-      bar.getByRole("button", { name: "Minha atuação e soft skills" }),
+      bar.getByRole("button", {
+        name: "Minha atuação e soft skills",
+      }),
     ).toBeAttached();
 
     await bar.getByRole("button", { name: "Desafios técnicos" }).click();

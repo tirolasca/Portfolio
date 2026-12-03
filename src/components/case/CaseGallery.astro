@@ -19,12 +19,13 @@ const THUMB_WIDTH = 640;
 const FULL_WIDTH = 1800;
 
 /**
- * GIF animado e SVG não passam pelo otimizador (virariam imagem estática ou
- * seriam rasterizados): vão como estão. O resto sai em WebP, em duas larguras.
+ * GIFs animados e SVGs não passam pelo otimizador.
+ * Os demais formatos são convertidos para WebP em duas resoluções.
  */
 const shots = await Promise.all(
   items.map(async (item) => {
     const asIs = item.kind === "gif" || item.image.format === "svg";
+
     if (asIs) {
       return {
         ...item,
@@ -34,18 +35,21 @@ const shots = await Promise.all(
         height: item.image.height,
       };
     }
+
     const thumb = await getImage({
       src: item.image,
       width: Math.min(THUMB_WIDTH, item.image.width),
       format: "webp",
       quality: 74,
     });
+
     const full = await getImage({
       src: item.image,
       width: Math.min(FULL_WIDTH, item.image.width),
       format: "webp",
       quality: 82,
     });
+
     return {
       ...item,
       thumb: thumb.src,
@@ -73,7 +77,8 @@ const KIND_LABEL = {
           data-lightbox
           data-alt={shot.alt}
           data-caption={shot.caption ?? ""}
-          aria-label={`Ampliar: ${shot.alt}`}
+          aria-label={`Ampliar: ${shot.alt} — ${KIND_LABEL[shot.kind]}`}
+          aria-haspopup="dialog"
         >
           <img
             src={shot.thumb}
@@ -83,11 +88,13 @@ const KIND_LABEL = {
             loading="lazy"
             decoding="async"
           />
+
           <span class="case-shot-kind">
             <i class="fa-solid fa-expand" aria-hidden="true" />
             {KIND_LABEL[shot.kind]}
           </span>
         </a>
+
         {shot.caption && <figcaption>{shot.caption}</figcaption>}
       </figure>
     </li>
