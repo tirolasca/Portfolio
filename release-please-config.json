@@ -4,21 +4,59 @@
   "include-component-in-tag": false,
   "include-v-in-tag": true,
   "changelog-path": "CHANGELOG.md",
-  "pull-request-title-pattern": "chore(release): ${version}",
+  "pull-request-title-pattern": "chore(release): release ${version}",
   "changelog-sections": [
-    { "type": "feat", "section": "Adicionado" },
-    { "type": "fix", "section": "Corrigido" },
-    { "type": "perf", "section": "Desempenho" },
-    { "type": "revert", "section": "Reversões" },
-    { "type": "refactor", "section": "Refatoração" },
-    { "type": "docs", "section": "Documentação" },
-    { "type": "build", "section": "Build e dependências" },
-    { "type": "ci", "section": "Integração contínua" },
-    { "type": "style", "section": "Estilo", "hidden": true },
-    { "type": "test", "section": "Testes", "hidden": true },
-    { "type": "chore", "section": "Manutenção", "hidden": true }
+    {
+      "type": "feat",
+      "section": "Adicionado"
+    },
+    {
+      "type": "fix",
+      "section": "Corrigido"
+    },
+    {
+      "type": "perf",
+      "section": "Desempenho"
+    },
+    {
+      "type": "revert",
+      "section": "Reversões"
+    },
+    {
+      "type": "refactor",
+      "section": "Refatoração"
+    },
+    {
+      "type": "docs",
+      "section": "Documentação"
+    },
+    {
+      "type": "build",
+      "section": "Build e dependências"
+    },
+    {
+      "type": "ci",
+      "section": "Integração contínua"
+    },
+    {
+      "type": "style",
+      "section": "Estilo",
+      "hidden": true
+    },
+    {
+      "type": "test",
+      "section": "Testes",
+      "hidden": true
+    },
+    {
+      "type": "chore",
+      "section": "Manutenção",
+      "hidden": true
+    }
   ],
   "packages": {
-    ".": { "package-name": "portfolio" }
+    ".": {
+      "package-name": "portfolio"
+    }
   }
 }
