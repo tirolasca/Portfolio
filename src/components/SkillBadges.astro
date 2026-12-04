@@ -5,6 +5,7 @@
  */
 import type { SkillBadge } from "../data/skills";
 import { badgeSlug, renderBadge } from "../lib/badges";
+import { sitePath } from "../lib/site-path";
 
 interface Props {
   badges: SkillBadge[];
@@ -16,7 +17,7 @@ const { badges, loading = "lazy", eagerCount = 0 } = Astro.props;
 
 const items = badges.map((badge, index) => ({
   alt: badge.alt,
-  src: `/badges/${badgeSlug(badge.alt)}.svg`,
+  src: sitePath(`/badges/${badgeSlug(badge.alt)}.svg`),
   width: renderBadge(badge).width,
   loading: index < eagerCount ? ("eager" as const) : loading,
 }));

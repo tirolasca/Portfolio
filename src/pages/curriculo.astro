@@ -9,6 +9,7 @@ import SkillBadges from "../components/SkillBadges.astro";
 import { skillCategories } from "../data/skills";
 import GithubModal from "../components/GithubModal.astro";
 import Footer from "../components/Footer.astro";
+import { sitePath } from "../lib/site-path";
 ---
 
 <Base
@@ -256,7 +257,7 @@ import Footer from "../components/Footer.astro";
           </div>
           <div class="download-cv">
             <a
-              href="/Lucas Santos - Currículo.pdf"
+              href={sitePath("/Lucas Santos - Currículo.pdf")}
               download="Lucas Santos - Currículo.pdf"
               class="btn download"
             >

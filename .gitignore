@@ -34,3 +34,6 @@ desktop.ini
 
 # relatório do Sonda (npm run analyze)
 .sonda/
+
+# changelog detalhado do git-cliff (npm run changelog); o oficial é o CHANGELOG.md
+CHANGELOG.cliff.md

@@ -18,6 +18,9 @@
   // nomes próprios, termos técnicos, slugs do Simple Icons e ids sem acento
   // (curriculo, conteudo, formacao). Palavra nova que seja legítima entra aqui.
   "words": [
+    "commitlint",
+    "commitizen",
+    "breakline",
     "EASA",
     "atuacao",
     "colaboracao",
@@ -171,6 +174,11 @@
     "Packagist",
     "simpleicons",
     "sbom",
-    "cyclonedx"
+    "cyclonedx",
+    "endfor",
+    "striptags",
+    "postprocessors",
+    "signoff",
+    "gpgsign"
   ]
 }

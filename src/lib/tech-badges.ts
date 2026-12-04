@@ -1,5 +1,6 @@
 import { skillCategories, type SkillBadge } from "../data/skills";
 import { badgeSlug, renderBadge } from "./badges";
+import { sitePath } from "./site-path";
 import { TECH_LABELS, type TechId } from "./project-schema";
 
 const byAlt = new Map<string, SkillBadge>(
@@ -29,7 +30,7 @@ export function techBadgeByName(alt: string): TechBadge {
   }
   return {
     alt,
-    src: `/badges/${badgeSlug(alt)}.svg`,
+    src: sitePath(`/badges/${badgeSlug(alt)}.svg`),
     width: renderBadge(badge).width,
   };
 }

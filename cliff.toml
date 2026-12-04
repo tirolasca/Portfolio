@@ -1,0 +1,70 @@
+# git-cliff: changelog detalhado a partir dos Conventional Commits.
+#
+# Responsabilidades (veja docs/releases.md):
+#   - Release Please: versão, CHANGELOG.md, tag e GitHub Release (única fonte de versionamento).
+#   - git-cliff: leitura e conferência local, só para exibição. Não escreve em CHANGELOG.md,
+#     no package.json nem no manifesto do Release Please. A saída padrão do
+#     `npm run changelog` é CHANGELOG.cliff.md (ignorado pelo Git).
+#
+# Uso: npm run changelog | npm run changelog:latest | npm run changelog:check
+
+[changelog]
+header = """
+# Changelog detalhado
+
+Gerado pelo git-cliff a partir do histórico de commits. O changelog oficial é o `CHANGELOG.md`, mantido pelo Release Please.\n
+"""
+# Tera: uma seção por versão, com breaking changes em destaque e depois as categorias.
+body = """
+{%- if version %}
+## [{{ version | trim_start_matches(pat="v") }}]($REPO/releases/tag/{{ version }}) - {{ timestamp | date(format="%Y-%m-%d") }}
+{%- else %}
+## Não lançado
+{%- endif %}
+{% set breaking = commits | filter(attribute="breaking", value=true) %}
+{%- if breaking | length > 0 %}
+### ⚠ Alterações incompatíveis
+{% for commit in breaking %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }}))
+{%- endfor %}
+{% endif %}
+{%- for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{{ commit.message | split(pat="\n") | first | upper_first }} ([{{ commit.id | truncate(length=7, end="") }}]($REPO/commit/{{ commit.id }}))
+{%- endfor %}
+{% endfor %}
+"""
+footer = ""
+trim = true
+postprocessors = [{ pattern = '\$REPO', replace = "https://github.com/tirolasca/Portfolio" }]
+
+[git]
+conventional_commits = true
+# Commits antigos fora do padrão entram em "Outras alterações" em vez de sumirem.
+filter_unconventional = false
+split_commits = false
+protect_breaking_commits = true
+filter_commits = false
+topo_order = false
+sort_commits = "newest"
+# Tags com ou sem "v" (o histórico tem 1.0.1 e 1.0.2 sem prefixo; as novas são vX.Y.Z).
+tag_pattern = "v?[0-9]+\\.[0-9]+\\.[0-9]+"
+# O número <!-- N --> só define a ordem das categorias; striptags o remove.
+commit_parsers = [
+  { message = "^Merge ", skip = true },
+  { message = "^chore\\(release\\)", skip = true },
+  { message = "^revert", group = "<!-- 08 -->Reversões" },
+  { message = "^feat", group = "<!-- 00 -->Adicionado" },
+  { message = "^fix", group = "<!-- 01 -->Corrigido" },
+  { message = "^perf", group = "<!-- 02 -->Desempenho" },
+  { message = "^refactor", group = "<!-- 03 -->Refatoração" },
+  { message = "^docs", group = "<!-- 04 -->Documentação" },
+  { message = "^test", group = "<!-- 05 -->Testes" },
+  { message = "^(build|chore)\\((deps|dependencies)\\)", group = "<!-- 06 -->Dependências" },
+  { message = "^build", group = "<!-- 06 -->Build" },
+  { message = "^ci", group = "<!-- 07 -->Integração contínua" },
+  { message = "^style", group = "<!-- 09 -->Estilo" },
+  { message = "^chore", group = "<!-- 10 -->Manutenção" },
+  { message = ".*", group = "<!-- 11 -->Outras alterações" },
+]

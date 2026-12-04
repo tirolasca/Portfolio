@@ -16,7 +16,7 @@ updates:
     open-pull-requests-limit: 5
     labels: [dependencies]
     commit-message:
-      prefix: "chore(deps)"
+      prefix: "chore(dependencies)"
     groups:
       astro:
         patterns: ["astro", "@astrojs/*"]
@@ -30,6 +30,10 @@ updates:
           - "stylelint*"
           - "lint-staged"
           - "husky"
+          - "@commitlint/*"
+          - "commitizen"
+          - "cz-git"
+          - "git-cliff"
       testing:
         patterns:
           - "@playwright/*"

@@ -7,6 +7,7 @@
  */
 
 import { skillCategories, type SkillBadge } from "./skills";
+import { sitePath } from "../lib/site-path";
 
 export interface LighthouseScores {
   performance: number;
@@ -27,7 +28,7 @@ export const lighthousePages: readonly LighthousePage[] = [
   {
     id: "home",
     label: "Página inicial",
-    href: "/",
+    href: sitePath("/"),
     scores: {
       performance: 97,
       accessibility: 100,
@@ -38,7 +39,7 @@ export const lighthousePages: readonly LighthousePage[] = [
   {
     id: "curriculo",
     label: "Currículo",
-    href: "/curriculo.html",
+    href: sitePath("/curriculo.html"),
     scores: {
       performance: 100,
       accessibility: 100,

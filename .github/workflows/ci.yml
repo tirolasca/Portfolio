@@ -48,6 +48,28 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+  commits:
+    name: Mensagens de commit (Commitlint)
+    # Rede de segurança: pega commits feitos com `git commit --no-verify` ou sem o Husky.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # precisa do histórico entre a base e o topo da PR
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci --ignore-scripts # basta o Commitlint; evita baixar o binário do git-cliff
+      - name: Validar os commits da PR
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: npx --no-install commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+
   e2e:
     name: Testes E2E + acessibilidade (Playwright/axe)
     runs-on: ubuntu-latest
