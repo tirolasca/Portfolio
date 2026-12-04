@@ -1,4 +1,5 @@
 import { closeDialog, openDialog } from "../core/dialog";
+import { sitePath } from "../../lib/site-path";
 
 /**
  * Principais skills do resumo de 30 s, na ordem exibida. Cada nome é o `alt`
@@ -200,7 +201,7 @@ export function initSummaryMode() {
     actions.className = "summary-actions";
 
     const resumeLink = document.createElement("a");
-    resumeLink.href = "/Lucas Santos - Currículo.pdf";
+    resumeLink.href = sitePath("/Lucas Santos - Currículo.pdf");
     resumeLink.download = "Lucas Santos - Currículo.pdf";
     resumeLink.className = "btn primary";
 

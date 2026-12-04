@@ -1,12 +1,27 @@
 name: Release
 
-# Ao publicar uma tag vX.Y.Z: gera o pacote do código-fonte, o manifesto de
-# hashes SHA-256, o SBOM (CycloneDX) e uma atestação de proveniência assinada via Sigstore
-# (verificável com `gh attestation verify`). O site em si continua sendo
-# publicado pela Vercel a partir da `main`.
+# Anexa à GitHub Release de uma tag vX.Y.Z o pacote do código-fonte, o manifesto de hashes
+# SHA-256, o SBOM (CycloneDX) e uma atestação de proveniência assinada via Sigstore
+# (verificável com `gh attestation verify`). O site em si continua sendo publicado pela
+# Vercel a partir da `main`.
+#
+# Quem cria a tag e a Release é o Release Please (release-please.yml), que chama este
+# workflow logo depois. Como tags criadas com GITHUB_TOKEN não disparam outros workflows,
+# não há gatilho por push de tag: isso também evita execução duplicada. Para refazer os
+# anexos de uma tag existente, use "Run workflow" informando a tag.
 on:
-  push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_call:
+    inputs:
+      tag:
+        description: Tag da release (vX.Y.Z)
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag da release (vX.Y.Z)
+        required: true
+        type: string
 
 permissions: {}
 
@@ -20,11 +35,16 @@ jobs:
       id-token: write # identidade OIDC usada pelo Sigstore
       attestations: write # gravar a atestação
     env:
-      TAG: ${{ github.ref_name }}
+      TAG: ${{ inputs.tag }}
 
     steps:
+      - name: Validar a tag
+        run: |
+          [[ "${TAG}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Tag inválida: ${TAG}" >&2; exit 1; }
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -51,12 +71,17 @@ jobs:
             release/portfolio-*.tar.gz
             release/portfolio-*.sbom.cdx.json
 
-      - name: Publicar a GitHub Release
+      - name: Anexar os arquivos à GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${TAG}" release/* \
-            --repo "${GITHUB_REPOSITORY}" \
-            --title "${TAG}" \
-            --generate-notes \
-            --verify-tag
+          # O Release Please já criou a Release (com o changelog). Se ela não existir
+          # (execução manual para uma tag antiga), cria com as notas geradas pelo GitHub.
+          if ! gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            gh release create "${TAG}" \
+              --repo "${GITHUB_REPOSITORY}" \
+              --title "${TAG}" \
+              --generate-notes \
+              --verify-tag
+          fi
+          gh release upload "${TAG}" release/* --repo "${GITHUB_REPOSITORY}" --clobber

@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/img/logo.webp";
+import { sitePath } from "../lib/site-path";
+
 interface Props {
   /** página do currículo: id="top" e ícone/label de tema próprios */
   isResume?: boolean;
@@ -11,7 +13,7 @@ const { isResume = false } = Astro.props;
 <header id={isResume ? "top" : undefined} class="site-header">
   <div class="container header-inner">
     <div class="brand">
-      <a href="/">
+      <a href={sitePath("/")}>
         <Image
           src={logo}
           alt="Logo Lucas Santos"
@@ -32,10 +34,10 @@ const { isResume = false } = Astro.props;
     <nav class="main-nav" aria-label="Menu principal">
       <ul>
         <li>
-          <a href="/">Início</a>
+          <a href={sitePath("/")}>Início</a>
         </li>
         <li>
-          <a href="/curriculo.html">Currículo</a>
+          <a href={sitePath("/curriculo.html")}>Currículo</a>
         </li>
         <li>
           <a href="#contato">Contato</a>

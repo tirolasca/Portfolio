@@ -4,6 +4,7 @@ import perfil from "../assets/img/perfil.webp";
 import logo from "../assets/img/logo.webp";
 import { getProjects } from "../lib/projects";
 import { skillCategories } from "../data/skills";
+import { sitePath } from "../lib/site-path";
 
 // Contagens derivadas dos dados: basta editar src/data/*.ts.
 const projectCount = (await getProjects()).length;
@@ -57,13 +58,13 @@ const technologyCount = new Set(
         role="group"
         aria-label="Ações relacionadas ao currículo"
       >
-        <a href="/curriculo.html" class="btn primary">
+        <a href={sitePath("/curriculo.html")} class="btn primary">
           <i class="fa-solid fa-user" aria-hidden="true"></i>
           Ver Currículo Completo
         </a>
 
         <a
-          href="/Lucas Santos - Currículo.pdf"
+          href={sitePath("/Lucas Santos - Currículo.pdf")}
           download="Lucas Santos - Currículo.pdf"
           class="btn outline"
         >

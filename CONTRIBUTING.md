@@ -32,7 +32,7 @@ Obrigado pelo interesse em contribuir com o **Portfolio**! Este documento descre
    npm ci
    ```
 
-   A instalação também prepara os hooks locais do Husky. O hook de commit executa verificações nos arquivos preparados por meio do lint-staged.
+   A instalação também prepara os hooks locais do Husky. O hook `pre-commit` executa verificações nos arquivos preparados por meio do lint-staged e o hook `commit-msg` valida a mensagem com o Commitlint (veja [Mensagens de commit](#mensagens-de-commit)).
 
 4. Crie uma branch descritiva a partir de `main`:
 
@@ -49,7 +49,9 @@ Este projeto usa o [Developer Certificate of Origin](https://developercertificat
 Para isso, assine cada commit com `-s`, que acrescenta a linha `Signed-off-by` com o nome e o e-mail configurados no Git:
 
 ```bash
-git commit -s -m "fix: descrição curta da mudança"
+npm run commit -- -s
+# ou, à mão:
+git commit -s -m "fix(config): resolve invalid option handling"
 ```
 
 Resultado esperado no fim da mensagem do commit:
@@ -122,6 +124,25 @@ O workflow de CI também executa verificações de qualidade, build, testes E2E 
 
 Não inclua arquivos gerados, credenciais, tokens, arquivos `.env`, dados pessoais ou alterações não relacionadas à proposta.
 
+## Mensagens de commit
+
+Os commits seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), **em inglês**: `<type>(<scope>): <description>`. Elas alimentam o versionamento e o changelog automáticos, por isso são validadas pelo Commitlint no hook `commit-msg` e, de novo, no CI.
+
+- **Tipos:** `feat`, `fix`, `refactor`, `perf`, `docs`, `style`, `test`, `build`, `ci`, `chore` e `revert`.
+- **Escopos (opcionais):** `portfolio`, `projects`, `ui`, `components`, `terminal`, `github`, `seo`, `accessibility`, `performance`, `content`, `i18n`, `tests`, `config`, `ci`, `dependencies`, `images`, `readme` e `release`.
+- **Descrição:** de 10 a 72 caracteres, no imperativo, sem ponto final e específica (`update` ou `fix` sozinhos são recusados).
+- **Incompatibilidades:** use `!` depois do tipo (`feat(ui)!: ...`) ou o rodapé `BREAKING CHANGE: ...`.
+- **Issues:** no rodapé, como `Closes #42`.
+
+O assistente interativo monta tudo isso para você (`-s` acrescenta o `Signed-off-by` do DCO):
+
+```bash
+git add .
+npm run commit -- -s
+```
+
+Para conferir os commits da sua branch antes de abrir a PR: `npm run commitlint`. Guia completo, com exemplos: [Commits e releases](README.md#-commits-e-releases).
+
 ## Enviar uma Pull Request
 
 1. Revise as alterações:
@@ -131,12 +152,11 @@ Não inclua arquivos gerados, credenciais, tokens, arquivos `.env`, dados pessoa
    git diff
    ```
 
-2. Faça commits claros e objetivos. Exemplos:
+2. Faça commits claros e objetivos, no padrão descrito em [Mensagens de commit](#mensagens-de-commit):
 
-   ```text
-   docs: atualiza instruções de contribuição
-   fix: corrige comportamento do formulário
-   test: adiciona cobertura para validação de projetos
+   ```bash
+   git add .
+   npm run commit -- -s
    ```
 
 3. Envie a branch:
@@ -198,12 +218,13 @@ As versões oficiais são identificadas por tags Git no formato `vMAJOR.MINOR.PA
 
 ### Publicação de uma release
 
-1. Criar uma branch para preparar a release.
-2. Atualizar a versão no `package.json` e no `package-lock.json`, quando aplicável.
-3. Atualizar o `CHANGELOG.md` com as alterações efetivamente realizadas.
-4. Executar as verificações de qualidade, testes e build.
-5. Abrir um Pull Request para `main` e aguardar os checks obrigatórios.
-6. Após o merge, criar uma tag Git no commit integrado à `main`.
-7. Publicar uma GitHub Release associada à tag, com as notas da versão.
+A release é automatizada pelo [Release Please](https://github.com/googleapis/release-please), a partir dos Conventional Commits:
+
+1. Ao integrar commits na `main`, o workflow `release-please.yml` abre ou atualiza o Pull Request `chore(release): X.Y.Z`, com a nova versão (`package.json` e `package-lock.json`) e o `CHANGELOG.md`.
+2. O mantenedor revisa esse Pull Request e aguarda os checks obrigatórios.
+3. Ao fazer o merge, o Release Please cria a tag `vX.Y.Z` e a GitHub Release com as notas da versão.
+4. O workflow `release.yml` anexa à release o pacote do código-fonte, o SBOM, o `SHA256SUMS` e a atestação de proveniência.
+
+Não crie tags nem edite a versão ou o `CHANGELOG.md` à mão: isso conflita com o Release Please. Detalhes em [`docs/releases.md`](docs/releases.md).
 
 O projeto utiliza entrega contínua na Vercel. A publicação de uma release documenta um marco estável do projeto e não substitui o processo automatizado de deploy.

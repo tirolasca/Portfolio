@@ -1,0 +1,60 @@
+name: Release Please
+
+# Fluxo de release: a cada push na main o Release Please lê os Conventional Commits e
+# mantém um Pull Request de release aberto (versão no package.json, CHANGELOG.md e manifesto).
+# Nada é publicado até alguém fazer o merge desse PR. No merge, ele cria a tag vX.Y.Z e a
+# GitHub Release, e o job "assets" anexa pacote, SBOM, SHA256SUMS e atestação (release.yml).
+# A validação do código continua no ci.yml; este workflow só cuida de versão e publicação.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Sem permissões por padrão; cada job pede só o que usa.
+permissions: {}
+
+# Uma execução por vez: o Release Please altera a mesma branch de release.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: PR de release e versão
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: write
+      pull-requests: write
+
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          # Com GITHUB_TOKEN, o PR de release NÃO dispara o CI (regra do GitHub contra loops).
+          # Se a main exige checks, crie o segredo RELEASE_PLEASE_TOKEN (token com contents e
+          # pull requests de escrita) para o CI rodar no PR. Sem ele, o fluxo usa GITHUB_TOKEN.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  assets:
+    name: Anexar pacote, SBOM e atestação
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created == 'true' }}
+
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    uses: $/.github/workflows/release.yml
+
+    with:
+      tag: ${{ needs.release-please.outputs.tag_name }}

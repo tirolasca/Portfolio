@@ -11,6 +11,7 @@ import Footer from "../../components/Footer.astro";
 import CaseSections from "../../components/case/CaseSections.astro";
 import { SITE } from "../../data/site";
 import { filledCaseSections } from "../../lib/case-study";
+import { sitePath } from "../../lib/site-path";
 import {
   PROJECT_CATEGORY_LABELS,
   PROJECT_STATUS_LABELS,
@@ -57,7 +58,10 @@ const { project, previous, next, wrapsPrevious, wrapsNext } = Astro.props;
 const { data: p } = project;
 const { Content } = await render(project);
 const summary = plainText(p.description);
-const pageUrl = new URL(projectHref(project.id), SITE.url).href;
+
+// URL pública oficial: sempre na Vercel, sem o prefixo do GitHub Pages.
+const pageUrl = new URL(`/projetos/${project.id}.html`, `${SITE.url}/`).href;
+
 const hasBody = !!project.body?.trim();
 const sections = filledCaseSections(p, hasBody);
 
@@ -114,7 +118,7 @@ const jsonLdExtra = [
   <main id="conteudo" class="case-page">
     <div class="container">
       <nav class="case-breadcrumb" aria-label="Trilha de navegação">
-        <a href="/#projetos">Projetos</a>
+        <a href={sitePath("/#projetos")}>Projetos</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page">{p.title}</span>
       </nav>

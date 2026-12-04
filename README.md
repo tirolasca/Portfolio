@@ -216,32 +216,38 @@ npm run preview
 
 Os comandos abaixo correspondem aos scripts declarados no `package.json`.
 
-| Comando                    | Descrição                                                            |
-| -------------------------- | -------------------------------------------------------------------- |
-| `npm run dev`              | Inicia o servidor de desenvolvimento.                                |
-| `npm run build`            | Executa `astro check` e gera a versão de produção.                   |
-| `npm run preview`          | Executa uma prévia local do build.                                   |
-| `npm run check`            | Executa a verificação de tipos e diagnósticos do Astro.              |
-| `npm run lint`             | Executa ESLint.                                                      |
-| `npm run lint:fix`         | Corrige automaticamente problemas compatíveis com ESLint.            |
-| `npm run lint:css`         | Verifica o CSS com Stylelint.                                        |
-| `npm run lint:css:fix`     | Corrige automaticamente problemas compatíveis com Stylelint.         |
-| `npm run format`           | Formata os arquivos com Prettier.                                    |
-| `npm run format:check`     | Verifica a formatação sem modificar arquivos.                        |
-| `npm run spell`            | Verifica ortografia com CSpell.                                      |
-| `npm run knip`             | Identifica código, exports e dependências não utilizados.            |
-| `npm run test`             | Executa os testes unitários com Vitest.                              |
-| `npm run test:watch`       | Executa os testes em modo de observação.                             |
-| `npm run test:coverage`    | Executa os testes e gera relatório de cobertura.                     |
-| `npm run test:e2e`         | Executa os testes de ponta a ponta com Playwright.                   |
-| `npm run test:report`      | Gera relatório Markdown da suíte de testes.                          |
-| `npm run test:report:all`  | Gera relatório ampliado da suíte de testes.                          |
-| `npm run size`             | Verifica os limites de tamanho dos arquivos gerados.                 |
-| `npm run check:links`      | Verifica links internos e âncoras do build.                          |
-| `npm run check:links:live` | Verifica links do site publicado, incluindo externos.                |
-| `npm run analyze`          | Gera análise visual do bundle com Sonda.                             |
-| `npm run quality`          | Executa verificações de qualidade, testes, tipos e análise estática. |
-| `npm run icons`            | Regenera o subconjunto de ícones do Font Awesome.                    |
+| Comando                    | Descrição                                                               |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`              | Inicia o servidor de desenvolvimento.                                   |
+| `npm run build`            | Executa `astro check` e gera a versão de produção.                      |
+| `npm run preview`          | Executa uma prévia local do build.                                      |
+| `npm run check`            | Executa a verificação de tipos e diagnósticos do Astro.                 |
+| `npm run lint`             | Executa ESLint.                                                         |
+| `npm run lint:fix`         | Corrige automaticamente problemas compatíveis com ESLint.               |
+| `npm run lint:css`         | Verifica o CSS com Stylelint.                                           |
+| `npm run lint:css:fix`     | Corrige automaticamente problemas compatíveis com Stylelint.            |
+| `npm run format`           | Formata os arquivos com Prettier.                                       |
+| `npm run format:check`     | Verifica a formatação sem modificar arquivos.                           |
+| `npm run spell`            | Verifica ortografia com CSpell.                                         |
+| `npm run knip`             | Identifica código, exports e dependências não utilizados.               |
+| `npm run test`             | Executa os testes unitários com Vitest.                                 |
+| `npm run test:watch`       | Executa os testes em modo de observação.                                |
+| `npm run test:coverage`    | Executa os testes e gera relatório de cobertura.                        |
+| `npm run test:e2e`         | Executa os testes de ponta a ponta com Playwright.                      |
+| `npm run test:report`      | Gera relatório Markdown da suíte de testes.                             |
+| `npm run test:report:all`  | Gera relatório ampliado da suíte de testes.                             |
+| `npm run size`             | Verifica os limites de tamanho dos arquivos gerados.                    |
+| `npm run check:links`      | Verifica links internos e âncoras do build.                             |
+| `npm run check:links:live` | Verifica links do site publicado, incluindo externos.                   |
+| `npm run analyze`          | Gera análise visual do bundle com Sonda.                                |
+| `npm run quality`          | Executa verificações de qualidade, testes, tipos e análise estática.    |
+| `npm run icons`            | Regenera o subconjunto de ícones do Font Awesome.                       |
+| `npm run commit`           | Abre o assistente interativo (Commitizen + cz-git) para fazer o commit. |
+| `npm run commitlint`       | Valida os commits da branch atual contra `origin/main`.                 |
+| `npm run changelog`        | Gera o changelog completo (git-cliff) em `CHANGELOG.cliff.md`.          |
+| `npm run changelog:latest` | Mostra no terminal o changelog da última versão.                        |
+| `npm run changelog:check`  | Confere se o `cliff.toml` é válido e gera changelog.                    |
+| `npm run release:check`    | Confere a coerência entre Release Please, versão, hooks e git-cliff.    |
 
 ### Verificação completa de qualidade
 
@@ -523,17 +529,18 @@ O workflow principal está em:
 .github/workflows/ci.yml
 ```
 
-Ele organiza a validação em três jobs:
+Ele organiza a validação em quatro jobs (o de commits roda só em Pull Requests):
 
 | Job            | Responsabilidade                                                                             |
 | -------------- | -------------------------------------------------------------------------------------------- |
 | **Quality**    | Lint, CSS, formatação, ortografia, testes unitários, tipos, build, tamanho e links internos. |
+| **Commits**    | Valida com o Commitlint as mensagens de commit da Pull Request.                              |
 | **E2E**        | Testes de navegador com Playwright e verificações de acessibilidade com axe.                 |
 | **Lighthouse** | Auditoria automatizada de desempenho e qualidade com Lighthouse CI.                          |
 
 O build é gerado no job de qualidade e reutilizado pelos jobs dependentes por meio de artefatos do GitHub Actions.
 
-Outros workflows realizam análises de segurança e dependências.
+Outros workflows realizam análises de segurança e dependências. O `release-please.yml` cuida de versões e releases (veja [Commits e releases](#-commits-e-releases)).
 
 ### Fluxo de alterações
 
@@ -546,7 +553,7 @@ Alteração local
       ↓
 Branch de trabalho
       ↓
-Commit
+Commit (npm run commit)
       ↓
 Pull Request
       ↓
@@ -560,6 +567,100 @@ Deploy pela Vercel
 ```
 
 O deploy de produção é realizado pela integração com a Vercel.
+
+<img src="https://raw.githubusercontent.com/tirolasca/tirolasca/main/assets/divider.svg" alt="" width="100%">
+
+## 📝 Commits e releases
+
+Os commits seguem o [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), escritos **em inglês**. É esse padrão que permite gerar versão e changelog automaticamente.
+
+```text
+Desenvolvimento → git add → lint-staged → npm run commit → Husky → Commitlint → commit aprovado
+      → Pull Request → merge na main → Release Please (PR de release) → merge → GitHub Release
+```
+
+### Como criar um commit
+
+```bash
+git add .
+npm run commit -- -s    # assistente interativo; -s acrescenta o Signed-off-by exigido pelo DCO
+```
+
+O assistente (Commitizen + [cz-git](https://cz-git.qbb.sh/)) pergunta tipo, escopo, descrição, corpo, alterações incompatíveis e issues, e monta a mensagem. Também é possível fazer o commit à mão, desde que a mensagem passe no Commitlint:
+
+```bash
+git commit -s -m "feat(projects): improve project details page"
+```
+
+O formato é `<type>(<scope>): <description>`. O escopo é opcional; a descrição tem de 10 a 72 caracteres, sem ponto final, e precisa dizer o que mudou (`update`, `fix` ou `wip` sozinhos são recusados).
+
+### Tipos
+
+| Tipo       | Quando usar                         | Efeito na versão           |
+| ---------- | ----------------------------------- | -------------------------- |
+| `feat`     | Nova funcionalidade                 | MINOR                      |
+| `fix`      | Correção de problema                | PATCH                      |
+| `perf`     | Melhoria de desempenho              | PATCH                      |
+| `refactor` | Refatoração sem mudar comportamento | PATCH (entra no changelog) |
+| `docs`     | Documentação                        | PATCH (entra no changelog) |
+| `build`    | Build e dependências                | PATCH (entra no changelog) |
+| `ci`       | Integração contínua                 | PATCH (entra no changelog) |
+| `style`    | Formatação, sem impacto na lógica   | não gera release           |
+| `test`     | Testes                              | não gera release           |
+| `chore`    | Manutenção                          | não gera release           |
+| `revert`   | Reversão de commit                  | PATCH                      |
+
+`!` depois do tipo ou o rodapé `BREAKING CHANGE:` indicam alteração incompatível e geram uma versão **MAJOR**.
+
+### Escopos
+
+`portfolio`, `projects`, `ui`, `components`, `terminal`, `github`, `seo`, `accessibility`, `performance`, `content`, `i18n`, `tests`, `config`, `ci`, `dependencies`, `images`, `readme` e `release`. Escolha o módulo mais afetado; se a mudança é transversal, omita o escopo. A lista vive em [`commitlint.config.js`](commitlint.config.js), usada tanto pela validação quanto pelo assistente.
+
+### Exemplos
+
+```text
+feat(projects): improve project details page
+fix(terminal): resolve command execution issue
+refactor(components): simplify navigation structure
+perf(images): optimize image loading
+docs(readme): improve installation instructions
+test(projects): add project filtering tests
+ci(release): automate release workflow
+feat(ui)!: replace theme tokens with a new palette
+
+fix(seo): add missing canonical url to project pages
+
+The canonical tag was only emitted on the home page.
+
+Closes #42
+```
+
+### Como o Commitlint valida
+
+- **Localmente:** o hook `.husky/commit-msg` roda o Commitlint em todo commit e bloqueia mensagens fora do padrão. O hook `pre-commit` continua executando o lint-staged (ESLint, Prettier, Stylelint e CSpell).
+- **Na Pull Request:** o job `commits` do CI valida de novo todos os commits, para pegar quem usou `--no-verify`.
+- `npm run commitlint` valida os commits da sua branch contra `origin/main`.
+
+### Versionamento e releases
+
+O projeto segue o [SemVer](https://semver.org/lang/pt-BR/) (`MAJOR.MINOR.PATCH`) e o [Release Please](https://github.com/googleapis/release-please) é o **único responsável** por versão, `CHANGELOG.md`, tag e GitHub Release:
+
+1. A cada push na `main`, o workflow `release-please.yml` abre (ou atualiza) um Pull Request `chore(release): X.Y.Z` com a nova versão no `package.json` e `package-lock.json` e o changelog.
+2. Nada é publicado enquanto esse PR não for integrado. Revise o texto e faça o merge quando quiser lançar.
+3. No merge, o Release Please cria a tag `vX.Y.Z` e a GitHub Release, e o workflow `release.yml` anexa o pacote, o SBOM, o `SHA256SUMS` e a atestação.
+
+O [git-cliff](https://git-cliff.org/) **só complementa**: gera um changelog detalhado (inclui testes, estilo, manutenção e commits antigos fora do padrão) para consulta, sem tocar no `CHANGELOG.md`.
+
+```bash
+npm run changelog                 # completo, em CHANGELOG.cliff.md (ignorado pelo Git)
+npm run changelog:latest          # última versão, no terminal
+npx git-cliff 1.0.2..v1.0.3       # entre duas versões
+npx git-cliff --unreleased        # o que entrará na próxima versão
+```
+
+Detalhes, limitações e a configuração necessária no GitHub: [`docs/releases.md`](docs/releases.md).
+
+<img src="https://raw.githubusercontent.com/tirolasca/tirolasca/main/assets/divider.svg" alt="" width="100%">
 
 ## 🤝 Contribuindo
 
@@ -660,7 +761,7 @@ O projeto utiliza verificações independentes para encontrar problemas de códi
 | [`docs/dependencies.md`](docs/dependencies.md)               | Seleção, instalação, atualização e auditoria de dependências.              |
 | [`docs/security-assessment.md`](docs/security-assessment.md) | Avaliação de ameaças e riscos do portfólio.                                |
 | [`docs/openssf-compliance.md`](docs/openssf-compliance.md)   | Matriz de conformidade com o OpenSSF Best Practices e o Security Baseline. |
-| [`docs/releases.md`](docs/releases.md)                       | Versionamento, SBOM, hashes e verificação das releases.                    |
+| [`docs/releases.md`](docs/releases.md)                       | Commits, Release Please, git-cliff, SBOM, hashes e verificação.            |
 | [`docs/configuration.md`](docs/configuration.md)             | Variáveis de ambiente e integrações externas.                              |
 | [`docs/performance.md`](docs/performance.md)                 | Metodologia e resultados de desempenho.                                    |
 | [`LICENSE`](LICENSE)                                         | Termos da licença MIT.                                                     |

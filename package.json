@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.0.3",
   "private": true,
   "overrides": {
     "minimatch": "^11.0.10",
@@ -10,7 +10,7 @@
     }
   },
   "engines": {
-    "node": ">=26.13.0"
+    "node": ">=26.13.1"
   },
   "scripts": {
     "icons": "node scripts/fa-subset.mjs",
@@ -39,7 +39,13 @@
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:css:fix": "stylelint \"src/**/*.css\" --fix",
     "size": "size-limit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "commit": "cz",
+    "commitlint": "commitlint --from origin/main --to HEAD --verbose",
+    "changelog": "git-cliff --output CHANGELOG.cliff.md",
+    "changelog:latest": "git-cliff --latest",
+    "changelog:check": "node scripts/release-check.mjs --changelog",
+    "release:check": "node scripts/release-check.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -53,6 +59,8 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@cspell/dict-pt-br": "^2.4.4",
     "@eslint/js": "^10.0.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
@@ -60,15 +68,18 @@
     "@size-limit/file": "^14.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "badge-maker": "^6.0.0",
+    "commitizen": "^5.0.2",
     "cspell": "^10.7.0",
+    "cz-git": "^1.14.1",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "fast-check": "^4.11.0",
+    "git-cliff": "^2.14.2",
     "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "knip": "^6.50.0",
+    "knip": "^6.51.1",
     "linkinator": "^8.1.0",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.2",
@@ -100,5 +111,10 @@
     "*": [
       "cspell --no-progress --no-must-find-files"
     ]
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
   }
 }

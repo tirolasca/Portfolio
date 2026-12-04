@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import { plainText } from "./plain-text";
+import { sitePath } from "./site-path";
 
 export { plainText };
 
@@ -11,5 +12,6 @@ export async function getProjects(): Promise<Project[]> {
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
-/** Link da página de estudo de caso. */
-export const projectHref = (id: string): string => `/projetos/${id}.html`;
+/** Link interno da página de estudo de caso, respeitando a base de publicação. */
+export const projectHref = (id: string): string =>
+  sitePath(`/projetos/${id}.html`);

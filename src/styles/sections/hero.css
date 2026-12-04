@@ -167,7 +167,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("/img/QRCode.webp") center / cover no-repeat;
+  background: var(--hero-qr-code) center / cover no-repeat;
   opacity: 0;
   transform: scale(0.95);
   filter: brightness(0.95);

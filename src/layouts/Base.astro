@@ -7,6 +7,7 @@ import solidFont from "../assets/fonts/fa-solid-subset.woff2?url";
 import "swiper/css";
 import "swiper/css/navigation";
 import { SITE } from "../data/site";
+import { sitePath } from "../lib/site-path";
 
 interface Props {
   title: string;
@@ -35,10 +36,32 @@ const {
   jsonLdExtra = [],
 } = Astro.props;
 
-// URL canônica: sempre absoluta; "/index.html" vira "/"
-const path = Astro.url.pathname.replace(/index\.html$/, "");
-const canonical = new URL(path, SITE.url).href;
-const image = new URL(ogImage, SITE.url).href;
+// Caminho público atual, sem o prefixo de implantação.
+// Ex.: /Portfolio/curriculo.html -> /curriculo.html
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const publicPath = Astro.url.pathname;
+
+const canonicalPath = (
+  basePath !== "" && publicPath.startsWith(`${basePath}/`)
+    ? publicPath.slice(basePath.length)
+    : publicPath
+).replace(/index\.html$/, "");
+
+// URL canônica: sempre absoluta e hospedada na Vercel.
+const canonical = new URL(canonicalPath || "/", `${SITE.url}/`).href;
+
+// Imagens de compartilhamento sempre apontam para a Vercel.
+const image = new URL(ogImage, `${SITE.url}/`).href;
+
+// Caminhos de recursos locais respeitam a base de implantação.
+const favicon = sitePath("/favicon.ico");
+const icon32 = sitePath("/icon-32.png");
+const appleTouchIcon = sitePath("/apple-touch-icon.png");
+const manifest = sitePath("/site.webmanifest");
+const qrCode = sitePath("/img/QRCode.webp");
+
+// O sitemap oficial pertence à publicação principal.
+const sitemapUrl = new URL("/sitemap-index.xml", `${SITE.url}/`).href;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -90,8 +113,9 @@ const jsonLd = {
         noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large"
       }
     />
+
     <link rel="canonical" href={canonical} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href={sitemapUrl} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -125,10 +149,10 @@ const jsonLd = {
     />
     <meta name="view-transition" content="same-origin" />
 
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href={favicon} sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href={icon32} />
+    <link rel="apple-touch-icon" href={appleTouchIcon} />
+    <link rel="manifest" href={manifest} />
 
     <link
       rel="preload"
@@ -165,10 +189,11 @@ const jsonLd = {
     </script>
   </head>
 
-  <body class={bodyClass}>
+  <body class={bodyClass} style={`--hero-qr-code: url("${qrCode}");`}>
     <a class="skip-link" href="#conteudo">
       Pular para o conteúdo
     </a>
+
     <slot name="preloader" />
 
     <div id="reading-progress"></div>
