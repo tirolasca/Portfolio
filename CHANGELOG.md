@@ -4,6 +4,21 @@ Todas as alterações relevantes deste projeto são documentadas neste arquivo.
 
 O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
+## [1.1.0](https://github.com/tirolasca/Portfolio/compare/v1.0.3...v1.1.0) (2026-12-05)
+
+### Adicionado
+
+- adição do github pages e melhorias nos commits ([0b33470](https://github.com/tirolasca/Portfolio/commit/0b3347014cc4401c9c1c3b2ead1e75bf5c8f65db))
+- adição do github pages e melhorias nos commits ([174e6ae](https://github.com/tirolasca/Portfolio/commit/174e6aead750b7cb1dfb3047212aaccd87b2887b))
+- aprimoramento dos detalhes dos projetos ([db293ba](https://github.com/tirolasca/Portfolio/commit/db293ba78b7aa2a785a1ab64ece26a83c0e581ba))
+- aprimoramento dos detalhes dos projetos ([5051ac2](https://github.com/tirolasca/Portfolio/commit/5051ac25666f5c353a537dec178784f39eaf43a3))
+
+### Corrigido
+
+- **ci:** harden GitHub Pages and release workflows ([5f375fd](https://github.com/tirolasca/Portfolio/commit/5f375fd0da5aed78b95f705617990c4a105c12e4))
+- correção nos testes de projeto ([14bc554](https://github.com/tirolasca/Portfolio/commit/14bc554593e799e630b0b5b4b6872803090aceb6))
+- remove tipo CaseStudy não utilizado ([860a3d1](https://github.com/tirolasca/Portfolio/commit/860a3d18f3726dcdab0c1a747e0dd31c82e9b5ad))
+
 ## [Não lançado]
 
 ### Adicionado
