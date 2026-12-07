@@ -42,9 +42,35 @@
   transform: translateY(0);
 }
 
-/* Só o convite pulsa: ele existe para chamar atenção na primeira visita */
+/* Só o convite pulsa: ele existe para chamar atenção na primeira visita.
+   Animar `box-shadow` repintava o convite a cada quadro (animação não
+   composta). Aqui o brilho externo é estático (valor intermediário do pulso
+   anterior) e só a OPACIDADE do brilho interno pulsa, numa camada própria
+   atrás do conteúdo (composto). */
 .tour-prompt.show {
-  animation: neon-border-flow 3s ease-in-out infinite;
+  box-shadow: 0 0 18px var(--accent-1);
+}
+
+.tour-prompt.show::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 25px rgb(var(--accent-1-dark-rgb), 0.45);
+  pointer-events: none;
+  animation: tour-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes tour-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 /* =========================================

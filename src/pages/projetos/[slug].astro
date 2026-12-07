@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { Picture } from "astro:assets";
+import { getImage, Picture } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
@@ -13,9 +13,15 @@ import { SITE } from "../../data/site";
 import { filledCaseSections } from "../../lib/case-study";
 import { sitePath } from "../../lib/site-path";
 import {
+  canUseAsOgImage,
+  isOgImageSize,
+  OG_IMAGE_SIZE,
+  splitProjectTech,
+  truncateDescription,
+} from "../../lib/seo";
+import {
   PROJECT_CATEGORY_LABELS,
   PROJECT_STATUS_LABELS,
-  TECH_LABELS,
 } from "../../lib/project-schema";
 import { techBadge } from "../../lib/tech-badges";
 import {
@@ -62,6 +68,45 @@ const summary = plainText(p.description);
 // URL pública oficial: sempre na Vercel, sem o prefixo do GitHub Pages.
 const pageUrl = new URL(`/projetos/${project.id}.html`, `${SITE.url}/`).href;
 
+// Meta description curta (os buscadores cortam perto de 160 caracteres); o
+// texto completo continua em og:description e na página.
+const metaDescription = truncateDescription(summary);
+
+// Imagem de compartilhamento do projeto, em ordem de preferência:
+// 1. `ogImage` do frontmatter (feita à mão; precisa ter exatamente 1200×630);
+// 2. a própria capa recortada para 1200×630, se for grande o bastante;
+// 3. a imagem padrão do site (definida no Base).
+if (p.ogImage && !isOgImageSize(p.ogImage.width, p.ogImage.height)) {
+  throw new Error(
+    `${project.id}: ogImage tem ${p.ogImage.width}×${p.ogImage.height}; ` +
+      `o esperado é ${OG_IMAGE_SIZE.width}×${OG_IMAGE_SIZE.height}.`,
+  );
+}
+
+// No espelho do GitHub Pages (base diferente de "/") o hash do arquivo em
+// /_astro muda, e a URL apontaria para um arquivo que não existe na Vercel.
+// Lá vale a imagem padrão, que tem caminho estável.
+const isMirror = import.meta.env.BASE_URL !== "/";
+const ogSource = isMirror
+  ? undefined
+  : (p.ogImage ??
+    (canUseAsOgImage(p.image.width, p.image.height) ? p.image : undefined));
+const ogCover = ogSource
+  ? await getImage({
+      src: ogSource,
+      width: OG_IMAGE_SIZE.width,
+      height: OG_IMAGE_SIZE.height,
+      fit: "cover",
+      format: "jpeg",
+      quality: 82,
+    })
+  : undefined;
+
+// Sem imagem própria, o Base usa a imagem e o texto alternativo padrão.
+const ogProps = ogCover ? { ogImage: ogCover.src, ogImageAlt: p.imageAlt } : {};
+
+const { languages, keywords } = splitProjectTech(p.tech);
+
 const hasBody = !!project.body?.trim();
 const sections = filledCaseSections(p, hasBody);
 
@@ -80,6 +125,7 @@ const STATUS_ICON = {
 const jsonLdExtra = [
   {
     "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
     itemListElement: [
       {
         "@type": "ListItem",
@@ -97,7 +143,9 @@ const jsonLdExtra = [
     description: summary,
     url: pageUrl,
     codeRepository: p.repo,
-    programmingLanguage: p.tech.map((id) => TECH_LABELS[id]),
+    // só linguagens de verdade; frameworks, bancos e infraestrutura vão em keywords
+    ...(languages.length > 0 && { programmingLanguage: languages }),
+    ...(keywords.length > 0 && { keywords }),
     author: { "@id": `${SITE.url}/#person` },
   },
 ];
@@ -105,11 +153,15 @@ const jsonLdExtra = [
 
 <Base
   title={`${p.title} — Estudo de caso | ${SITE.name}`}
-  description={summary}
+  description={metaDescription}
   ogTitle={`${p.title} — ${p.subtitle}`}
   ogDescription={summary}
-  ogImageAlt={p.imageAlt}
+  {...ogProps}
   jsonLdExtra={jsonLdExtra}
+  webPageExtra={{
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    mainEntity: { "@id": `${pageUrl}#project` },
+  }}
 >
   <Header isResume />
   <AchievementsDrawer />

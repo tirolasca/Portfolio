@@ -136,21 +136,6 @@
   }
 }
 
-@keyframes neon-border-flow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 8px var(--accent-1),
-      inset 0 0 12px rgb(var(--accent-1-dark-rgb), 0.25);
-  }
-
-  50% {
-    box-shadow:
-      0 0 28px var(--accent-1),
-      inset 0 0 25px rgb(var(--accent-1-dark-rgb), 0.45);
-  }
-}
-
 @keyframes border-flow {
   0%,
   100% {

@@ -91,4 +91,9 @@ export function initFloatingTags() {
     `;
     container.appendChild(el);
   });
+
+  // 63 animações infinitas: fora da tela elas só custam estilo e composição
+  new IntersectionObserver(([entry]) => {
+    container.toggleAttribute("data-offscreen", !entry?.isIntersecting);
+  }).observe(hero);
 }

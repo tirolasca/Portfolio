@@ -481,8 +481,9 @@ O projeto contempla:
 - Sitemap.
 - `robots.txt`.
 - Metadados específicos das páginas.
+- Imagem de compartilhamento (1200×630) por projeto, com a imagem institucional como alternativa (veja [`docs/projetos.md`](docs/projetos.md)).
 
-Os testes E2E também verificam aspectos relacionados à estrutura e aos metadados das páginas.
+Os testes E2E (`tests/seo.spec.ts`) percorrem **todas** as páginas do build, sem navegador, e verificam canonical, Open Graph, Twitter Cards, JSON-LD, sitemap, `robots.txt` e as dimensões reais das imagens de compartilhamento.
 
 ## 🛡️ Segurança e cadeia de dependências
 

@@ -24,12 +24,12 @@ import {
   initRipple,
 } from "./effects/pointer";
 import { initFloatingTags } from "./effects/floating-tags";
+import { initHeroQr } from "./effects/hero-qr";
 import { initNetworkCanvas } from "./effects/network-canvas";
 import {
   initIntersectionObserver,
   initProgressBars,
   initSectionTitles,
-  initStatsCounters,
 } from "./effects/reveal";
 import { initScrambleText } from "./effects/scramble";
 
@@ -38,7 +38,6 @@ const tasks = [
   initTour,
   initIntersectionObserver,
   initProgressBars,
-  initStatsCounters,
   initSectionTitles,
   init3DTilt,
   initMagneticButtons,
@@ -48,6 +47,7 @@ const tasks = [
   initParallax,
   initScrambleText,
   initFloatingTags,
+  initHeroQr,
   initNetworkCanvas,
   initAudioFeedback,
   initAchievements,
@@ -65,15 +65,26 @@ const tasks = [
 
 let started = false;
 
-export function initDeferred() {
+/** Devolve o controle ao navegador entre as tarefas (entrada, rolagem, pintura). */
+function yieldToMain(): Promise<void> {
+  const api = (globalThis as { scheduler?: { yield?: () => Promise<void> } })
+    .scheduler;
+  if (api?.yield) return api.yield();
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+export async function initDeferred() {
   if (started) return; // evita inicializar listeners duas vezes
   started = true;
-  // Cada init é isolado: uma falha não derruba os demais.
+  // Cada init é isolado: uma falha não derruba os demais. Rodar os 28 de uma
+  // vez formava uma tarefa longa (bloqueio do thread principal); com um
+  // respiro entre elas, cada uma vira sua própria tarefa curta.
   for (const task of tasks) {
     try {
       task();
     } catch (err) {
       console.error(`[init] ${task.name} falhou`, err);
     }
+    await yieldToMain();
   }
 }

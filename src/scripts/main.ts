@@ -18,6 +18,7 @@ import {
 import { initReveal } from "./core/reveal";
 import { initScrollProgress } from "./core/scroll";
 import { initTheme } from "./core/theme";
+import { initStatsCounters } from "./effects/reveal";
 import { initBackToTop } from "./features/back-to-top";
 import { initBootSequence } from "./features/boot";
 import { initSideNavDots } from "./features/side-nav";
@@ -32,6 +33,7 @@ function init() {
   initScrollProgress();
   initCursor();
   initTypewriter();
+  initStatsCounters();
   initBackToTop();
   initSideNavDots();
   initBootSequence();

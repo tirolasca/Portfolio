@@ -11,6 +11,7 @@ Regra de conteúdo: só entra informação comprovada. Métricas exigem o campo 
 | `category`               | `academico`, `pessoal`, `experimental` ou `profissional`                              |
 | `status`                 | `concluido`, `em-desenvolvimento` ou `arquivado`                                      |
 | `docs`                   | link da documentação técnica (https)                                                  |
+| `ogImage`                | imagem de compartilhamento feita à mão, com **exatamente 1200×630** (veja abaixo)     |
 | `caseStudy.context`      | `proposal`, `origin`, `audience`                                                      |
 | `caseStudy.problem`      | `summary`, `before`, `motivation`, `needs`                                            |
 | `caseStudy.objectives`   | `main`, `secondary`                                                                   |
@@ -23,6 +24,16 @@ Regra de conteúdo: só entra informação comprovada. Métricas exigem o campo 
 | `caseStudy.videos`       | `{ title, url }` (abre em outra aba)                                                  |
 
 Soft skills aceitas em `skill`: `proatividade`, `autonomia`, `colaboracao`, `entrega`, `comunicacao`, `resolucao`, `aprendizado`. Cada `text` deve descrever uma ação concreta no projeto, nunca um adjetivo solto.
+
+### Imagem de compartilhamento (Open Graph / Twitter)
+
+Cada página de projeto escolhe a imagem de compartilhamento nesta ordem:
+
+1. `ogImage` do frontmatter: imagem feita à mão, que **precisa** ter 1200×630 (o build falha se tiver outro tamanho);
+2. a própria capa (`image`), recortada para 1200×630, **somente** se tiver pelo menos 1200×630 e proporção entre 1,6 e 2,2 (o Astro não amplia imagens, e um recorte forte deixaria a prévia estranha);
+3. a imagem institucional do site (`public/og-image.jpg`).
+
+Os testes de SEO (`tests/seo.spec.ts`) leem as dimensões reais de cada imagem publicada.
 
 Textos são puros (sem HTML). As tecnologias de `tech` são agrupadas sozinhas (Front-end, Back-end, Banco de dados, Infraestrutura, Testes e Outros) pelo mapa `TECH_GROUP` em `src/lib/project-schema.ts`.
 
