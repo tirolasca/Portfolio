@@ -283,7 +283,12 @@ for (const page of pages) {
     expect(sameAs.length).toBeGreaterThanOrEqual(2);
     for (const link of sameAs) expect(new URL(link).protocol).toBe("https:");
     expect(sameAs.some((l) => l.startsWith("https://github.com/"))).toBe(true);
-    expect(sameAs.some((l) => l.includes("linkedin.com/"))).toBe(true);
+    expect(
+      sameAs.some((l) => {
+        const host = new URL(l).hostname.toLowerCase();
+        return host === "linkedin.com" || host.endsWith(".linkedin.com");
+      }),
+    ).toBe(true);
 
     // WebPage: coerente com o que o visitante e os buscadores veem
     expect(webpage["@id"]).toBe(`${canonical}#webpage`);
