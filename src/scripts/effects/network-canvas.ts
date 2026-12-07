@@ -10,6 +10,10 @@ const AREA_PER_PARTICLE_MOBILE = 20_000;
 const MOBILE_MAX_WIDTH = 768;
 const LINK_DISTANCE_SQ = 8000;
 const RESIZE_DEBOUNCE_MS = 150;
+/** Quadros por segundo: partículas lentas não ganham nada acima de ~30. */
+const FRAME_INTERVAL_MS = 1000 / 30;
+/** Referência do passo original (um passo por quadro a 60 fps). */
+const BASE_STEP_MS = 1000 / 60;
 
 interface Particle {
   x: number;
@@ -37,6 +41,7 @@ function setupNetworkCanvas(
   let particles: Particle[] = [];
   let frame = 0;
   let visible = true;
+  let lastTime = 0;
 
   const createParticle = (): Particle => ({
     x: secureRandom() * canvas.width,
@@ -64,17 +69,17 @@ function setupNetworkCanvas(
     particles = Array.from({ length: count }, createParticle);
   }
 
-  function step(p: Particle) {
+  function step(p: Particle, scale: number) {
     if (p.x > canvas.width || p.x < 0) p.dx = -p.dx;
     if (p.y > canvas.height || p.y < 0) p.dy = -p.dy;
     const ddx = state.mouseX - p.x;
     const ddy = state.mouseY - p.y;
     if (Math.hypot(ddx, ddy) < 100) {
-      p.x -= ddx / 20;
-      p.y -= ddy / 20;
+      p.x -= (ddx / 20) * scale;
+      p.y -= (ddy / 20) * scale;
     }
-    p.x += p.dx;
-    p.y += p.dy;
+    p.x += p.dx * scale;
+    p.y += p.dy * scale;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
     ctx.fill();
@@ -109,17 +114,26 @@ function setupNetworkCanvas(
     !motionQuery.matches &&
     root.classList.contains("dark");
 
-  function loop() {
+  function loop(now: number) {
+    frame = requestAnimationFrame(loop);
+    // limita a ~30 fps; o passo é proporcional ao tempo decorrido, então a
+    // velocidade das partículas continua igual à de 60 fps
+    const elapsed = now - lastTime;
+    if (elapsed < FRAME_INTERVAL_MS - 2) return;
+    const scale = Math.min(elapsed, 100) / BASE_STEP_MS;
+    lastTime = now;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = "rgba(0,255,224,0.6)";
-    particles.forEach(step);
+    particles.forEach((p) => step(p, scale));
     connect();
-    frame = requestAnimationFrame(loop);
   }
 
   function sync() {
     if (shouldRun()) {
-      if (!frame) frame = requestAnimationFrame(loop);
+      if (!frame) {
+        lastTime = performance.now();
+        frame = requestAnimationFrame(loop);
+      }
     } else if (frame) {
       cancelAnimationFrame(frame);
       frame = 0;

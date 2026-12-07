@@ -35,6 +35,13 @@ describe("projectSchema", () => {
     expect(parsed.credentials).toHaveLength(1);
   });
 
+  it("ogImage é opcional", () => {
+    expect(schema.parse(valid).ogImage).toBeUndefined();
+    expect(
+      schema.parse({ ...valid, ogImage: "../../assets/img/og.png" }).ogImage,
+    ).toBe("../../assets/img/og.png");
+  });
+
   it("estudo de caso é opcional e aceita blocos parciais", () => {
     const parsed = schema.parse({
       ...valid,

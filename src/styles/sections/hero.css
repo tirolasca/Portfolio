@@ -243,3 +243,8 @@
   transform: translateX(-50%) translateY(4px);
   animation: pulse-text 1.5s ease-in-out infinite;
 }
+
+/* Hero fora da tela: pausa as tags (veja effects/floating-tags.ts) */
+.floating-tags-container[data-offscreen] .floating-tag {
+  animation-play-state: paused;
+}

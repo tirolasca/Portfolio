@@ -278,6 +278,12 @@ export const projectSchema = <TImage extends z.ZodType>(image: () => TImage) =>
     description: z.string().min(1),
     image: image(),
     imageAlt: z.string().min(1),
+    /**
+     * imagem de compartilhamento feita à mão (redes sociais e buscadores).
+     * Precisa ter exatamente 1200×630 (o build falha se não tiver). Sem ela, a
+     * capa é usada quando for grande o bastante; senão, vale a imagem do site.
+     */
+    ogImage: image().optional(),
     /** usado pelo destaque "skill → projetos" (data-tech) */
     tech: z.array(z.enum(TECH_IDS)).min(1),
     demo: httpsUrl,

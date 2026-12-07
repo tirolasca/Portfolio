@@ -8,45 +8,49 @@ const OFFSET = 50;
  * Valores: fade-up | fade-right | fade-left | zoom-in. Atraso opcional: data-reveal-delay="200".
  */
 export function initReveal() {
-  const all = document.querySelectorAll<HTMLElement>("[data-reveal]");
-  if (!all.length) return;
+  const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
+  if (!items.length) return;
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
 
-  // Só anima o que está abaixo da primeira tela: o conteúdo inicial nunca fica
-  // escondido esperando o JS (isso atrasaria o LCP).
-  const fold = window.innerHeight - OFFSET;
-  const list = [...all];
-  // 1) só leituras de layout, todas juntas: intercalar `removeAttribute`
-  //    (escrita) entre elas forçava um recálculo de layout por elemento.
-  const aboveFold = list.map((el) => el.getBoundingClientRect().top < fold);
-  // 2) depois, só escritas
-  const items = list.filter((el, i) => {
-    if (!aboveFold[i]) return true;
-    el.removeAttribute("data-reveal");
-    return false;
+  items.forEach((el) => {
+    const delay = el.dataset.revealDelay;
+    if (delay) el.style.setProperty("--reveal-delay", `${delay}ms`);
   });
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) return;
-  // `.js` só entra depois da decisão acima (não esconde nada antes da hora)
-  document.documentElement.classList.add("js");
-
+  // A decisão "está acima da dobra?" vem da PRIMEIRA entrega do observer, que o
+  // navegador calcula depois do primeiro layout, no passo de renderização.
+  // Medir com `getBoundingClientRect()` aqui forçava um layout síncrono logo
+  // no início do carregamento (o "forced reflow" do Lighthouse).
+  let decided = false;
   const io = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
         const el = entry.target as HTMLElement;
+        if (!decided) {
+          // Só anima o que está abaixo da primeira tela: o conteúdo inicial
+          // nunca fica escondido esperando o JS (isso atrasaria o LCP).
+          const fold = entry.rootBounds?.bottom ?? window.innerHeight - OFFSET;
+          if (entry.isIntersecting || entry.boundingClientRect.top < fold) {
+            io.unobserve(el);
+            el.removeAttribute("data-reveal");
+          }
+          continue;
+        }
+        if (!entry.isIntersecting) continue;
         io.unobserve(el);
         el.classList.add("is-visible");
         release(el);
+      }
+      if (!decided) {
+        decided = true;
+        // `.js` só entra depois da decisão acima (não esconde nada antes da hora)
+        document.documentElement.classList.add("js");
       }
     },
     { rootMargin: `0px 0px -${OFFSET}px 0px` },
   );
 
-  items.forEach((el) => {
-    const delay = el.dataset.revealDelay;
-    if (delay) el.style.setProperty("--reveal-delay", `${delay}ms`);
-    io.observe(el);
-  });
+  items.forEach((el) => io.observe(el));
 }
 
 /** Ao fim da animação devolve o elemento ao CSS normal (sem conflito com :hover/transform). */
