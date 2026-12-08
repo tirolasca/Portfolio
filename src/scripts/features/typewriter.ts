@@ -4,8 +4,8 @@ export function initTypewriter() {
   const textEl = document.getElementById("typewriter");
   if (textEl) {
     const phrases = [
-      "Desenvolvedor de Software",
-      "Especialista Full Stack",
+      "Desenvolvedor de Software Full Stack",
+      "Maior atuação em Frontend",
       "Explorador de Novas Tecnologias",
       "Estudante de DSM",
     ];

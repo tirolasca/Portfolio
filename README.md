@@ -2,7 +2,7 @@
 
 # Lucas Santos — Portfólio
 
-**Portfólio e currículo interativos de um desenvolvedor de software**, desenvolvidos com Astro e TypeScript.
+**Portfólio e currículo interativos de um desenvolvedor de software full stack, com maior atuação em frontend**, desenvolvidos com Astro e TypeScript.
 
 Uma experiência digital que combina desempenho, acessibilidade, interatividade e engenharia de software, com alguns segredos escondidos.
 
@@ -44,19 +44,19 @@ O site é gerado como conteúdo estático, sem necessidade de um servidor de apl
 
 ## ✨ Funcionalidades
 
-| Recurso                               | Descrição                                                                                                                     |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 🌗 **Tema claro e escuro**            | Alternância de tema com preferência persistente.                                                                              |
-| 🎬 **Abertura interativa**            | Introdução cinematográfica que pode ser ignorada por interação ou teclado.                                                    |
-| 💻 **Terminal interativo**            | Interface com comandos como `ajuda`, `sobre`, `skills`, `projetos`, `experiencia`, `contato`, `curriculo`, `github` e `tema`. |
-| 🏆 **Conquistas e XP**                | Sistema de exploração com 10 conquistas, sendo 6 abertas e 4 secretas.                                                        |
-| 🧭 **Tour guiado**                    | Orientação pela página inicial e pelo currículo, incluindo um resumo de 30 segundos.                                          |
-| 🐙 **Atividade do GitHub**            | Consulta à atividade pública do perfil e exibição de estatísticas.                                                            |
-| 📊 **Radar de competências**          | Visualização de habilidades, análise SWOT e linha do tempo profissional.                                                      |
-| 🔗 **Skills e projetos relacionados** | Selecionar uma tecnologia destaca os projetos que a utilizam.                                                                 |
-| 📬 **Formulário de contato**          | Validação, rascunho automático e integração opcional com Formspree.                                                           |
-| 🌍 **Tradução**                       | Interface em português, inglês e espanhol por meio do GTranslate.                                                             |
-| 🥚 **Easter eggs**                    | Interações e elementos secretos distribuídos pelo site.                                                                       |
+| Recurso                               | Descrição                                                                                                                                                                     |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🌗 **Tema claro e escuro**            | Alternância de tema com preferência persistente.                                                                                                                              |
+| 🎬 **Abertura interativa**            | Introdução cinematográfica que pode ser ignorada por interação ou teclado.                                                                                                    |
+| 💻 **Terminal interativo**            | Comandos como `ajuda`, `sobre`, `skills`, `projetos`, `experiencia`, `contato`, `curriculo`, `github` e `tema`, com autocomplete (Tab), histórico (↑/↓) e sugestões tocáveis. |
+| 🏆 **Conquistas e XP**                | Sistema de exploração com 10 conquistas, sendo 6 abertas e 4 secretas.                                                                                                        |
+| 🧭 **Tour guiado**                    | Orientação pela página inicial e pelo currículo, incluindo um resumo de 30 segundos.                                                                                          |
+| 🐙 **Atividade do GitHub**            | Consulta à atividade pública do perfil e exibição de estatísticas.                                                                                                            |
+| 📊 **Radar de competências**          | Visualização de habilidades, análise SWOT e linha do tempo profissional.                                                                                                      |
+| 🔗 **Skills e projetos relacionados** | Selecionar uma tecnologia destaca os projetos que a utilizam.                                                                                                                 |
+| 📬 **Formulário de contato**          | Validação, rascunho automático e integração opcional com Formspree.                                                                                                           |
+| 🌍 **Tradução**                       | Interface em português, inglês e espanhol por meio do GTranslate.                                                                                                             |
+| 🥚 **Easter eggs**                    | Interações e elementos secretos distribuídos pelo site.                                                                                                                       |
 
 ## 🔎 Projetos em destaque
 
@@ -119,26 +119,29 @@ Os projetos são organizados em uma coleção de conteúdo do Astro. Cada projet
 ![OSV-Scanner](https://img.shields.io/badge/OSV--Scanner-4285F4?style=for-the-badge&logo=google&logoColor=white)
 ![Gitleaks](https://img.shields.io/badge/Gitleaks-181717?style=for-the-badge&logo=git&logoColor=white)
 ![zizmor](https://img.shields.io/badge/zizmor-181717?style=for-the-badge&logo=github&logoColor=white)
+![Semgrep](https://img.shields.io/badge/Semgrep-2BDBA6?style=for-the-badge&logoColor=black)
+![Trivy](https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge&logo=trivy&logoColor=white)
 ![OpenSSF Scorecard](https://img.shields.io/badge/OpenSSF%20Scorecard-1F6FEB?style=for-the-badge&logo=openssf&logoColor=white)
 ![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-00549E?style=for-the-badge&logo=owasp&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
 ### Visão técnica por camada
 
-| Camada               | Tecnologias e responsabilidades                                   |
-| -------------------- | ----------------------------------------------------------------- |
-| **Framework**        | Astro 7, geração estática e páginas HTML independentes.           |
-| **Linguagem**        | TypeScript 6 em modo estrito e JavaScript moderno.                |
-| **Interface**        | HTML semântico, CSS modular, Swiper 14 e Chart.js 4.              |
-| **Imagens e ícones** | `astro:assets`, Font Awesome em subconjunto e Simple Icons.       |
-| **Conteúdo**         | Astro Content Collections, Markdown e validação de dados com Zod. |
-| **Formulário**       | Formspree por requisição HTTP POST.                               |
-| **Testes**           | Vitest, fast-check, happy-dom, Playwright e axe-core.             |
-| **Qualidade**        | ESLint, Stylelint, Prettier, CSpell e Knip.                       |
-| **Desempenho**       | Lighthouse CI, size-limit, Linkinator e Sonda.                    |
-| **Segurança**        | CodeQL, zizmor, OSV-Scanner, Gitleaks, OWASP ZAP e Dependabot.    |
-| **CI/CD**            | GitHub Actions e deploy na Vercel.                                |
-| **SEO**              | Sitemap, canonical, Open Graph, Twitter Cards e JSON-LD.          |
+| Camada                 | Tecnologias e responsabilidades                                                |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| **Framework**          | Astro 7, geração estática e páginas HTML independentes.                        |
+| **Linguagem**          | TypeScript 6 em modo estrito e JavaScript moderno.                             |
+| **Interface**          | HTML semântico, CSS modular, Swiper 14 e Chart.js 4.                           |
+| **Imagens e ícones**   | `astro:assets`, Font Awesome em subconjunto e Simple Icons.                    |
+| **Conteúdo**           | Astro Content Collections, Markdown e validação de dados com Zod.              |
+| **Formulário**         | Formspree por requisição HTTP POST.                                            |
+| **Testes**             | Vitest, fast-check, happy-dom, Playwright e axe-core.                          |
+| **Qualidade**          | ESLint, Stylelint, Prettier, CSpell e Knip.                                    |
+| **Desempenho**         | Lighthouse CI, size-limit, Linkinator e Sonda.                                 |
+| **Segurança**          | CodeQL, Semgrep, Trivy, zizmor, OSV-Scanner, Gitleaks, OWASP ZAP e Dependabot. |
+| **CI/CD**              | GitHub Actions, deploy principal na Vercel e espelho no GitHub Pages.          |
+| **Commits e releases** | Commitizen (cz-git), Commitlint, Husky, Release Please e git-cliff.            |
+| **SEO**                | Sitemap, canonical, Open Graph, Twitter Cards e JSON-LD.                       |
 
 <img src="https://raw.githubusercontent.com/tirolasca/tirolasca/main/assets/divider.svg" alt="" width="100%">
 
@@ -339,7 +342,7 @@ O projeto utiliza a arquitetura de componentes do Astro, separando conteúdo, in
 ```text
 Portfolio/
 ├── .github/
-│   └── workflows/             # CI, CodeQL, zizmor, OSV, Gitleaks, Scorecard e ZAP
+│   └── workflows/             # CI, CodeQL, Semgrep, Trivy, zizmor, OSV, Gitleaks, Scorecard e ZAP
 ├── docs/                      # Documentação técnica e imagens
 ├── public/                    # Arquivos públicos, favicons, manifest e currículo
 ├── scripts/
@@ -493,6 +496,8 @@ A segurança é tratada em diferentes etapas do desenvolvimento e da integraçã
 | -------------------------- | ------------------------------------------------------------------------------------------------ |
 | **CodeQL**                 | Análise estática do código JavaScript e TypeScript.                                              |
 | **Dependabot**             | Identificação e atualização de dependências vulneráveis ou desatualizadas.                       |
+| **Semgrep**                | SAST e detecção de padrões inseguros (JS/TS e workflows).                                        |
+| **Trivy**                  | Vulnerabilidades, configurações inseguras e segredos no repositório.                             |
 | **OSV-Scanner**            | Verificação de vulnerabilidades conhecidas nas dependências.                                     |
 | **Gitleaks**               | Detecção de possíveis segredos e credenciais no repositório.                                     |
 | **zizmor**                 | Análise de segurança dos workflows do GitHub Actions.                                            |
@@ -509,6 +514,7 @@ A segurança é tratada em diferentes etapas do desenvolvimento e da integraçã
 - Pull Requests obrigatórias.
 - Verificações automatizadas antes do merge.
 - Política de divulgação responsável de vulnerabilidades.
+- Semgrep e Trivy publicam relatórios SARIF no Code scanning e como artefatos. Em Pull Requests, o Semgrep só bloqueia achados de severidade ERROR; o Trivy, apenas HIGH/CRITICAL com correção disponível ou segredos. Os demais achados ficam visíveis, sem bloquear.
 
 A política de segurança e as instruções para reportar vulnerabilidades estão em [`SECURITY.md`](SECURITY.md).
 
@@ -774,6 +780,7 @@ O projeto utiliza verificações independentes para encontrar problemas de códi
 - Coletar e analisar Core Web Vitals reais por meio de um endpoint configurado.
 - Investigar o comportamento do Speed Index em dispositivos reais.
 - Avaliar alternativas para reduzir o tamanho do carrossel.
+- Acompanhar a primeira execução do Semgrep e do Trivy e ajustar a política de falha com base nos resultados reais.
 - Continuar aprimorando testes, acessibilidade e segurança.
 - Manter as dependências e ferramentas atualizadas.
 

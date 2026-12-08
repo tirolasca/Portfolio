@@ -23,7 +23,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: max(20px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
   opacity: 0;
   visibility: hidden;
   transition:
@@ -41,6 +43,8 @@
 .terminal-window {
   width: min(640px, 100%);
   height: min(480px, 80vh);
+  height: min(480px, 80dvh);
+  min-height: 0;
   background: #0b0f0e;
   border: 1px solid rgb(var(--terminal-green-rgb), 0.25);
   border-radius: 10px;
@@ -71,6 +75,10 @@
 
 .terminal-titlebar-label {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   text-align: center;
   font-size: 0.78rem;
   color: rgb(var(--terminal-green-rgb), 0.55);
@@ -98,6 +106,8 @@
 
 .terminal-output {
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
   overflow-y: auto;
   font-size: 0.85rem;
   line-height: 1.6;
@@ -125,6 +135,7 @@
 
 .terminal-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
@@ -132,4 +143,124 @@
   font-family: inherit;
   font-size: 0.85rem;
   caret-color: var(--terminal-green);
+}
+
+.terminal-prompt {
+  flex-shrink: 0;
+}
+
+/* Sugestões de comandos: toque e teclado */
+.terminal-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+
+.terminal-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.terminal-chip {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid rgb(var(--terminal-green-rgb), 0.35);
+  border-radius: 999px;
+  background: rgb(var(--terminal-green-rgb), 0.08);
+  color: #7dffb3;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.terminal-chip:hover {
+  background: rgb(var(--terminal-green-rgb), 0.22);
+}
+
+.terminal-output:focus-visible,
+.terminal-chip:focus-visible,
+.terminal-close:focus-visible {
+  outline: 2px solid var(--terminal-green);
+  outline-offset: 2px;
+}
+
+.terminal-chip[data-match="true"] {
+  border-color: var(--terminal-green);
+  color: #fff;
+}
+
+.terminal-hint {
+  color: rgb(var(--terminal-green-rgb), 0.55);
+}
+
+@media (width <= 480px) {
+  .terminal-overlay {
+    padding: max(8px, env(safe-area-inset-top)) 8px
+      max(8px, env(safe-area-inset-bottom));
+    align-items: stretch;
+  }
+
+  .terminal-window {
+    height: 100%;
+    max-height: none;
+    border-radius: 8px;
+  }
+
+  .terminal-body {
+    padding: 10px 12px;
+  }
+
+  .terminal-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .terminal-prompt {
+    font-size: 0.78rem;
+  }
+
+  /* 16px evita o zoom automático do iOS ao focar o campo */
+  .terminal-input {
+    font-size: 16px;
+  }
+}
+
+@media (width <= 360px) {
+  .terminal-prompt {
+    display: none;
+  }
+}
+
+@media (width >= 1920px) {
+  .terminal-window {
+    width: min(960px, 100%);
+    height: min(640px, 75dvh);
+  }
+
+  .terminal-output,
+  .terminal-input {
+    font-size: 0.95rem;
+  }
+}
+
+@media (height <= 500px) and (orientation: landscape) {
+  .terminal-window {
+    height: 100%;
+  }
+
+  .terminal-chips {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-overlay,
+  .terminal-window {
+    transition: none;
+  }
 }

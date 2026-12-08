@@ -14,9 +14,9 @@ import { sitePath } from "../lib/site-path";
 
 <Base
   title="Lucas Santos — Currículo"
-  description="Currículo e portfólio de Lucas Santos, desenvolvedor de software. Experiência em front-end, back-end e integração HW/SW."
+  description="Currículo e portfólio de Lucas Santos, desenvolvedor de software full stack com maior atuação em frontend. Formação, experiências e projetos."
   ogTitle="Currículo — Lucas Santos"
-  ogDescription="Confira o currículo, projetos e análise SWOT de Lucas Santos, desenvolvedor focado em Desenvolvimento de Sistemas."
+  ogDescription="Confira o currículo, projetos e análise SWOT de Lucas Santos, desenvolvedor de software full stack, com maior atuação em frontend."
 >
   <Header isResume />
   <Tour variant="resume" />
@@ -32,12 +32,22 @@ import { sitePath } from "../lib/site-path";
             </span>
           </h2>
           <p>
-            Sou <strong>Lucas Santos</strong>, desenvolvedor de software formado
-            em Desenvolvimento de Sistemas e Redes de Computadores e atualmente
-            cursando
-            <strong>Desenvolvimento de Software Multiplataforma</strong>. Tenho
-            experiência em front-end e back-end, além de projetos que integram
-            software e hardware (robótica e IoT).
+            Sou <strong>Lucas Santos</strong>,
+            <strong>
+              Desenvolvedor de Software Full Stack, com maior atuação em
+              Frontend
+            </strong>
+            . Sou formado em Desenvolvimento de Sistemas e Redes de Computadores
+            e curso
+            <strong>Desenvolvimento de Software Multiplataforma</strong> na
+            FATEC São José dos Campos. Tenho experiência em frontend e backend,
+            além de projetos que integram software e hardware (robótica e IoT).
+          </p>
+          <p>
+            Também tenho interesse e venho atuando em desenvolvimento mobile,
+            cloud, análise de dados, estratégia digital, DevOps e segurança de
+            aplicações — áreas em que estou me desenvolvendo, sem deixar de
+            priorizar o frontend.
           </p>
         </div>
 
@@ -49,10 +59,10 @@ import { sitePath } from "../lib/site-path";
             </span>
           </h3>
           <p>
-            Atuar como <strong>Desenvolvedor Full Stack</strong>, aplicando meus
-            conhecimentos em front-end e back-end para criar soluções
-            eficientes, seguras e de alto desempenho. Busco colaborar em
-            projetos que unam
+            Atuar como <strong>Desenvolvedor Full Stack</strong>, com foco em
+            frontend, aplicando meus conhecimentos em frontend e backend para
+            criar soluções eficientes, seguras e de alto desempenho. Busco
+            colaborar em projetos que unam
             <strong>tecnologia, inovação e impacto real</strong>, enquanto
             evoluo continuamente e contribuo para o crescimento da equipe e da
             empresa.
@@ -119,23 +129,66 @@ import { sitePath } from "../lib/site-path";
               Formação
             </span>
           </h3>
-          <ul class="list">
+          <ul class="list education-list">
             <li>
               <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
-              <strong>
-                Tecnólogo em Desenvolvimento de Software Multiplataforma
-              </strong>
-              — FATEC - 08/2025 - 07/2028 (Cursando)
+              <div class="education-body">
+                <strong>
+                  Tecnólogo em Desenvolvimento de Software Multiplataforma
+                </strong>
+                <span class="education-meta">
+                  FATEC São José dos Campos · 08/2025 – 07/2028 ·
+                  <em class="education-status">Cursando</em>
+                </span>
+                <div class="education-projects">
+                  <p class="education-projects-title">
+                    Projetos acadêmicos em parceria com a FATEC
+                  </p>
+                  <p>
+                    <a href={sitePath("/projetos/newelog.html")}>
+                      <strong>NEWELOG</strong>
+                    </a>
+                    — Projeto Integrador do 3º semestre de DSM, desenvolvido
+                    pela equipe
+                    <a
+                      href="https://github.com/Koitech-Log"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <strong>Koitech-Log</strong>
+                      <span class="sr-only">(abre em nova aba)</span>
+                    </a>
+                    para a NEWE Logística Integrada, que atuou como cliente.
+                    Sistema de gestão de frota em microsserviços (React,
+                    TypeScript, Java, Spring Boot e PostgreSQL) com cadastro de
+                    motoristas, importação de manifestos CSV, dashboard
+                    financeiro e ranking.
+                  </p>
+                </div>
+              </div>
             </li>
             <li>
               <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-              <strong>Técnico em Desenvolvimento de Sistemas</strong> — ETEC -
-              03/2023 - 07/2024
+              <div class="education-body">
+                <strong>Técnico em Desenvolvimento de Sistemas</strong>
+                <span class="education-meta">ETEC · 03/2023 – 07/2024</span>
+              </div>
             </li>
             <li>
               <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
-              <strong>Técnico em Redes de Computadores</strong> — SENAC -
-              02/2023 - 07/2024
+              <div class="education-body">
+                <strong>Técnico em Redes de Computadores</strong>
+                <span class="education-meta">SENAC · 02/2023 – 07/2024</span>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-computer" aria-hidden="true"></i>
+              <div class="education-body">
+                <strong>Técnico em Informática</strong>
+                <span class="education-meta">
+                  Microcamp · 02/2014 – 06/2015
+                </span>
+              </div>
             </li>
           </ul>
         </div>
@@ -155,7 +208,9 @@ import { sitePath } from "../lib/site-path";
                 Aspire Leaders Program — Aspire Institute (Harvard)
               </strong>
               <br />
-              <span class="muted">Setembro 2025 – Atual</span>
+              <span class="muted">
+                Setembro 2025 – Dezembro 2025 · Encerrado
+              </span>
               <br />
               Participação em programa global de liderança, com foco em
               <strong>autoconhecimento, impacto social</strong> e
@@ -174,10 +229,21 @@ import { sitePath } from "../lib/site-path";
               <br />
               <span class="muted">Setembro 2025 – Atual</span>
               <br />
+              <span class="role-badge">Cargo atual: Coordenador</span>
+              <br />
               Desenvolvimento de projetos e eventos voltados à
               <strong>educação, inovação e liberdade individual</strong>, com
               ênfase em <strong>networking, liderança jovem</strong> e
               comunicação estratégica.
+            </div>
+          </div>
+
+          <div class="programa-item miniempresa">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <div class="programa-texto">
+              <strong>Programa Miniempresa — Instituto Embraer</strong>
+              <br />
+              <span class="muted">Maio 2018 – Novembro 2018 · Encerrado</span>
             </div>
           </div>
         </div>
@@ -194,7 +260,7 @@ import { sitePath } from "../lib/site-path";
               </div>
               <div class="timeline-content">
                 <h4>Consultor de TI — Freelancer</h4>
-                <p class="muted">09/2025 – Atual</p>
+                <p class="muted">09/2025 – 12/2025 · Encerrado</p>
                 <ul class="details">
                   <li>Mapeamento de processos e automação operacional.</li>
                   <li>
@@ -322,9 +388,13 @@ import { sitePath } from "../lib/site-path";
                 </span>
               </div>
               <div class="lang-progress">
-                <div class="progress-bar" style="--level: 90%"></div>
+                <div class="progress-bar" style="--level: 40%"></div>
               </div>
-              <p class="lang-level">Avançado</p>
+              <p class="lang-level">Pré-intermediário (A2)</p>
+              <p class="lang-cert">
+                TOEIC Listening &amp; Reading: 480/990 (Listening 240 · Reading
+                240) · realizado em 09/12/2025 · válido até 09/12/2027
+              </p>
             </div>
 
             <div class="language-item">
@@ -472,7 +542,13 @@ import { sitePath } from "../lib/site-path";
         </div>
 
         <div class="swot-radar-wrapper">
-          <canvas id="swotChart"></canvas>
+          <canvas
+            id="swotChart"
+            role="img"
+            tabindex="0"
+            aria-label="Radar de competências, autoavaliação de 0 a 10. Use as setas do teclado para ver cada área."
+          ></canvas>
+          <p id="swotChartLive" class="sr-only" aria-live="polite"></p>
         </div>
 
         <div class="swot-chart-footer">

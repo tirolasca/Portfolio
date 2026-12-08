@@ -20,7 +20,7 @@ tech:
     "javascript",
   ]
 demo: "https://janosysapi1.vercel.app"
-repo: "https://github.com/janosystime/Janosys-Project.git"
+repo: "https://github.com/janosystime/Janosys-Project"
 category: academico
 status: concluido
 caseStudy:

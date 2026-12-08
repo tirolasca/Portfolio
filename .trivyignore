@@ -1,0 +1,3 @@
+# Exceções do Trivy. Cada linha precisa de justificativa e data de revisão.
+# Formato:  CVE-AAAA-NNNN  # motivo | revisar em AAAA-MM-DD
+# Não ignorar sem investigar: achados sem correção já NÃO bloqueiam PRs (ver docs/security.md).
