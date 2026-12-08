@@ -13,10 +13,11 @@ export function initTerminal() {
     "terminal-input",
   ) as HTMLInputElement | null;
   const output = document.getElementById("cli-output");
+  const chips = document.getElementById("terminal-chips");
 
-  if (!btn || !overlay || !closeBtn || !input || !output) return;
+  if (!btn || !overlay || !closeBtn || !input || !output || !chips) return;
 
-  setupTerminal({ btn, overlay, closeBtn, input, output });
+  setupTerminal({ btn, overlay, closeBtn, input, output, chips });
 }
 
 interface TerminalElements {
@@ -25,6 +26,7 @@ interface TerminalElements {
   closeBtn: HTMLElement;
   input: HTMLInputElement;
   output: HTMLElement;
+  chips: HTMLElement;
 }
 
 function setupTerminal({
@@ -33,6 +35,7 @@ function setupTerminal({
   closeBtn,
   input,
   output,
+  chips,
 }: TerminalElements) {
   const history: string[] = [];
   let historyIndex = -1;
@@ -85,13 +88,17 @@ function setupTerminal({
         "clear        – limpar a tela",
         "sair         – fechar o terminal",
       ].forEach((l) => print("  " + l));
+      print(
+        "Dicas: Tab completa, ↑/↓ percorre o histórico, Ctrl+L limpa.",
+        "hint",
+      );
     },
 
     ajuda: (): void => COMMANDS.help(),
 
     sobre: () => {
       print(
-        "Desenvolvedor full stack, apaixonado por criar experiências web bem cuidadas. Abrindo o início...",
+        "Desenvolvedor de Software Full Stack, com maior atuação em Frontend. Abrindo o início...",
         "info",
       );
       scrollToSection("#home");
@@ -208,13 +215,65 @@ function setupTerminal({
   const isCommand = (name: string): name is CommandName =>
     Object.hasOwn(COMMANDS, name);
 
+  // Comandos sugeridos como chips (toque) e base do autocomplete
+  const SUGGESTED = [
+    "help",
+    "sobre",
+    "skills",
+    "projetos",
+    "experiencia",
+    "contato",
+    "curriculo",
+    "github",
+    "tema",
+  ] as const;
+
+  const commandNames = (): string[] => Object.keys(COMMANDS);
+
+  function complete(value: string): string[] {
+    const prefix = value.trim().toLowerCase();
+
+    if (!prefix || /\s/.test(prefix)) return [];
+
+    return commandNames().filter((c) => c.startsWith(prefix));
+  }
+
+  function closest(name: string): string | undefined {
+    return commandNames().find(
+      (c) => c.startsWith(name.slice(0, 3)) && name.length >= 3,
+    );
+  }
+
+  function renderChips() {
+    const typed = input.value.trim().toLowerCase();
+    const matches = typed ? complete(typed) : [];
+    const list = matches.length ? matches.slice(0, 8) : [...SUGGESTED];
+
+    chips.replaceChildren(
+      ...list.map((name) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "terminal-chip";
+        b.textContent = name;
+        b.dataset.match = String(matches.includes(name));
+        b.addEventListener("click", () => {
+          runCommand(name);
+          input.value = "";
+          renderChips();
+          input.focus({ preventScroll: true });
+        });
+        return b;
+      }),
+    );
+  }
+
   function runCommand(raw: string) {
     const trimmed = raw.trim();
 
     if (!trimmed) return;
 
     printCmd(trimmed);
-    history.push(trimmed);
+    if (history[history.length - 1] !== trimmed) history.push(trimmed);
     historyIndex = history.length;
 
     const lower = trimmed.toLowerCase();
@@ -276,6 +335,10 @@ function setupTerminal({
         '". digite "help" para ver os comandos.',
       "err",
     );
+
+    const maybe = closest(cmd);
+
+    if (maybe) print('Você quis dizer "' + maybe + '"?', "hint");
   }
 
   function openTerminal() {
@@ -290,6 +353,7 @@ function setupTerminal({
       print('Digite "help" para ver os comandos disponíveis.', "info");
     }
 
+    renderChips();
     openDialog(overlay, input, btn);
 
     if (!unlockedAchievements.has("a-terminal")) {
@@ -335,16 +399,38 @@ function setupTerminal({
     }
   });
 
+  input.addEventListener("input", renderChips);
+
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       runCommand(input.value);
       input.value = "";
+      renderChips();
+    } else if (e.key === "Tab") {
+      const matches = complete(input.value);
+
+      // Tab sem correspondência não pode prender o foco do teclado
+      if (!matches.length) return;
+
+      e.preventDefault();
+
+      if (matches.length === 1) {
+        input.value = matches[0] ?? input.value;
+      } else {
+        print(matches.join("   "), "hint");
+      }
+
+      renderChips();
+    } else if (e.key === "l" && e.ctrlKey) {
+      e.preventDefault();
+      COMMANDS.clear();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
 
       if (history.length) {
         historyIndex = Math.max(0, historyIndex - 1);
         input.value = history[historyIndex] || "";
+        renderChips();
       }
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -352,6 +438,7 @@ function setupTerminal({
       if (history.length) {
         historyIndex = Math.min(history.length, historyIndex + 1);
         input.value = history[historyIndex] || "";
+        renderChips();
       }
     }
   });

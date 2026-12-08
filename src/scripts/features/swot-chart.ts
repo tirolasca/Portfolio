@@ -6,6 +6,8 @@ import {
   RadarController,
   RadialLinearScale,
   Tooltip,
+  type ChartType,
+  type TooltipPositionerFunction,
 } from "chart.js";
 import { prefersReducedMotion } from "../state";
 
@@ -19,6 +21,41 @@ Chart.register(
   Filler,
   Tooltip,
 );
+
+/** Afastamento (px) entre o ponto do radar e o tooltip, no sentido do centro para fora. */
+const TOOLTIP_OFFSET = 34;
+
+/**
+ * Posiciona o tooltip FORA do radar, na direção ponto→borda, em vez de sobre o
+ * ponto/cursor. O Chart.js mantém o resultado dentro do canvas, então não corta
+ * nas bordas. Serve ao mouse, ao toque e ao teclado (que não têm cursor).
+ */
+const outward: TooltipPositionerFunction<ChartType> = function (items) {
+  const el = items[0]?.element;
+  const scale = this.chart.scales["r"] as
+    (typeof this.chart.scales)[string] | undefined;
+
+  if (!el || !scale) return false;
+
+  const cx = (scale.left + scale.right) / 2;
+  const cy = (scale.top + scale.bottom) / 2;
+  const dx = el.x - cx;
+  const dy = el.y - cy;
+  const len = Math.hypot(dx, dy) || 1;
+
+  return {
+    x: el.x + (dx / len) * TOOLTIP_OFFSET,
+    y: el.y + (dy / len) * TOOLTIP_OFFSET,
+  };
+};
+
+Tooltip.positioners["outward"] = outward;
+
+declare module "chart.js" {
+  interface TooltipPositionerMap {
+    outward: TooltipPositionerFunction<ChartType>;
+  }
+}
 
 /** `canvas.chart` expõe a instância (usado pelos testes E2E). */
 type SwotCanvas = HTMLCanvasElement & { chart?: Chart | undefined };
@@ -44,7 +81,8 @@ const LABELS = [
  *   uma bateria de testes visuais.
  * - DevOps 6.5: sete workflows (CI com lint, testes, build, size-limit, links,
  *   E2E e Lighthouse CI; CodeQL, OSV-Scanner, Gitleaks, zizmor, Scorecard e ZAP),
- *   Dependabot com cooldown e actions fixadas por SHA. Não há infraestrutura
+ *   Dependabot com cooldown e actions fixadas por SHA. Semgrep e Trivy foram
+ *   adicionados, mas só contam como evidência depois da primeira execução. Não há infraestrutura
  *   própria, containers nem releases assinadas, por isso não passa disso.
  * - Backend, Banco de Dados, Cloud, Mobile e IA: este repositório é um site
  *   estático e não evidencia essas áreas, então os valores foram mantidos.
@@ -158,6 +196,9 @@ export function initSwotChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
+          position: "outward",
+          caretPadding: 10,
+          caretSize: 6,
           backgroundColor: c.tooltipBg,
           titleColor: c.tooltipTitle,
           bodyColor: c.tooltipBody,
@@ -182,6 +223,39 @@ export function initSwotChart() {
   });
 
   canvas.chart = chart;
+
+  // Teclado: ←/→ (ou ↑/↓) percorrem as áreas; Esc oculta o tooltip.
+  // O texto também vai para a região viva, para leitores de tela.
+  const live = document.getElementById("swotChartLive");
+  let active = -1;
+  const select = (index: number) => {
+    active = (index + LABELS.length) % LABELS.length;
+    const target = [{ datasetIndex: 0, index: active }];
+    chart.setActiveElements(target);
+    chart.tooltip?.setActiveElements(target, { x: 0, y: 0 });
+    chart.update("none");
+    if (live) live.textContent = `${LABELS[active]}: ${VALUES[active]} de 10`;
+  };
+  canvas.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      select(active + 1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      select(active - 1);
+    } else if (event.key === "Escape" && active !== -1) {
+      active = -1;
+      chart.setActiveElements([]);
+      chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
+      chart.update("none");
+    }
+  });
+  canvas.addEventListener("blur", () => {
+    active = -1;
+    chart.setActiveElements([]);
+    chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
+    chart.update("none");
+  });
 
   // acompanha a troca de tema: só atualiza as cores quando o tema muda de fato
   let lastDark = dark;

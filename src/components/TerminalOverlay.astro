@@ -21,7 +21,23 @@
       </button>
     </div>
     <div class="terminal-body">
-      <div class="terminal-output" id="cli-output"></div>
+      {/* Região rolável precisa de foco para rolagem por teclado (axe: scrollable-region-focusable) */}
+      {/* eslint-disable astro/jsx-a11y/no-noninteractive-tabindex */}
+      <div
+        class="terminal-output"
+        id="cli-output"
+        role="log"
+        aria-live="polite"
+        tabindex="0"
+        aria-label="Saída do terminal"
+      ></div>
+      {/* eslint-enable astro/jsx-a11y/no-noninteractive-tabindex */}
+      <div
+        class="terminal-chips"
+        id="terminal-chips"
+        role="group"
+        aria-label="Sugestões de comandos"
+      ></div>
       <div class="terminal-input-line">
         <span class="terminal-prompt">guest@portfolio:~$</span>
         <input
@@ -29,6 +45,9 @@
           id="terminal-input"
           class="terminal-input"
           autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          enterkeyhint="send"
           spellcheck="false"
           aria-label="Digite um comando"
         />

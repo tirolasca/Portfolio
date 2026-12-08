@@ -10,8 +10,8 @@
  * - Teclado: abre ao focar o indicador; Esc fecha.
  * - Toque: um toque abre e fixa; outro toque, ou tocar fora, fecha.
  */
-const MARGIN = 12;
-const GAP = 8;
+import { computePlacement } from "./lighthouse-placement";
+
 const HIDE_DELAY_MS = 120;
 
 export function initLighthouseTips() {
@@ -31,23 +31,21 @@ export function initLighthouseTips() {
     tip: gauge.querySelector<HTMLElement>(".lh-tip"),
   });
 
-  /** Coloca o cartão sob o indicador, ou acima se faltar espaço, sempre dentro da tela. */
+  /** Posiciona o cartão sem cobrir o indicador e dentro da tela (ver lighthouse-placement.ts). */
   const place = (gauge: HTMLElement) => {
     const { trigger, tip } = parts(gauge);
     if (!trigger || !tip) return;
-    const rect = trigger.getBoundingClientRect();
-    const width = tip.offsetWidth;
-    const height = tip.offsetHeight;
-    const maxLeft = window.innerWidth - width - MARGIN;
-    const left = Math.max(
-      MARGIN,
-      Math.min(rect.left + rect.width / 2 - width / 2, maxLeft),
+    // mede com a altura natural, antes de limitar pelo espaço disponível
+    tip.style.removeProperty("--lh-max-h");
+    const result = computePlacement(
+      trigger.getBoundingClientRect(),
+      { width: tip.offsetWidth, height: tip.offsetHeight },
+      { width: window.innerWidth, height: window.innerHeight },
     );
-    const below = rect.bottom + GAP;
-    const fitsBelow = below + height <= window.innerHeight - MARGIN;
-    const top = fitsBelow ? below : Math.max(MARGIN, rect.top - GAP - height);
-    tip.style.left = `${left}px`;
-    tip.style.top = `${top}px`;
+    tip.style.setProperty("--lh-max-h", `${Math.floor(result.maxHeight)}px`);
+    tip.style.left = `${result.left}px`;
+    tip.style.top = `${result.top}px`;
+    tip.dataset["side"] = result.side;
   };
 
   const reposition = () => {

@@ -410,10 +410,6 @@
     padding: 24px 20px;
   }
 
-  .terminal-window {
-    height: min(420px, 75vh);
-  }
-
   .tour-prompt,
   .tour-card {
     left: 12px;

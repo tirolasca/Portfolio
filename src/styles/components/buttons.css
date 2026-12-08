@@ -50,3 +50,26 @@
   box-shadow: 0 6px 16px rgb(var(--shadow-teal-rgb), 0.35);
   transform: translateY(-2px);
 }
+
+/*
+ * Tradução (GTranslate): o espanhol costuma ser mais longo que o português, e o
+ * texto do botão quebrava em duas linhas, desalinhando o grupo. Em telas
+ * médias/grandes o texto fica numa linha e é o grupo que quebra (por botão
+ * inteiro). Em telas estreitas a quebra volta a ser permitida e balanceada,
+ * para o rótulo nunca estourar a largura nem ser cortado.
+ */
+.btn,
+#summary-mode-btn,
+.toggle-btn {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+@media (width <= 480px) {
+  .btn,
+  #summary-mode-btn,
+  .toggle-btn {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}

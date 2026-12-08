@@ -27,6 +27,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-height: 0;
   padding: 14px 16px;
   overflow: hidden;
 }
@@ -52,6 +53,10 @@
 
 .terminal-line.info {
   color: #7dffb3;
+}
+
+.terminal-line.hint {
+  color: rgb(var(--terminal-green-rgb), 0.6);
 }
 
 .terminal-line.accent {

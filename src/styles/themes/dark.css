@@ -489,6 +489,10 @@ html.dark.show-scrollbar {
   color: #ff8a80;
 }
 
+.dark .programa-item.miniempresa i {
+  color: #6fd3a5;
+}
+
 .dark .achievement-toast {
   background: var(--glass-dark-bg);
   border-color: rgb(var(--accent-1-dark-rgb), 0.4);

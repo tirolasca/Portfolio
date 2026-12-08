@@ -28,10 +28,14 @@ const FA_FALLBACK: Record<string, string> = {
   linkinator: "solid/link",
   sonda: "solid/magnifying-glass-chart",
   zizmor: "solid/magnifying-glass",
+  semgrep: "solid/code",
   "osv-scanner": "solid/bug",
   gitleaks: "solid/key",
   openssf: "solid/award",
   husky: "solid/dog",
+  "git-cliff": "solid/clock-rotate-left",
+  "release-please": "solid/rocket",
+  "fast-check": "solid/dice",
   "lint-staged": "solid/list-check",
 };
 

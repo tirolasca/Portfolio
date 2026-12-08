@@ -199,7 +199,7 @@
 .lh-tip-card {
   display: grid;
   gap: 10px;
-  max-height: min(70vh, 30rem);
+  max-height: min(var(--lh-max-h, 70vh), 30rem);
   padding: 16px 18px;
   overflow-y: auto;
   border: 1px solid var(--glass-border);

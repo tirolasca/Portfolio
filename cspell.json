@@ -18,6 +18,19 @@
   // nomes próprios, termos técnicos, slugs do Simple Icons e ids sem acento
   // (curriculo, conteudo, formacao). Palavra nova que seja legítima entra aqui.
   "words": [
+    "Semgrep",
+    "Microcamp",
+    "Miniempresa",
+    "miniempresa",
+    "githubpages",
+    "TOEIC",
+    "BDBA",
+    "semgrep",
+    "trivy",
+    "Trivy",
+    "SARIF",
+    "misconfig",
+    "trivyignore",
     "commitlint",
     "commitizen",
     "breakline",
