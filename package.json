@@ -68,7 +68,7 @@
     "@size-limit/file": "^14.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "badge-maker": "^6.0.0",
-    "commitizen": "^6.0.0",
+    "commitizen": "^6.1.0",
     "cspell": "^10.7.0",
     "cz-git": "^1.14.1",
     "eslint": "^10.17.0",
