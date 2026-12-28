@@ -81,7 +81,7 @@
     "husky": "^9.1.7",
     "knip": "^6.53.0",
     "linkinator": "^8.1.0",
-    "lint-staged": "^17.7.0",
+    "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "simple-icons": "^16.41.0",
@@ -91,7 +91,7 @@
     "stylelint-config-standard": "^41.1.0",
     "subset-font": "^2.10.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "yaml": "^2.9.1"
   },
