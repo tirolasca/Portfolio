@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         with:
           # Com GITHUB_TOKEN, o PR de release NÃO dispara o CI (regra do GitHub contra loops).
           # Se a main exige checks, crie o segredo RELEASE_PLEASE_TOKEN (token com contents e
